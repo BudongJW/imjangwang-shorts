@@ -1,6 +1,22 @@
 {
- "taken_at": "2026-11-28T02:08:04.364753+00:00",
+ "taken_at": "2026-11-28T22:49:42.001617+00:00",
  "videos": [
+  {
+   "video_id": "95wNLgvw4hI",
+   "title": "강남 집주인들, 왜 돈까지 빌려주며 팔까? #집주인대출 #셀러파이낸싱 #강남아파트",
+   "published_kst": "2026-11-28 19:00",
+   "duration_s": 42,
+   "views": 19,
+   "likes": 0,
+   "comments": 0,
+   "averageViewDuration": null,
+   "averageViewPercentage": null,
+   "subscribersGained": null,
+   "shares": null,
+   "engagedViews": null,
+   "estimatedMinutesWatched": null,
+   "traffic": {}
+  },
   {
    "video_id": "bl_7leF1GO4",
    "title": "1주택자 종부세, 평균 얼마나 나올까? #종부세 #종합부동산세 #1주택자",
@@ -22,34 +38,37 @@
    "title": "강남구 전세가율 17개월 만에 최고, 도곡렉슬 전세 신고가 #전세가율 #강남전세 #도곡렉슬",
    "published_kst": "2026-11-26 19:00",
    "duration_s": 48,
-   "views": 12,
+   "views": 13,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 15,
+   "averageViewPercentage": 31.94,
+   "subscribersGained": 0,
+   "shares": 0,
+   "engagedViews": 6,
+   "estimatedMinutesWatched": 1,
+   "traffic": {
+    "SHORTS": 10,
+    "YT_CHANNEL": 1
+   }
   },
   {
    "video_id": "73-NOih3b2g",
    "title": "서울 오피스텔 매매 22개월 만에 하락, 월세는 0.30% 올라 #오피스텔 #월세 #전세",
    "published_kst": "2026-11-25 19:00",
    "duration_s": 48,
-   "views": 25,
+   "views": 27,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 27,
-   "averageViewPercentage": 56.95,
+   "averageViewDuration": 24,
+   "averageViewPercentage": 51.6,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 8,
-   "estimatedMinutesWatched": 3,
+   "engagedViews": 9,
+   "estimatedMinutesWatched": 4,
    "traffic": {
-    "SHORTS": 12,
-    "YT_SEARCH": 5
+    "SHORTS": 13,
+    "YT_SEARCH": 9
    }
   },
   {
@@ -57,7 +76,7 @@
    "title": "PF 자기자본 규제 강화, 주택 공급 줄어들까? #PF규제 #주택공급 #시행사",
    "published_kst": "2026-11-24 19:00",
    "duration_s": 49,
-   "views": 5,
+   "views": 6,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 4,
@@ -87,7 +106,8 @@
    "estimatedMinutesWatched": 8,
    "traffic": {
     "SHORTS": 23,
-    "YT_SEARCH": 5
+    "YT_SEARCH": 5,
+    "NO_LINK_OTHER": 0
    }
   },
   {
@@ -95,18 +115,18 @@
    "title": "정태익 대표 \"서울 외곽으로 풍선효과가 번지고 있다\" #풍선효과 #서울아파트 #전월세",
    "published_kst": "2026-11-22 19:00",
    "duration_s": 55,
-   "views": 25,
+   "views": 27,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 17,
-   "averageViewPercentage": 32.07,
+   "averageViewDuration": 23,
+   "averageViewPercentage": 41.94,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 5,
-   "estimatedMinutesWatched": 1,
+   "engagedViews": 7,
+   "estimatedMinutesWatched": 3,
    "traffic": {
-    "SHORTS": 13,
-    "YT_SEARCH": 7
+    "SHORTS": 16,
+    "YT_SEARCH": 8
    }
   },
   {
@@ -117,15 +137,15 @@
    "views": 19,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 32,
-   "averageViewPercentage": 83.99,
+   "averageViewDuration": 40,
+   "averageViewPercentage": 104.42,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 4,
-   "estimatedMinutesWatched": 2,
+   "engagedViews": 5,
+   "estimatedMinutesWatched": 3,
    "traffic": {
     "SHORTS": 16,
-    "YT_SEARCH": 1
+    "YT_SEARCH": 3
    }
   },
   {
@@ -133,7 +153,7 @@
    "title": "경희궁 에피트, 당첨돼도 현금 7억 넘게 필요? #청약 #경희궁에피트 #대출규제",
    "published_kst": "2026-11-20 19:00",
    "duration_s": 54,
-   "views": 40,
+   "views": 43,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 24,
@@ -242,10 +262,10 @@
    "subscribersGained": 0,
    "shares": 0,
    "engagedViews": 22,
-   "estimatedMinutesWatched": 11,
+   "estimatedMinutesWatched": 12,
    "traffic": {
     "SHORTS": 50,
-    "YT_SEARCH": 25,
+    "YT_SEARCH": 26,
     "YT_CHANNEL": 3,
     "NO_LINK_OTHER": 0
    }
@@ -306,7 +326,7 @@
    "engagedViews": 5,
    "estimatedMinutesWatched": 4,
    "traffic": {
-    "YT_SEARCH": 10,
+    "YT_SEARCH": 11,
     "SHORTS": 10,
     "NO_LINK_OTHER": 0
    }
@@ -442,7 +462,7 @@
    "title": "고덕강일3단지 건물값 2억8천부터…토지임대료 월 51만원 조건 정리 #토지임대부 #고덕강일 #SH",
    "published_kst": "2026-11-04 19:00",
    "duration_s": 60,
-   "views": 125,
+   "views": 126,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 67,
@@ -452,7 +472,7 @@
    "engagedViews": 34,
    "estimatedMinutesWatched": 39,
    "traffic": {
-    "YT_SEARCH": 106,
+    "YT_SEARCH": 112,
     "SHORTS": 12,
     "YT_CHANNEL": 1
    }
@@ -629,7 +649,7 @@
    "title": "고분양가 논란 올파포, 13억 분양에 30억 거래 #올림픽파크포레온 #올파포 #고분양가",
    "published_kst": "2026-10-26 19:00",
    "duration_s": 40,
-   "views": 65,
+   "views": 70,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 14,
@@ -669,7 +689,7 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 525,
+   "views": 530,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
@@ -679,7 +699,7 @@
    "engagedViews": 171,
    "estimatedMinutesWatched": 111,
    "traffic": {
-    "YT_SEARCH": 429,
+    "YT_SEARCH": 431,
     "SHORTS": 91,
     "SUBSCRIBER": 1,
     "NO_LINK_OTHER": 0
@@ -790,17 +810,17 @@
    "title": "강동 3억대 새 아파트…매달 토지임대료 51만원 #고덕강일 #토지임대부 #SH",
    "published_kst": "2026-10-17 19:00",
    "duration_s": 52,
-   "views": 1454,
+   "views": 1458,
    "likes": 8,
    "comments": 2,
    "averageViewDuration": 40,
-   "averageViewPercentage": 77.09,
+   "averageViewPercentage": 76.95,
    "subscribersGained": 2,
    "shares": 5,
-   "engagedViews": 455,
+   "engagedViews": 456,
    "estimatedMinutesWatched": 322,
    "traffic": {
-    "YT_SEARCH": 1342,
+    "YT_SEARCH": 1347,
     "SHORTS": 104,
     "YT_CHANNEL": 2,
     "YT_OTHER_PAGE": 1,
@@ -876,7 +896,7 @@
    "title": "2027년 서울 입주 물량 바닥…김경민 교수 '격변의 서막' #김경민 #서울아파트 #입주물량",
    "published_kst": "2026-10-13 19:00",
    "duration_s": 53,
-   "views": 1288,
+   "views": 1289,
    "likes": 11,
    "comments": 0,
    "averageViewDuration": 42,
@@ -1246,17 +1266,17 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 945,
+   "views": 946,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 38,
-   "averageViewPercentage": 68.32,
+   "averageViewPercentage": 68.24,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 411,
-   "estimatedMinutesWatched": 277,
+   "engagedViews": 413,
+   "estimatedMinutesWatched": 278,
    "traffic": {
-    "YT_SEARCH": 904,
+    "YT_SEARCH": 906,
     "SHORTS": 27,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1323,8 +1343,8 @@
    "engagedViews": 134,
    "estimatedMinutesWatched": 76,
    "traffic": {
-    "SHORTS": 234,
-    "YT_SEARCH": 122,
+    "SHORTS": 230,
+    "YT_SEARCH": 126,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 1,
@@ -1378,7 +1398,7 @@
    "title": "빌라 규모 44년 만에 확대…다가구 4층까지 허용 #부동산 #빌라 #다가구주택",
    "published_kst": "2026-09-28 17:45",
    "duration_s": 56,
-   "views": 678,
+   "views": 681,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 40,
@@ -1388,7 +1408,7 @@
    "engagedViews": 233,
    "estimatedMinutesWatched": 166,
    "traffic": {
-    "YT_SEARCH": 365,
+    "YT_SEARCH": 367,
     "SHORTS": 297,
     "YT_OTHER_PAGE": 6,
     "SUBSCRIBER": 3,
@@ -1443,7 +1463,7 @@
    "title": "\"강남 30평대 3억에 가능\"? 마곡은 건물값만 4억 #부동산 #토지임대부 #반값아파트",
    "published_kst": "2026-09-27 15:30",
    "duration_s": 61,
-   "views": 233,
+   "views": 234,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 143,
@@ -1552,7 +1572,7 @@
    "title": "\"아파트 공사비 30% 급등\" 최도영 교수 분석의 속뜻 #부동산 #아파트 #공사비",
    "published_kst": "2026-09-21 12:58",
    "duration_s": 55,
-   "views": 1013,
+   "views": 1014,
    "likes": 8,
    "comments": 0,
    "averageViewDuration": 52,
@@ -1994,7 +2014,7 @@
    "title": "공시가 18% 폭탄! 전세는 더 오른다? #부동산 #공시지가 #공시가",
    "published_kst": "2026-08-27 09:00",
    "duration_s": 54,
-   "views": 2255,
+   "views": 2257,
    "likes": 108,
    "comments": 13,
    "averageViewDuration": 52,
@@ -2226,7 +2246,7 @@
    "title": "🚨강남 집값 멈칫! 임장왕 긴급진단: 세금 정책 역설! #부동산 #집값 #강남집값",
    "published_kst": "2026-08-16 08:28",
    "duration_s": 75,
-   "views": 1205,
+   "views": 1206,
    "likes": 7,
    "comments": 0,
    "averageViewDuration": 30,
@@ -2250,7 +2270,7 @@
    "title": "충격! 세금 폭탄, 집값 대신 이걸 잡았다? 임장왕의 진짜 분석! #부동산 #집값 #세금폭탄",
    "published_kst": "2026-08-15 08:48",
    "duration_s": 68,
-   "views": 1922,
+   "views": 1923,
    "likes": 38,
    "comments": 0,
    "averageViewDuration": 53,
