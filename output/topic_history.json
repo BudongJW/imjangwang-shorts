@@ -2634,5 +2634,37 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "종부세 급등에 당혹스런 집주인들…전월세에 영향 미치나",
+    "video_id": "draft-46197505841",
+    "date": "2026-11-28T22:39:50.693941",
+    "title_style": "주장",
+    "len_mode": "normal",
+    "script_chars": 345,
+    "source": "연합뉴스",
+    "age_days": 0.05881791614583333,
+    "topic_score": 13,
+    "recency_score": 4,
+    "media": [
+      "p7580756",
+      "p8962444",
+      "p8482859",
+      "p32437446",
+      "p7578852",
+      "p8293654",
+      "v29918215"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "graphic",
+      "outro_q": "off",
+      "title_q": "off",
+      "article_pos": "late",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
