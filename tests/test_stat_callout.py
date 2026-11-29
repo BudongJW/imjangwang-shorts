@@ -32,3 +32,10 @@ def test_label_drops_cut_comparison_head():
     # 11-25 지정 영상: 이름표가 "전과 비교하면 월세는"으로 떴다.
     from src.editor.stat_callout import stat_context
     assert stat_context("전과 비교하면 월세는 3.53% 상승했고", "3.53%")[0] == "월세는"
+
+
+def test_keyword_keeps_suspect_word():
+    # 11-29: "갭투기형 전세사기 의심"이 카드에 "전세사기"로만 떴다.
+    from src.editor.stat_callout import pick_keyword
+    assert pick_keyword("갭투기형 전세사기 의심") == "전세사기 의심"
+    assert pick_keyword("전세사기 피해가 늘었다") == "전세사기"

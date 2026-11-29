@@ -133,6 +133,7 @@ _KEY_TERMS = (
 # 다른 낱말 속에 든 핵심어. "전세금으로"의 '세금'을 띄워 전세금 얘기가
 # 세금 얘기처럼 보였다(10-01 청년 전세대출 영상 55초 지점).
 _NOT_AFTER = {"세금": ("전", "월")}
+_SUSPECT_AFTER_RE = re.compile(r"\s?(의심|혐의)")
 
 
 def pick_keyword(phrase: str) -> str | None:
@@ -144,7 +145,10 @@ def pick_keyword(phrase: str) -> str | None:
         for m in re.finditer(re.escape(term), phrase):
             if phrase[:m.start()].endswith(_NOT_AFTER.get(term, ())):
                 continue
-            return term
+            # 뒤에 붙은 '의심·혐의'는 같이 띄운다. 11-29 지정 영상: 자막은 "갭투기형 전세사기
+            # 의심"인데 카드에는 "전세사기"만 떠서 확정된 사기처럼 보였다.
+            sus = _SUSPECT_AFTER_RE.match(phrase, m.end())
+            return f"{term} {sus.group(1)}" if sus else term
     return None
 
 
