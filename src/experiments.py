@@ -72,7 +72,9 @@ REGISTRY: list[dict] = [
      "pinned": True,
      "about": "제목과 첫 문장을 기사 헤드라인 대신 시청자 입장의 질문으로 쓰는지"},
     {"key": "article_pos", "title": "기사 화면 위치", "arms": ["early", "late"],
-     "control": "early", "metric": "avg_pct", "also": ["pass_rate", "views_48h"],
+     # 11-29 사용자 결정: 11-21 이후 영상이 모두 조회 30회 미만이라 시청률(EXP_MIN_VIEWS)을
+     # 한 편도 못 쟀다. 잰 영상이 0편일 때 지표를 바꿨으니 결과를 보고 바꾼 것이 아니다.
+     "control": "early", "metric": "views_48h", "also": ["avg_pct", "pass_rate"],
      "pinned": True,
      "about": "기사 화면을 첫 컷 바로 뒤(3~8초)에 두는지 영상 중간으로 옮기는지"},
     {"key": "bgm", "title": "배경음", "arms": ["on", "off"],
