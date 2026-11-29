@@ -2569,6 +2569,135 @@ def _announcer_problems(script: str, source_text: str) -> list[tuple[str, str]]:
     return out
 
 
+
+# 기사의 '대부분·일부'를 빼고 전부처럼 말한 구절. 11-29 초안: 기사는 "주택 55채를 매입한 A씨는
+# 주택 대부분을 매매가격의 90% 이상에 달하는 전세보증금을 끼고 사들였다"였는데 대본은 "55채를
+# 매매가 90% 이상 전세로 사들인"이었다. 대본 구절과 가장 많이 겹치는(낱말 3개 이상) 기사 구절이
+# 모두 이런 범위 말을 달았는데 대본 문장에 범위 말이 하나도 없으면 잡는다. 구절은 쉼표와
+# '~며'로 나눈다('~고'로 나누면 '끼고 사들였다'가 갈린다). 문장째 대면 같은 문장 다른 구절의 '대부분'이 걸린다("대부분 주택의 전세가율이
+# 90% 이상이었으며 이 가운데 18채에서 압류…").
+# '1일부터'의 '일부'는 범위 말이 아니다(10-01 지정 대본 "10월 1일 시행입니다").
+_SRC_SCOPE_RE = re.compile(r"(?<![가-힣\d])(대부분|대다수|상당수|일부|절반)([이가을를은는도의]|에서|에)?(?=\s|$|[,.])")
+_SCRIPT_SCOPE_RE = re.compile(r"대부분|대다수|상당수|(?<![가-힣\d])일부|절반|다수|여러|거의|많은|상당|몇|중\s|가운데")
+_SCOPE_CLAUSE_RE = re.compile(r",\s*|(?<=[가-힣])(?:으며|이며|며)\s+")
+SCOPE_MIN_SHARED = 3
+
+
+def _scope_word(clause: str, script_toks: set[str]) -> str:
+    """기사 구절에서 대본 구절의 낱말을 꾸미는 범위 말. 없으면 "".
+
+    범위 말이 꾸미는 낱말이 대본에 있어야 한다. 조사가 붙은 꼴("주택 대부분을")은 앞 낱말을,
+    맨 꼴이나 '의'("대부분 주택의", "일부 주택은")는 뒤 낱말을 본다. 10-14 지정 대본: 기사의 "해제
+    지역 대부분이 강북이었다"는 대본의 '389곳 해제'와 같은 문장이지만 '지역'을 꾸며 대본과 무관하다.
+    """
+    for m in _SRC_SCOPE_RE.finditer(clause):
+        josa = m.group(2) or ""
+        if josa and josa != "의":
+            w = re.findall(r"[가-힣]{2,}", clause[:m.start()])[-1:]
+        else:
+            w = re.findall(r"[가-힣]{2,}", clause[m.end():])[:1]
+        if w and w[0][:2] in script_toks:
+            return m.group(1)
+    return ""
+
+
+def _scope_drop_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    def toks(t: str) -> set[str]:
+        # 숫자도 낱말처럼 센다. '55채·90%'가 같은 구절이 '수십 채'로 쓴 다른 구절보다 앞서야 한다.
+        return _stems(t) | {"#" + n.replace(",", "") for n in re.findall(r"\d[\d,.]*\d|\d", t)}
+    src_cl = [(c, toks(c)) for x in _SRC_SPLIT_RE.split(source_text or "")
+              for c in _SCOPE_CLAUSE_RE.split(x) if c.strip()]
+    out = []
+    for sent in _CHECK_SPLIT_RE.split(script or ""):
+        sent = sent.strip()
+        if not sent or _SCRIPT_SCOPE_RE.search(sent):
+            continue
+        for cl in _SCOPE_CLAUSE_RE.split(sent):
+            st = toks(cl)
+            scored = [(len(st & ss), c) for c, ss in src_cl]
+            best = max((k for k, _ in scored), default=0)
+            if best < SCOPE_MIN_SHARED:
+                continue
+            tops = [c for k, c in scored if k == best]
+            ws = [_scope_word(c, st) for c in tops]
+            if all(ws):
+                w = ws[0]
+                out.append((sent[:40], f"기사는 범위를 달았는데('{w}') 대본은 전부처럼 말했다"))
+                break
+    return out
+
+
+# 기사에서 따로 나온 두 사실을 '~아,'로 이어 원인처럼 말한 문장. 11-29 초안: 기사는 "일부 주택은
+# 매매가격보다 전세보증금이 더 높았다. 9채에서는 임차권등기명령도 확인됐다."였는데 대본은 "일부는
+# 전세금이 집값보다 높아, 9채에서 임차권등기명령까지 확인됐죠"였다. 형용사 '~아/어,'는 듣기에 까닭이다.
+# 앞 구절과 뒤 구절이 가장 많이 겹치는 기사 문장이 서로 다르고, 뒤쪽 기사 문장에 까닭 말이 없으면 잡는다.
+_ADJ_LINK_RE = re.compile(
+    r"(?:높아|낮아|많아|적어|커|작아|비싸|싸|어려워|부족해|높아져|낮아져|커져|많아져|늘어|줄어)(?:서)?,\s*")
+_SRC_BECAUSE_RE = re.compile(r"때문|탓|따라|로\s?인해|으로\s?인해|[아어해]서\s|면서|결과|이에|이로")
+LINK_MIN_SHARED = 2
+
+
+def _adj_link_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    src_st = [(i, x, _stems(x)) for i, x in enumerate(_SRC_SPLIT_RE.split(source_text or "")) if x.strip()]
+    out = []
+    for sent in _CHECK_SPLIT_RE.split(script or ""):
+        sent = sent.strip()
+        m = _ADJ_LINK_RE.search(sent)
+        if not m:
+            continue
+        head, tail = sent[:m.end()], sent[m.end():]
+
+        def tops(part: str) -> tuple[int, set[int]]:
+            st = _stems(part)
+            sc = [(len(st & ss), i) for i, _, ss in src_st]
+            b = max((k for k, _ in sc), default=0)
+            return b, {i for k, i in sc if k == b}
+        hb, hi = tops(head)
+        tb, ti = tops(tail)
+        if hb < LINK_MIN_SHARED or tb < LINK_MIN_SHARED or hi & ti:
+            continue
+        if any(_SRC_BECAUSE_RE.search(x) for i, x, _ in src_st if i in ti):
+            continue
+        out.append((sent[:40], "기사에서 따로 나온 두 사실을 '~아,'로 이어 원인처럼 말했다"))
+    return out
+
+
+# 기사는 의심이라고만 쓴 일을 저지른 일로 단정한 문장. 11-29 초안: 기사는 "국토교통부는 … 무자본
+# 갭투기 형태의 전세사기 의심 사례로 분류했다"였는데 대본은 "이들은 '무자본 갭투자' 수법을
+# 썼습니다"였다. 대본 문장에 저지른 일을 뜻하는 말이 있고 의심·혐의 말이 없는데, 겹치는(낱말 2개
+# 이상) 기사 문장이 모두 의심·혐의·가능성으로 쓰였으면 잡는다.
+_DEED_RE = re.compile(r"수법을?\s?(?:썼|쓴|동원|사용)|가로[채챘]|빼돌[렸려]|속[였여]|챙겼|저질렀|착복|횡령했|편취했|"
+                      r"사기를?\s?(?:쳤|친|벌였)")
+_SUSPECT_RE = re.compile(r"의심|혐의|가능성|추정|정황")
+_SCRIPT_SUSPECT_RE = re.compile(r"의심|혐의|가능성|추정|정황|보고|봤|분류|따르면|[으]?로\s?보")
+
+
+def _suspect_deed_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    src_st = [(x, _stems(x)) for x in _SRC_SPLIT_RE.split(source_text or "") if x.strip()]
+    out = []
+    for sent in _CHECK_SPLIT_RE.split(script or ""):
+        sent = sent.strip()
+        if not _DEED_RE.search(sent) or _SCRIPT_SUSPECT_RE.search(sent):
+            continue
+        st = _stems(sent)
+        hits = [x for x, ss in src_st if len(st & ss) >= 2]
+        if hits and all(_SUSPECT_RE.search(x) for x in hits):
+            out.append((sent[:40], "기사는 의심이라고만 썼는데 대본은 저지른 일로 단정했다"))
+    return out
+
+
+# 기사에 없는 '~만이' 단정. 11-29 초안이 "소중한 전세금, 꼼꼼한 확인만이 지킬 수 있습니다"로
+# 맺었다. 기사에는 그런 말이 없다. 숫자 뒤 '만'("2만이")은 뺀다.
+_ONLY_WAY_RE = re.compile(r"(?<![\d만천억])[가-힣]+만이(?=\s|$)")
+
+
+def _only_way_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    if re.search(r"[가-힣]만이(?=\s|$)", source_text or ""):
+        return []
+    return [(sent.strip()[:40], f"기사에 없는 단정 '{m.group(0)}'")
+            for sent in _CHECK_SPLIT_RE.split(script or "")
+            for m in [_ONLY_WAY_RE.search(sent)] if m]
+
 # 기사가 'N월 누적'으로 쓴 숫자를 N월 한 달 값처럼 말한 문장. 11-08 초안: 기사는 "10월 누적
 # 통계 기준 서울 강남구 아파트값 변동률 … 한국부동산원은 -1.38%"였는데 대본은 "10월 서울 강남
 # 아파트값 통계, 기관별 하락률이 …"로 열고 바로 1.38% 하락을 댔다. 10월 한 달 하락률로 들린다.
@@ -2870,6 +2999,8 @@ def script_defects(text: str, hay: str, title: str = "",
          + _mult_overstate_problems(text, hay) + _injected_price_problems(text, hay)
          + _uncited_expert_problems(text, hay) + _cond_hedge_drop_problems(text, hay)
          + _plural_expert_problems(text, hay) + _announcer_problems(text, hay)
+         + _scope_drop_problems(text, hay) + _adj_link_problems(text, hay)
+         + _suspect_deed_problems(text, hay) + _only_way_problems(text, hay)
          + _host_voice_problems(text, hay, title)
          + _dequoted_title_problems(text, title)
          + _direction_problems(text))
