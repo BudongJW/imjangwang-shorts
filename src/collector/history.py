@@ -132,6 +132,77 @@ def _shared_count(a: set[str], b: set[str]) -> int:
     return n
 
 
+# 기사 속 숫자로 같은 자료를 다룬 기사를 가른다. 11-29 초안: 연합뉴스 "종부세 급등에 당혹스런
+# 집주인들…"이 이틀 전(11-27) 영상과 같은 재경부 고지 자료(1주택자 23만1천명, 53.0%, 8만명,
+# 118.0%)였는데 제목 낱말이 '종부세'만 겹쳐 못 걸렀다. 숫자는 '23만1천명'과 '23만1000명'이
+# 같게 읽히도록 값으로 바꿔 센다.
+NUMS_DAYS = 7
+NUMS_MIN_SHARED = 3
+_NUMSPAN_RE = re.compile(
+    r"(?<![\d.])(\d[\d,]*(?:\.\d+)?(?:\s?[조억천만]\s?(?:\d[\d,]*(?:\.\d+)?)?)*)\s?"
+    r"(%|퍼센트|명|원|가구|세대|건|배|호|채)")
+_UNIT_CLASS = {"퍼센트": "%", "세대": "가구"}
+
+
+def _parse_kr_number(s: str) -> float:
+    total = section = 0.0
+    for num, unit in re.findall(r"(\d[\d,]*(?:\.\d+)?)?\s?([조억천만]?)", s):
+        if not num and not unit:
+            continue
+        v = float(num.replace(",", "")) if num else 1.0
+        if unit == "천":
+            section += v * 1000
+        elif unit in ("만", "억", "조"):
+            total += (section + v) * {"만": 1e4, "억": 1e8, "조": 1e12}[unit]
+            section = 0.0
+        else:
+            section += v
+    return total + section
+
+
+def article_nums(text: str) -> set[str]:
+    """기사 본문의 '값+단위' 묶음. 10 미만의 개수(2건, 3배 등)는 흔해서 뺀다."""
+    out = set()
+    for m in _NUMSPAN_RE.finditer(text or ""):
+        unit = _UNIT_CLASS.get(m.group(2), m.group(2))
+        try:
+            v = _parse_kr_number(m.group(1))
+        except ValueError:
+            continue
+        if v < 10 and unit != "%":
+            continue
+        out.add(f"{v:g}{unit}")
+    return out
+
+
+def is_recent_same_numbers(text: str, history: list[dict] | None = None,
+                           days: int = NUMS_DAYS) -> str | None:
+    """최근 영상의 기사와 숫자가 셋 이상 겹치면 그 제목."""
+    if history is None:
+        history = load_history()
+    mine = article_nums(text)
+    if len(mine) < NUMS_MIN_SHARED:
+        return None
+    for entry in _recent_entries(history, days):
+        shared = mine & set(entry.get("nums") or [])
+        # 대출 한도(15억·25억원), LTV 40% 같은 정책 기준값은 여러 기사에 되풀이된다(10-08·10-12
+        # 서로 다른 기사가 이 넷을 함께 썼다). 소수점이 있거나 유효 숫자가 셋 이상인 값이 둘은
+        # 겹쳐야 같은 자료로 본다.
+        if len(shared) >= NUMS_MIN_SHARED and sum(_distinctive(x) for x in shared) >= 2:
+            return entry.get("title", "")
+    return None
+
+
+def _distinctive(token: str) -> bool:
+    m = re.match(r"([\d.e+]+)(.*)", token)
+    if not m:
+        return False
+    v = float(m.group(1))
+    if m.group(2) == "%" and v != int(v):
+        return True
+    return len(str(int(round(v))).rstrip("0")) >= 3
+
+
 def is_recent_same_story(title: str, history: list[dict] | None = None,
                          days: int = STORY_DAYS) -> str | None:
     """최근 같은 사건(days일)이나 같은 소재(SUBJECT_DAYS일)를 다룬 기록이 있으면 그 제목."""

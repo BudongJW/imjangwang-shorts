@@ -25,7 +25,7 @@ from src.collector import news, images
 from src.utils import buildnotes
 from src.collector.ai_image import generate_background
 from src.collector.article_capture import build_article_visual
-from src.collector.history import record_topic
+from src.collector.history import record_topic, article_nums
 from src.script_gen.generator import generate, ShortPlan
 from src.script_gen.correct_terms import to_speech
 from src.tts.narrate import narrate
@@ -610,6 +610,8 @@ def run(skip_upload: bool = False) -> int:
                                 if not pinned or getattr(art, "published", "") else None),
                  # 다음 영상들이 같은 스톡 사진·영상을 피하도록 남긴다.
                  media=list(images.USED_MEDIA) or None,
+                 # 기사 속 숫자. 다음 기사가 같은 자료를 다루는지 가른다(history.is_recent_same_numbers).
+                 nums=sorted(article_nums(getattr(art, "summary", "") or ""))[:60] or None,
                  # 화면 구성 판(첫 화면 숫자 카드, 짧은 기사 화면, 끝 컷 반복).
                  # 분석 리포트가 바꾸기 전후 시청 유지를 이 값으로 가른다.
                  layout=LAYOUT_VERSION,

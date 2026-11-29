@@ -98,3 +98,20 @@ def test_same_subject_with_compound_words_is_caught():
     hist2 = [{"title": "분담금 폭탄 우려에 들끓더니…광명 재건축 공공임대 1%로 대폭 축소",
               "video_id": "y", "date": datetime.now().isoformat()}]
     assert not is_recent_same_story("\"공공임대 체질개선은 긍정적 … 당장 전월세난 잡기엔 한계\"", hist2)
+
+
+def test_same_numbers_across_outlets_is_caught_but_policy_constants_are_not():
+    # 11-29 초안: 이틀 전 영상과 같은 재경부 종부세 자료를 다른 매체가 다른 제목으로 썼다.
+    from datetime import datetime
+    from src.collector.history import article_nums, is_recent_same_numbers
+    old = "1세대 1주택자 고지 인원은 23만1000명으로, 작년보다 8만명(53.0%) 증가했다. 총 고지세액은 3660억원으로 1981억원(118.0%) 급증했다."
+    new = "1세대 1주택자는 23만1천명으로 53.0%(8만명) 늘었다. 고지세액 총액은 118.0%(1천981억원) 급증한 3천660억원이다."
+    hist = [{"title": "종부세 대상·세액 4년 만에 최대", "video_id": "x",
+             "date": datetime.now().isoformat(), "nums": sorted(article_nums(old))}]
+    assert is_recent_same_numbers(new, hist)
+    # 대출 한도·LTV 같은 정책 기준값만 겹치면 다른 기사다.
+    a = "15억원 초과 주택은 4억원, 25억원 초과는 2억원까지 대출되고 LTV는 40%다. 청약통장 해지는 11.9% 늘었다."
+    b = "15억원 초과 4억원, 25억원 초과 2억원으로 대출이 묶였고 LTV 40%가 적용된다."
+    hist2 = [{"title": "청약 무용론", "video_id": "y", "date": datetime.now().isoformat(),
+              "nums": sorted(article_nums(a))}]
+    assert not is_recent_same_numbers(b, hist2)

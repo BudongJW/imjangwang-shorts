@@ -26,7 +26,7 @@ from config.settings import (
     NEWS_MAX_CANDIDATES,
     NEWS_BLOCK_DOMAINS,
 )
-from src.collector.history import is_duplicate, is_recent_same_story, load_history
+from src.collector.history import is_duplicate, is_recent_same_numbers, is_recent_same_story, load_history
 from src.utils.buildnotes import note
 from src.utils.logger import setup_logger
 
@@ -685,6 +685,12 @@ def pick_and_enrich(candidates: list[Article], top_n: int = PICK_TOP_N) -> Artic
         if _is_event_notice(art):
             log.info(f"행사 안내 기사라 건너뜀: {art.title[:40]} ({art.source})")
             note(f"행사 안내 기사라 건너뜀: {art.title[:40]}")
+            time.sleep(0.5)
+            continue
+        same = is_recent_same_numbers(getattr(art, "summary", "") or "")
+        if same:
+            log.info(f"최근 영상과 같은 자료(숫자 셋 이상 겹침)라 건너뜀: {art.title[:40]} / {same[:30]}")
+            note(f"최근 영상과 같은 자료라 건너뜀: {art.title[:40]} (겹친 영상: {same[:30]})")
             time.sleep(0.5)
             continue
         if _is_paywall_teaser(art):
