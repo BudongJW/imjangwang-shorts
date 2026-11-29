@@ -1,6 +1,22 @@
 {
- "taken_at": "2026-11-29T02:08:15.974408+00:00",
+ "taken_at": "2026-11-29T23:10:20.261733+00:00",
  "videos": [
+  {
+   "video_id": "g-CBj-S1nIQ",
+   "title": "집값보다 비싼 전세까지…전세사기 의심 88건 적발 #전세사기 #갭투자 #임차권등기명령",
+   "published_kst": "2026-11-29 19:00",
+   "duration_s": 43,
+   "views": 93,
+   "likes": 0,
+   "comments": 0,
+   "averageViewDuration": null,
+   "averageViewPercentage": null,
+   "subscribersGained": null,
+   "shares": null,
+   "engagedViews": null,
+   "estimatedMinutesWatched": null,
+   "traffic": {}
+  },
   {
    "video_id": "95wNLgvw4hI",
    "title": "강남 집주인들, 왜 돈까지 빌려주며 팔까? #집주인대출 #셀러파이낸싱 #강남아파트",
@@ -25,13 +41,15 @@
    "views": 6,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 14,
+   "averageViewPercentage": 32.67,
+   "subscribersGained": 0,
+   "shares": 0,
+   "engagedViews": 2,
+   "estimatedMinutesWatched": 0,
+   "traffic": {
+    "SHORTS": 6
+   }
   },
   {
    "video_id": "MxT4OaiUCA0",
@@ -48,7 +66,7 @@
    "engagedViews": 6,
    "estimatedMinutesWatched": 1,
    "traffic": {
-    "SHORTS": 10,
+    "SHORTS": 11,
     "YT_CHANNEL": 1
    }
   },
@@ -67,8 +85,8 @@
    "engagedViews": 9,
    "estimatedMinutesWatched": 4,
    "traffic": {
-    "SHORTS": 13,
-    "YT_SEARCH": 9
+    "YT_SEARCH": 13,
+    "SHORTS": 13
    }
   },
   {
@@ -87,7 +105,7 @@
    "estimatedMinutesWatched": 0,
    "traffic": {
     "SHORTS": 4,
-    "YT_SEARCH": 1
+    "YT_SEARCH": 2
    }
   },
   {
@@ -118,15 +136,15 @@
    "views": 27,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 23,
-   "averageViewPercentage": 41.94,
+   "averageViewDuration": 21,
+   "averageViewPercentage": 38.56,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 7,
+   "engagedViews": 8,
    "estimatedMinutesWatched": 3,
    "traffic": {
     "SHORTS": 16,
-    "YT_SEARCH": 8
+    "YT_SEARCH": 11
    }
   },
   {
@@ -134,7 +152,7 @@
    "title": "지방 새 아파트 분양가, 기존 시세의 두 배 안팎 #미분양 #분양가 #지방아파트",
    "published_kst": "2026-11-21 19:00",
    "duration_s": 39,
-   "views": 19,
+   "views": 20,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 40,
@@ -163,7 +181,7 @@
    "engagedViews": 13,
    "estimatedMinutesWatched": 6,
    "traffic": {
-    "YT_SEARCH": 31,
+    "YT_SEARCH": 32,
     "SHORTS": 9
    }
   },
@@ -254,7 +272,7 @@
    "title": "서울 매매 매물 연초보다 40% 이상 늘어…토허제 조정 12월 결론 #매물 #전세 #월세",
    "published_kst": "2026-11-14 19:00",
    "duration_s": 57,
-   "views": 78,
+   "views": 80,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 28,
@@ -296,7 +314,7 @@
    "title": "서울부동산정보광장, \"임대 거래 51%가 월세\" 발표 #부동산 #월세 #전세",
    "published_kst": "2026-11-13 12:30",
    "duration_s": 55,
-   "views": 29,
+   "views": 30,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 44,
@@ -453,7 +471,7 @@
    "engagedViews": 13,
    "estimatedMinutesWatched": 6,
    "traffic": {
-    "YT_SEARCH": 29,
+    "YT_SEARCH": 30,
     "SHORTS": 16
    }
   },
@@ -462,7 +480,7 @@
    "title": "고덕강일3단지 건물값 2억8천부터…토지임대료 월 51만원 조건 정리 #토지임대부 #고덕강일 #SH",
    "published_kst": "2026-11-04 19:00",
    "duration_s": 60,
-   "views": 126,
+   "views": 131,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 67,
@@ -542,7 +560,7 @@
    "title": "10·29 공급대책 7만 6700가구…전문가 평가 엇갈려 #공급대책 #신규택지 #김포",
    "published_kst": "2026-10-31 19:00",
    "duration_s": 50,
-   "views": 252,
+   "views": 253,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 25,
@@ -689,17 +707,17 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 530,
+   "views": 531,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
-   "averageViewPercentage": 76.92,
+   "averageViewPercentage": 77.07,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 171,
-   "estimatedMinutesWatched": 111,
+   "engagedViews": 172,
+   "estimatedMinutesWatched": 112,
    "traffic": {
-    "YT_SEARCH": 431,
+    "YT_SEARCH": 433,
     "SHORTS": 91,
     "SUBSCRIBER": 1,
     "NO_LINK_OTHER": 0
@@ -1049,7 +1067,7 @@
    "title": "청약 미달 아파트, 역 생기자 대반전 #부동산 #집값 #역세권",
    "published_kst": "2026-10-09 09:00",
    "duration_s": 41,
-   "views": 367,
+   "views": 368,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 17,
@@ -1266,17 +1284,17 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 946,
+   "views": 950,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 38,
-   "averageViewPercentage": 68.24,
+   "averageViewPercentage": 68.16,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 413,
-   "estimatedMinutesWatched": 278,
+   "engagedViews": 415,
+   "estimatedMinutesWatched": 279,
    "traffic": {
-    "YT_SEARCH": 906,
+    "YT_SEARCH": 910,
     "SHORTS": 27,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1289,7 +1307,7 @@
    "title": "강남 주춤·외곽 급등, 전문가가 꼽은 이유는 #부동산 #서울집값 #대출규제",
    "published_kst": "2026-09-30 18:00",
    "duration_s": 48,
-   "views": 274,
+   "views": 275,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 31,
@@ -1333,7 +1351,7 @@
    "title": "서울 대학가 원룸 월세 70만원 돌파…서울대 인근 26% 뛰어 #부동산 #월세 #원룸",
    "published_kst": "2026-09-29 19:59",
    "duration_s": 53,
-   "views": 359,
+   "views": 360,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 31,
@@ -1356,7 +1374,7 @@
    "title": "조정지역 일시적 2주택 처분기한 2년으로…10월 1일 시행 #부동산 #양도세 #종부세",
    "published_kst": "2026-09-29 19:40",
    "duration_s": 53,
-   "views": 352,
+   "views": 353,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 47,
@@ -1398,17 +1416,17 @@
    "title": "빌라 규모 44년 만에 확대…다가구 4층까지 허용 #부동산 #빌라 #다가구주택",
    "published_kst": "2026-09-28 17:45",
    "duration_s": 56,
-   "views": 681,
+   "views": 684,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 40,
-   "averageViewPercentage": 72.27,
+   "averageViewPercentage": 72.07,
    "subscribersGained": 0,
    "shares": 3,
-   "engagedViews": 233,
-   "estimatedMinutesWatched": 166,
+   "engagedViews": 234,
+   "estimatedMinutesWatched": 167,
    "traffic": {
-    "YT_SEARCH": 367,
+    "YT_SEARCH": 372,
     "SHORTS": 297,
     "YT_OTHER_PAGE": 6,
     "SUBSCRIBER": 3,
@@ -1474,7 +1492,7 @@
    "estimatedMinutesWatched": 216,
    "traffic": {
     "SHORTS": 182,
-    "YT_SEARCH": 47,
+    "YT_SEARCH": 49,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 1,
     "NO_LINK_OTHER": 0
@@ -1596,7 +1614,7 @@
    "title": "토허제 실거주 유예 1년 연장, 진짜 분기점은 12월 31일 #부동산 #토허제 #토지거래허가",
    "published_kst": "2026-09-20 17:00",
    "duration_s": 54,
-   "views": 204,
+   "views": 205,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 15,
@@ -1752,7 +1770,7 @@
    "title": "뉴시스 \"서울 월세 160만원 시대\" #부동산 #월세 #전세",
    "published_kst": "2026-09-14 06:31",
    "duration_s": 59,
-   "views": 1190,
+   "views": 1191,
    "likes": 15,
    "comments": 1,
    "averageViewDuration": 43,
@@ -1832,7 +1850,7 @@
    "estimatedMinutesWatched": 381,
    "traffic": {
     "SHORTS": 1356,
-    "YT_SEARCH": 53,
+    "YT_SEARCH": 54,
     "YT_OTHER_PAGE": 9,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
@@ -2025,7 +2043,7 @@
    "estimatedMinutesWatched": 1106,
    "traffic": {
     "SHORTS": 2143,
-    "YT_SEARCH": 90,
+    "YT_SEARCH": 91,
     "YT_OTHER_PAGE": 19,
     "YT_CHANNEL": 2,
     "HASHTAGS": 1,
@@ -2281,7 +2299,7 @@
    "estimatedMinutesWatched": 794,
    "traffic": {
     "SHORTS": 1833,
-    "YT_SEARCH": 57,
+    "YT_SEARCH": 58,
     "YT_OTHER_PAGE": 27,
     "YT_CHANNEL": 4,
     "NOTIFICATION": 1,
@@ -2459,7 +2477,7 @@
    "estimatedMinutesWatched": 211,
    "traffic": {
     "SHORTS": 980,
-    "YT_SEARCH": 37,
+    "YT_SEARCH": 38,
     "YT_OTHER_PAGE": 15,
     "YT_CHANNEL": 5,
     "SOUND_PAGE": 1,
@@ -4581,7 +4599,7 @@
    "title": "강남 빌라 투자 다시 불붙었다 #부동산 #빌라 #빌라투자 #집값상승",
    "published_kst": "2025-12-01 00:02",
    "duration_s": 53,
-   "views": 2134,
+   "views": 2135,
    "likes": 4,
    "comments": 0,
    "averageViewDuration": 26,
