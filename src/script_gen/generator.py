@@ -1170,7 +1170,7 @@ def _unsourced_actors(text: str, source_text: str) -> list[str]:
 # 겹칠 때만 통과시킨다. "대출 규제 때문에 자금 부담이 커졌다"처럼 기사를
 # 그대로 요약한 인과는 그렇게 살아남는다.
 _POLICY_RE = re.compile(
-    r"규제|정책|대책|임대차\s?[3삼]?\s?법|토허제|토지거래허가|중과|세금|보유세|"
+    r"규제|정책|대책|임대차\s?[3삼]?\s?법|토허(?:제|구역)|토지거래허가|중과|세금|보유세|"
     r"양도세|종부세|취득세|대출\s?(?:한도|문턱|제한)|DSR|LTV|분양가\s?상한제|"
     r"공급\s?억제|정부")
 _CAUSE_RE = re.compile(
@@ -1221,6 +1221,16 @@ def _mild_crowd_in_source(cm: re.Match, src: str) -> bool:
 
 
 _HEARSAY_RE = re.compile(r"다는\s?(지적|비판|우려|목소리|분석|평가|관측)")
+
+
+# 기사가 같은 내용을 "~것으로 분석된다"처럼 동사로 남의 말임을 밝혔으면 "~다는 분석"으로 옮겨도
+# 맞다. 11-30 초안: 기사의 "실거주 의무가 적용된 영향이 큰 것으로 분석된다"를 옮긴 문장이 '기사에
+# 없는 ~다는 분석'으로 지워졌다. 그 동사가 든 기사 문장과 낱말이 둘 이상 겹쳐야 한다(10-10처럼
+# 기사 다른 곳의 '지적했다'로 없는 지적을 통과시키지 않게).
+def _said_backed(noun: str, sent: str, segs: list[str]) -> bool:
+    verb = re.compile(noun + r"(?:된다|됐다|했다|되고|하고|되며|하며|된\s|한\s)")
+    mine = _stems(sent) - {noun[:2]}
+    return any(verb.search(x) and len(mine & _stems(x)) >= 2 for x in segs)
 _POLICY_STEMS = {"규제", "정책", "대책", "정부", "세금", "대출", "임대", "중과"}
 # 진행자 말로 맺는 원인 설명("~한 것이죠", "~때문입니다"). 기사가 그 내용을
 # 누군가의 분석으로만 썼으면 사실처럼 맺지 않는다. 10-04 초안: 기사는 너나위가
@@ -1250,6 +1260,16 @@ _LOADED_RE = re.compile(
     r"과도한|무리한|현금\s?부자")
 
 
+# 같은 제도를 줄여 부르는 말. 11-30 초안: 기사는 "서울 전체가 토허구역으로 묶이며 실거주 의무가
+# 적용된 영향"이라고 썼는데 대본의 '토지거래허가구역'이 기사에 없는 정책으로 잡혀 지워졌다.
+_POLICY_ALIAS = {"토지거래허가": ("토허",), "토허제": ("토지거래허가", "토허"), "토허구역": ("토지거래허가", "토허")}
+
+
+def _policy_in_source(word: str, flat_src: str) -> bool:
+    w = re.sub(r"\s", "", word)
+    return w in flat_src or any(a in flat_src for a in _POLICY_ALIAS.get(w, ()))
+
+
 def _causal_problems(script: str, source_text: str) -> list[tuple[str, str]]:
     """(문장 삭제용 바늘, 사유). 기사에 없는 정책 인과 단정과 없는 지적을 잡는다."""
     src = source_text or ""
@@ -1277,7 +1297,7 @@ def _causal_problems(script: str, source_text: str) -> list[tuple[str, str]]:
         # 기사 쪽은 '라는'도 같은 꼴이다. 10-26 초안: 기사의 "재현되는 것은 아니라는
         # 지적도 나온다"를 옮긴 "재현되진 않는다는 지적"이 기사에 없는 지적으로 잡혔다.
         hm = _HEARSAY_RE.search(sent)
-        if hm and not re.search(r"[다라]는\s?" + hm.group(1), src):
+        if hm and not re.search(r"[다라]는\s?" + hm.group(1), src) and not _said_backed(hm.group(1), sent, segs):
             out.append((needle, f"기사에 없는 '~다는 {hm.group(1)}'"))
             continue
         # 진행자 말도 같다. 10-20 초안이 "규제를 풀었다 다시 묶는 땜질 정책이
@@ -1297,7 +1317,7 @@ def _causal_problems(script: str, source_text: str) -> list[tuple[str, str]]:
         # 억제하면서 … 현상을 보여줍니다"로 인과 낱말만 피해 갔다.
         if _CAUSE_RE.search(sent) or _EXPLAIN_RE.search(sent):
             miss = [m.group(0) for m in _POLICY_RE.finditer(sent)
-                    if re.sub(r"\s", "", m.group(0)) not in flat_src]
+                    if not _policy_in_source(m.group(0), flat_src)]
             if miss:
                 out.append((needle, f"기사에 없는 정책을 원인으로 댔다: '{miss[0]}'"))
                 continue
@@ -2316,7 +2336,8 @@ def _cta_source_problems(script: str, source_text: str) -> list[tuple[str, str]]
 # 기사가 "~한 측면도 있다"로 쓴 원인을 대본이 "영향이 크다"로 키운 문장. 11-18 재생성본:
 # 국토부 관계자 "연립·다세대주택 전셋값이 다시 올라온 측면도 있다"가 대본에서 "다시 오른
 # 영향도 크다고 덧붙였죠"가 됐다.
-_BIG_CAUSE_RE = re.compile(r"(?:영향|요인|측면|원인|탓)[이도가은는]?\s?(?:가장\s?|매우\s?|더\s?)?크")
+# '큰·컸·커'도 같은 말이다. 11-30 기사 "영향이 큰 것으로 분석된다"를 못 읽어 옮긴 문장이 걸렸다.
+_BIG_CAUSE_RE = re.compile(r"(?:영향|요인|측면|원인|탓)[이도가은는]?\s?(?:가장\s?|매우\s?|더\s?)?(?:크|큰|컸|커)")
 
 
 def _big_cause_problems(script: str, source_text: str) -> list[tuple[str, str]]:
@@ -2698,6 +2719,21 @@ def _only_way_problems(script: str, source_text: str) -> list[tuple[str, str]]:
             for sent in _CHECK_SPLIT_RE.split(script or "")
             for m in [_ONLY_WAY_RE.search(sent)] if m]
 
+
+# 기사에 없는 '밀려났다·내몰렸다'. 사람이 떠난 까닭을 진행자가 등 떠밀린 것으로 단정한다.
+# 11-30 초안: 기사는 "대출 규제와 전월세 물건 감소 등으로 '탈 서울' 현상이 거세진 것으로
+# 보인다"였는데 대본은 "실수요자들은 서울 진입 대신 경기도로 밀려난 것이죠"였다. 10-04 초안의
+# "서울 수요가 인접 지역으로 밀려온 것이죠"와 같은 꼴이다. 기사에 그 말이 없으면 잡는다.
+_PUSHED_RE = re.compile(r"밀려[나난날났온오와]|내몰|쫓겨|떠밀")
+
+
+def _pushed_out_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    if _PUSHED_RE.search(re.sub(r"\s", "", source_text or "")):
+        return []
+    return [(sent.strip()[:40], f"기사에 없는 '{m.group(0)}' 단정: 기사는 떠밀렸다고 하지 않았다")
+            for sent in _CHECK_SPLIT_RE.split(script or "")
+            for m in [_PUSHED_RE.search(sent)] if m]
+
 # 기사가 'N월 누적'으로 쓴 숫자를 N월 한 달 값처럼 말한 문장. 11-08 초안: 기사는 "10월 누적
 # 통계 기준 서울 강남구 아파트값 변동률 … 한국부동산원은 -1.38%"였는데 대본은 "10월 서울 강남
 # 아파트값 통계, 기관별 하락률이 …"로 열고 바로 1.38% 하락을 댔다. 10월 한 달 하락률로 들린다.
@@ -3001,6 +3037,7 @@ def script_defects(text: str, hay: str, title: str = "",
          + _plural_expert_problems(text, hay) + _announcer_problems(text, hay)
          + _scope_drop_problems(text, hay) + _adj_link_problems(text, hay)
          + _suspect_deed_problems(text, hay) + _only_way_problems(text, hay)
+         + _pushed_out_problems(text, hay)
          + _host_voice_problems(text, hay, title)
          + _dequoted_title_problems(text, title)
          + _direction_problems(text))
