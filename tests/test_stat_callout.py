@@ -39,3 +39,11 @@ def test_keyword_keeps_suspect_word():
     from src.editor.stat_callout import pick_keyword
     assert pick_keyword("갭투기형 전세사기 의심") == "전세사기 의심"
     assert pick_keyword("전세사기 피해가 늘었다") == "전세사기"
+
+
+def test_card_keeps_yeo():
+    # 12-01: 자막 "1만 5천여 명"이 카드에 "1만 5천"으로 떴다.
+    from src.editor.stat_callout import approx_tail, with_tail
+    p = "사흘간 1만 5천여 명이 다녀갔습니다"
+    assert with_tail("1만 5천", approx_tail(p, "1만 5천")) == "1만 5천여"
+    assert approx_tail("총 2316가구입니다", "2316가구") == ""
