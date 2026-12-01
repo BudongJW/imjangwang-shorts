@@ -57,7 +57,15 @@ ART_TALSEOUL = (   # 11-30 국민일보, 서울 거주자 경기 아파트 매�
     "분석된다."
 )
 
+ART_SEJONG = (     # 12-01 아시아경제, 세종스마트시티 엘 수자인
+    "당첨자 발표일이 다른 단지는 중복 청약을 허용해 일반공급에서 1인당 최대 3곳까지 신청할 수 있다. "
+    "공공택지에 들어서 분양가상한제를 적용받는다. 전매제한 기간은 당첨자 발표일로부터 1년이며 실거주 "
+    "의무 기간은 없다."
+)
+
 BAD = [
+    ("기사에 없는 '드물다'", ART_SEJONG, "이 조건은 시장에서 매우 드뭅니다.", "드뭅"),
+    ("기사에 없는 '필수'", ART_SEJONG, "발표일이 달라 전략적 중복 청약 필수입니다.", "필수"),
     ("기사에 없는 '밀려났다'", ART_TALSEOUL,
      "실수요자들은 서울 진입 대신 경기도로 밀려난 것이죠.", "밀려난"),
     ("대부분을 뺌", ART_FRAUD,
@@ -112,6 +120,7 @@ def test_known_failures_are_caught(name, article, script, expect):
 
 
 GOOD = [
+    ("확인을 권하는 필수", ART_SEJONG, "청약 전 발표일 확인은 필수입니다."),
     ("토허구역을 풀어 쓰고 분석이라고 밝힘", ART_TALSEOUL,
      "서울 전체가 토지거래허가구역으로 묶이며 실거주 의무가 적용된 영향이 크다는 분석입니다."),
     ("범위 말을 살림", ART_FRAUD,
@@ -152,3 +161,14 @@ def test_defect_needles_point_into_the_script():
     for _name, article, script, _expect in BAD:
         needles, _why = script_defects(script, article, article.split(" ")[0])
         assert any(n in script for n in needles), (_name, needles)
+
+
+def test_next_month_from_last_months_article(monkeypatch):
+    # 12-01: 11월 30일 기사의 "다음 달 7일"을 12월 영상이 "내달 7일"로 옮겼다.
+    from datetime import datetime, timedelta, timezone
+    from src.script_gen import generator
+    monkeypatch.setattr(generator, "_NOW_OVERRIDE",
+                        datetime(2026, 12, 1, 12, tzinfo=timezone(timedelta(hours=9))))
+    pub = "Mon, 30 Nov 2026 15:11:47 +0900"
+    assert generator._stale_month_problems("내달 7일 특공부터 청약 시작입니다.", pub)
+    assert not generator._stale_month_problems("12월 7일 특공부터 청약 시작입니다.", pub)

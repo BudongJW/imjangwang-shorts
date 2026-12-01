@@ -1843,7 +1843,9 @@ def _quote_speaker_problems(script: str, source_text: str) -> list[tuple[str, st
 # 기사의 '지난달'은 기사가 나온 달 기준이다. 11-01 초안: 10월 30일 기사의 "지난달(9월)
 # 월세 비중 69.7%"를 11월에 올릴 영상이 "지난달 전국 임대차 월세 비중 69.7%"로 옮겼다.
 # 기사가 지난달에 나왔으면 대본의 '지난달·이달'은 다른 달을 가리킨다.
-_REL_MONTH_RE = re.compile(r"지난달|지난 달|이달|이번\s?달|전달")
+# 12-01 초안: 11월 30일 기사의 "다음 달 7일 특별공급"을 12월에 올릴 영상이 "내달 7일 특공"으로
+# 옮겼다. 앞쪽 달도 같다.
+_REL_MONTH_RE = re.compile(r"지난달|지난 달|이달|이번\s?달|전달|다음\s?달|내달|오는\s?달")
 
 
 def _stale_month_problems(script: str, published: str) -> list[tuple[str, str]]:
@@ -2743,6 +2745,29 @@ def _pushed_out_problems(script: str, source_text: str) -> list[tuple[str, str]]
             for sent in _CHECK_SPLIT_RE.split(script or "")
             for m in [_PUSHED_RE.search(sent)] if m]
 
+
+# 기사에 없는 '드물다·필수다'. 12-01 초안(세종스마트시티 엘 수자인): 기사는 분양가상한제 적용,
+# 실거주 의무 없음, 일반공급 최대 3곳 중복 청약을 조건으로 나열했을 뿐인데 대본은 "이 조건은
+# 시장에서 매우 드뭅니다", "전략적 중복 청약 필수입니다"였다. 확인·점검을 권하는 '필수'("계약 전
+# 등기부등본 확인은 필수")는 진행자 조언이라 둔다.
+_RARE_RE = re.compile(r"드물|드뭅|흔치|흔하지\s?않|이례적|보기\s?드문|찾기\s?(?:힘든|어려운)|희귀")
+_MUST_RE = re.compile(r"필수")
+_CHECK_ADVICE_RE = re.compile(r"확인|점검|살펴|살피|챙기|따져")
+
+
+def _rare_must_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    src = source_text or ""
+    out = []
+    for sent in _CHECK_SPLIT_RE.split(script or ""):
+        sent = sent.strip()
+        m = _RARE_RE.search(sent)
+        if m and not _RARE_RE.search(src):
+            out.append((sent[:40], f"기사에 없는 평가 '{m.group(0)}'"))
+            continue
+        if _MUST_RE.search(sent) and "필수" not in src and not _CHECK_ADVICE_RE.search(sent):
+            out.append((sent[:40], "기사에 없는 '필수' 단정"))
+    return out
+
 # 기사가 'N월 누적'으로 쓴 숫자를 N월 한 달 값처럼 말한 문장. 11-08 초안: 기사는 "10월 누적
 # 통계 기준 서울 강남구 아파트값 변동률 … 한국부동산원은 -1.38%"였는데 대본은 "10월 서울 강남
 # 아파트값 통계, 기관별 하락률이 …"로 열고 바로 1.38% 하락을 댔다. 10월 한 달 하락률로 들린다.
@@ -3046,7 +3071,7 @@ def script_defects(text: str, hay: str, title: str = "",
          + _plural_expert_problems(text, hay) + _announcer_problems(text, hay)
          + _scope_drop_problems(text, hay) + _adj_link_problems(text, hay)
          + _suspect_deed_problems(text, hay) + _only_way_problems(text, hay)
-         + _pushed_out_problems(text, hay)
+         + _pushed_out_problems(text, hay) + _rare_must_problems(text, hay)
          + _host_voice_problems(text, hay, title)
          + _dequoted_title_problems(text, title)
          + _direction_problems(text))
