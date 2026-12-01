@@ -60,10 +60,18 @@ def load_pins() -> list[tuple[str, dict]]:
 
 def check(pins: list[tuple[str, dict]]) -> dict[str, list[str]]:
     """대본마다 걸린 사유. 안 걸린 대본은 넣지 않는다."""
+    from datetime import datetime, timedelta, timezone
+    from src.script_gen import generator
     from src.script_gen.generator import script_defects
     found: dict[str, list[str]] = {}
     for key, data in pins:
         art, plan = data.get("article", {}), data.get("plan", {})
+        # 날짜를 보는 검사('이달', 올해)는 그 대본을 쓴 날 기준으로 돌린다.
+        try:
+            day = datetime.strptime(str(data.get("use_on", "")), "%Y-%m-%d")
+            generator._NOW_OVERRIDE = day.replace(hour=12, tzinfo=timezone(timedelta(hours=9)))
+        except ValueError:
+            generator._NOW_OVERRIDE = None
         body = (art.get("summary") or "").strip()
         if len(body) < MIN_BODY:
             continue
@@ -72,6 +80,7 @@ def check(pins: list[tuple[str, dict]]) -> dict[str, list[str]]:
                                        art.get("title", ""), art.get("published", ""))
         if why:
             found[key] = sorted(set(why))
+    generator._NOW_OVERRIDE = None
     return found
 
 

@@ -989,6 +989,15 @@ CTX_PAD_SCRIPT = 40
 CTX_PAD_SOURCE = 60
 
 
+# 검사가 '지금'으로 쓰는 시각. 지정 대본 회귀 검사(scripts/check_corpus.py)는 대본마다 그 대본을
+# 쓴 날로 묶는다. 12-01에 돌리자 11월 대본의 '이달'이 지난달 기사로 잡혀 새 지적처럼 보였다.
+_NOW_OVERRIDE: datetime | None = None
+
+
+def _now_kst() -> datetime:
+    return _NOW_OVERRIDE or datetime.now(timezone(timedelta(hours=9)))
+
+
 def _stems(text: str) -> set[str]:
     """한글 낱말의 앞 2글자. 조사·어미가 달라도 같은 말로 본다."""
     return {w[:2] for w in re.findall(r"[가-힣]{2,}", text or "")} - _CTX_STOP
@@ -1493,7 +1502,7 @@ _REL_YEAR_RE = re.compile(
 def _year_problems(script: str, source_text: str) -> list[tuple[str, str]]:
     src = source_text or ""
     ok = set(re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)", src))
-    now = datetime.now(timezone(timedelta(hours=9))).year
+    now = _now_kst().year
     if "올해" in src or "올 " in src:
         ok.add(str(now))
     if re.search(r"지난해|작년", src):
@@ -1844,7 +1853,7 @@ def _stale_month_problems(script: str, published: str) -> list[tuple[str, str]]:
         pub = parsedate_to_datetime(re.sub(r"([+-]\d{2}):(\d{2})\s*$", r"\1\2", (published or "").strip())).astimezone(kst)
     except Exception:
         return []
-    now = datetime.now(timezone(timedelta(hours=9)))
+    now = _now_kst()
     if (pub.year, pub.month) == (now.year, now.month):
         return []
     out = []
@@ -1865,7 +1874,7 @@ _FUTURE_HEDGE_RE = re.compile(
 
 
 def _future_problems(script: str, source_text: str) -> list[tuple[str, str]]:
-    now = datetime.now(timezone(timedelta(hours=9))).year
+    now = _now_kst().year
     segs = [x for x in _SEG_SPLIT_RE.split(source_text or "") if x.strip()]
     out = []
     for sent in _CHECK_SPLIT_RE.split(script or ""):
@@ -2302,7 +2311,7 @@ def _only_cause_problems(script: str, source_text: str) -> list[tuple[str, str]]
 # 이번 달을 '지난 N월'이라고 쓴 문장. 11-18 초안(11월): "지난 11월, 광교 단지에 2만 명이
 # 몰려". 이번 달 일이라 '지난 11월'이면 작년 11월로 들린다.
 def _this_month_problems(script: str, source_text: str) -> list[tuple[str, str]]:
-    mon = datetime.now(timezone(timedelta(hours=9))).month
+    mon = _now_kst().month
     pat = re.compile(rf"(?<![해년])\s?지난\s?{mon}월")
     if pat.search(source_text or ""):
         return []
