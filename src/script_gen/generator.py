@@ -3081,6 +3081,24 @@ def script_defects(text: str, hay: str, title: str = "",
             + [r for _, r in c])
 
 
+# 지정 대본 86편(09~12월)의 가장 긴 문장이 98자다. 자막은 문장 단위로 잘린다.
+SENT_MAX_CHARS = 105
+
+
+def _shape_problems(script: str, title_q: bool = False) -> list[str]:
+    """대본 모양 문제(사람이 읽을 사유). 사실 대조와 따로 본다."""
+    sents = [x.strip() for x in _CHECK_SPLIT_RE.split(script or "") if x.strip()]
+    out = []
+    long = [len(x) for x in sents if len(x) > SENT_MAX_CHARS]
+    if long:
+        out.append(f"{SENT_MAX_CHARS}자 넘는 문장 {len(long)}개({max(long)}자)")
+    if len(script or "") < SCRIPT_CHARS_MIN:
+        out.append(f"{len(script or '')}자로 짧다({SCRIPT_CHARS_MIN}자 이상)")
+    if title_q and not re.match(r"[^.!?]{4,}?(?:\?|까요|나요|가요|ㄹ까|을까|일까)", script or ""):
+        out.append("질문형 제목 팔인데 첫 문장이 질문이 아니다")
+    return out
+
+
 def generate(art) -> ShortPlan:
     body = (getattr(art, "summary", "") or "").strip()
     has_body = len(body) >= MIN_BODY_FOR_STATS
@@ -3153,6 +3171,28 @@ def generate(art) -> ShortPlan:
             if _count_stats(str(data2["script"])) > _count_stats(str(data["script"])):
                 data = data2
         log.info(f"  재요청 결과 수치 {_count_stats(str(data.get('script','')))}개")
+
+    # 대본 모양. 12-02 초안(공공매입임대 추진 방안)은 115자·112자짜리 문장 셋, 297자로 왔고,
+    # 질문형 제목 팔인데 첫 문장이 질문이 아니었다. 기사 문장을 이어 붙인 요약이라 자막이 세
+    # 덩어리로만 떴다. 한 번 다시 쓰게 하고, 모양 문제가 줄면 그쪽을 쓴다.
+    shape = _shape_problems(str(data.get("script", "")), title_q)
+    if shape:
+        log.info(f"대본 모양: {shape} → 재요청")
+        raw_s = _gemini(prompt + "\n\n[재작성 — 대본 모양] 앞선 초안의 문제: " + " / ".join(shape)
+                        + f". 기사 문장을 이어 붙이지 말고 말하듯 짧은 문장으로 나눠 "
+                        f"{SCRIPT_CHARS_MIN}~{SCRIPT_CHARS_MAX}자로 다시 써라. 한 문장은 "
+                        f"{SENT_MAX_CHARS}자를 넘기지 않는다.")
+        data_s = _parse_json(raw_s) if raw_s else None
+        if data_s and data_s.get("script"):
+            shape2 = _shape_problems(str(data_s["script"]), title_q)
+            if (len(shape2) < len(shape)
+                    and _count_stats(str(data_s["script"])) >= min(MIN_STATS, _count_stats(str(data["script"])))):
+                data = data_s
+                note(f"대본 모양: {' / '.join(shape)} → 재요청으로 교체")
+            else:
+                note(f"대본 모양: {' / '.join(shape)} → 재요청도 실패")
+        else:
+            note(f"대본 모양: {' / '.join(shape)} → 재요청 실패")
 
     # 따옴표 검사. 한 번 다시 요청하고, 그래도 지어내면 그 문장을 버린다.
     # 제목은 기사 헤드라인을 인용하는 형식이라 본문에 제목까지 붙여서 본다.

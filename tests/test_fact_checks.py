@@ -172,3 +172,18 @@ def test_next_month_from_last_months_article(monkeypatch):
     pub = "Mon, 30 Nov 2026 15:11:47 +0900"
     assert generator._stale_month_problems("내달 7일 특공부터 청약 시작입니다.", pub)
     assert not generator._stale_month_problems("12월 7일 특공부터 청약 시작입니다.", pub)
+
+
+def test_shape_problems():
+    # 12-02: 기사 문장을 이어 붙인 115자·112자 문장, 297자, 질문형 제목 팔인데 첫 문장이 서술.
+    from src.script_gen.generator import _shape_problems
+    bad = ("공공이 기존 주택을 사들여 무주택자에게 임대하는 공공매입임대 추진 방안이 정부 "
+           "비상경제장관회의에서 발표됐습니다. " + "주택금융공사는 지분 100퍼센트를 출자해 리츠를 "
+           "설립한 뒤 공공지원 민간임대주택을 매입하고, 한국토지주택공사는 기존 매입임대 체계를 "
+           "활용해 아파트와 일반주택 등 기축 주택을 매입해 공공임대주택으로 운영합니다.")
+    why = _shape_problems(bad, title_q=True)
+    assert any("넘는 문장" in w for w in why)
+    assert any("짧다" in w for w in why)
+    assert any("첫 문장이 질문" in w for w in why)
+    ok = "세종 분양, 청약 몇 곳까지 넣을 수 있을까요? " + "일반공급에서 1인당 최대 3곳입니다. " * 15
+    assert _shape_problems(ok, title_q=True) == []
