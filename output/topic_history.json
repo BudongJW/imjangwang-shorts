@@ -4085,5 +4085,42 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "임대인協 \"공공매입임대 확대, 세입자 주거비 부담 키울 것\"",
+    "video_id": "draft-47017984188",
+    "date": "2026-12-03T02:15:56.752010",
+    "title_style": "인용",
+    "len_mode": "normal",
+    "script_chars": 335,
+    "source": "뉴시스",
+    "age_days": 0.7620868138425926,
+    "topic_score": 12,
+    "recency_score": 4,
+    "media": [
+      "p10375958",
+      "p7768228",
+      "p12012435",
+      "p8970297",
+      "p6863331",
+      "p8927456",
+      "v38489829"
+    ],
+    "nums": [
+      "39.3%",
+      "90.1%",
+      "95%"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "photo",
+      "outro_q": "off",
+      "title_q": "off",
+      "article_pos": "late",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
