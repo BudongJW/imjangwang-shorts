@@ -180,7 +180,7 @@ _WINTER_RE = re.compile(r"눈\s?(?:으로\s?)?덮인|눈이\s?(?:내리|쌓인|�
 # "apartment sales office"가 유럽식 노란 건물을, "high rise apartment window"가
 # 외국 고층을 가져왔다. 나라가 안 드러나는 실내·물건 검색어만 뺀다.
 _INDOOR_QUERY_RE = re.compile(
-    r"interior|room|desk|calculator|documents|paperwork|keys|boxes|hallway|contract", re.I)
+    r"interior|room|desk|calculator|documents|paperwork|keys|boxes|hallway|contract|coins", re.I)
 _KOREA_RE = re.compile(
     r"korea|seoul|busan|incheon|gyeong|jeju|daegu|daejeon|gwangju|ulsan|suwon|"
     r"seongnam|bundang|gangnam|han\s?river|hangang|namsan|seongsu|jamsil|lotte|"
@@ -360,7 +360,9 @@ _TOPICS: list[tuple[re.Pattern, tuple[str, ...]]] = [
                                                   "seoul apartment complex aerial")),
     (re.compile(r"대출|LTV|DSR|금리|보금자리론|디딤돌|은행"), ("calculator house model", "signing contract desk",
                                                   "seoul apartment buildings")),
-    (re.compile(r"세금|보유세|종부세|양도세|취득세|과세"), ("tax documents calculator", "paperwork desk calculator")),
+    # 세금 검색어는 서류를 찾지 않는다. 'tax documents·paperwork'는 미국 소득세 신고서(1040)와 공제
+    # 서식, 유로 지폐를 가져왔고(11-27·12-02·12-03 지정 영상) 설명에는 그 낱말이 없어 거를 수 없었다.
+    (re.compile(r"세금|보유세|종부세|양도세|취득세|과세"), ("house model coins", "calculator house model")),
     (re.compile(r"공급|착공|입주|건설|공사비|인허가"), ("apartment construction crane", "korean construction site")),
     (re.compile(r"한강|강남|서초|송파|용산|마포|성동"), ("han river apartment aerial", "seoul apartment buildings")),
     (re.compile(r"대구|부산|울산|광주|대전|경북|경남|충남|충북|전북|전남|강원|지방"),
