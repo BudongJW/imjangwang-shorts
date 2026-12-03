@@ -200,6 +200,15 @@ def _fetch_publisher_rss(source: str, url: str) -> list[Article]:
     return out
 
 
+# 메타 설명은 대개 본문 첫머리를 잘라 둔 것이다. 본문에 이미 있으면 앞에 또 붙이지 않는다.
+# 12-03 초안(뉴시스, 임대인협회 성명): 메타 설명이 "협회는 2일 \"공공이 매입하여 … 이.."에서
+# 잘려 따옴표가 하나 남았고, 따옴표 짝이 밀려 기사 첫 문단 전체가 협회 인용으로 읽혔다.
+def _desc_in_body(desc: str, body: str) -> bool:
+    d = re.sub(r"\s+", " ", desc).strip().rstrip(".…").strip()
+    b = re.sub(r"\s+", " ", body or "")
+    return len(d) >= 20 and d[:40] in b
+
+
 def _resolve_and_enrich(art: Article, session: requests.Session) -> None:
     """구글뉴스 리다이렉트를 따라가 원문 URL·본문·이미지를 채운다. 실패해도 무해."""
     try:
@@ -228,6 +237,8 @@ def _resolve_and_enrich(art: Article, session: requests.Session) -> None:
                 desc = c
                 break
         body = _extract_body(soup)
+        if desc and _desc_in_body(desc, body):
+            desc = ""
         art.summary = ((desc + " " if desc else "") + body).strip()[:2500]
     except Exception as e:  # 네트워크/파싱 실패는 후보에서 조용히 스킵 가능
         log.info(f"  enrich 실패({art.source}): {e}")

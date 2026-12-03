@@ -115,3 +115,14 @@ def test_same_numbers_across_outlets_is_caught_but_policy_constants_are_not():
     hist2 = [{"title": "청약 무용론", "video_id": "y", "date": datetime.now().isoformat(),
               "nums": sorted(article_nums(a))}]
     assert not is_recent_same_numbers(b, hist2)
+
+
+def test_meta_description_not_prepended_when_in_body():
+    # 12-03: 뉴시스 메타 설명이 '… 이..'에서 잘려 따옴표 하나가 남은 채 본문 앞에 붙었다.
+    from src.collector.news import _desc_in_body
+    body = ('[서울=뉴시스]이종성 기자 = 대한주택임대인협회가 정부의 공공매입임대 확대 방안이 세입자의 '
+            '주거비 부담을 키울 수 있다며 실효성을 비판했다. 협회는 2일 "공공이 매입하여 시세의 95% '
+            '수준으로 임대하겠다지만 등록임대주택은 이미 시세의 절반 수준"이라며 이같이 밝혔다.')
+    desc = '[서울=뉴시스]이종성 기자 = 대한주택임대인협회가 정부의 공공매입임대 확대 방안이 세입자의 주거비 부담을 키울 수 있다며 실효성을 비판했다. 협회는 2일 "공공이 매입하여 이..'
+    assert _desc_in_body(desc, body)
+    assert not _desc_in_body("서울 아파트값이 3주 연속 올랐다는 집계가 나왔다.", body)
