@@ -4122,5 +4122,47 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "\"신고가 띄운 뒤 계약 해제\"…국토부, 미등기 아파트 1581건 전수조사",
+    "video_id": "draft-47174152588",
+    "date": "2026-12-03T18:31:44.269437",
+    "title_style": "인용",
+    "len_mode": "normal",
+    "script_chars": 313,
+    "source": "아시아경제",
+    "age_days": 1.6876049931134258,
+    "topic_score": 9,
+    "recency_score": 4,
+    "media": [
+      "p20815238",
+      "p37384702",
+      "p20849990",
+      "p2246789",
+      "p11851279",
+      "p2122447"
+    ],
+    "nums": [
+      "108건",
+      "135건",
+      "1518건",
+      "151건",
+      "2.7e+09원",
+      "3e+07원",
+      "444건",
+      "52건",
+      "5e+06원"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "photo",
+      "outro_q": "on",
+      "title_q": "off",
+      "article_pos": "early",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
