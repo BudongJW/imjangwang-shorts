@@ -111,6 +111,8 @@ _OFFTOPIC_RE = re.compile(
     # 12-02 지정 영상: 'tax documents calculator' b-roll "deductible-items-for-computing-tax-amount"로
     # 영어 "DEDUCTIONS" 글자 블록과 미국식 공제 서식이 임대료 자막 밑에 떴다.
     r"deduct|tax[\s_-]?amount|소득\s?공제\s?서식|"
+    # 12-03 지정 영상: 'house model coins'로 비트코인 동전 병이 떴다(설명 "암호화폐 동전").
+    r"bitcoin|crypto|ethereum|비트코인|암호\s?화폐|가상\s?화폐|코인\s?투자|"
     # '기도'는 '경기도'에 걸려 경기도 사진이 다 빠졌다(10-17 파주 사진, 10-19 확인).
     r"불상|부처|불교|사찰|사원|성당|교회|성전|동상|조각상|(?<!경)기도|승려|스님|양초|촛불|"
     r"음식|요리|고양이|강아지|반려|꽃다발|웨딩|결혼|셀카|초상|"
