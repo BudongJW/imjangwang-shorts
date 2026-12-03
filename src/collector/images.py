@@ -232,9 +232,22 @@ def _other_region(text: str) -> str:
     return ""
 
 
+# 기사에 없는 주제를 글자로 박은 사진. 12-03 지정 영상(임대인협회 성명, 대출 얘기 없음): '양도세'
+# 카드 밑에 "MORTGAGE"라고 쓴 집 모형(설명 "'주택담보대출' 텍스트가 포함된 현대 주택 개념")이 떴다.
+_TOPIC_WORD_PHOTO = [
+    (re.compile(r"mortgage|loan|대출", re.I), re.compile(r"대출|LTV|DSR|금리|담보")),
+]
+
+
+def _topic_mismatch(text: str) -> bool:
+    art = ARTICLE_TEXT or ""
+    return bool(art) and any(p.search(text) and not a.search(art) for p, a in _TOPIC_WORD_PHOTO)
+
+
 def _offtopic(meta: dict) -> bool:
     text = f"{meta.get('alt') or ''} {meta.get('url') or ''}".replace("-", " ")
-    if _OFFTOPIC_RE.search(text) or _FOREIGN_RE.search(text) or _other_region(text):
+    if (_OFFTOPIC_RE.search(text) or _FOREIGN_RE.search(text) or _other_region(text)
+            or _topic_mismatch(text)):
         return True
     from datetime import datetime, timezone, timedelta
     month = datetime.now(timezone(timedelta(hours=9))).month

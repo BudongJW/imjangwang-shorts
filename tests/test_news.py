@@ -126,3 +126,17 @@ def test_meta_description_not_prepended_when_in_body():
     desc = '[서울=뉴시스]이종성 기자 = 대한주택임대인협회가 정부의 공공매입임대 확대 방안이 세입자의 주거비 부담을 키울 수 있다며 실효성을 비판했다. 협회는 2일 "공공이 매입하여 이..'
     assert _desc_in_body(desc, body)
     assert not _desc_in_body("서울 아파트값이 3주 연속 올랐다는 집계가 나왔다.", body)
+
+
+def test_loan_photo_dropped_when_article_has_no_loan():
+    # 12-03: 대출 얘기 없는 기사에 "MORTGAGE" 집 모형 사진이 '양도세' 카드 밑에 떴다.
+    from src.collector import images as im
+    meta = {"alt": "'주택담보대출' 텍스트가 포함된 현대 주택 개념", "url": "x"}
+    old = im.ARTICLE_TEXT
+    try:
+        im.ARTICLE_TEXT = "등록임대아파트의 양도소득세 중과배제 특례를 폐지한다"
+        assert im._offtopic(meta)
+        im.ARTICLE_TEXT = "주택담보대출 금리가 올랐다"
+        assert not im._offtopic(meta)
+    finally:
+        im.ARTICLE_TEXT = old
