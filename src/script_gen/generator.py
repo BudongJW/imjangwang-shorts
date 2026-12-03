@@ -2768,6 +2768,37 @@ def _rare_must_problems(script: str, source_text: str) -> list[tuple[str, str]]:
             out.append((sent[:40], "기사에 없는 '필수' 단정"))
     return out
 
+
+# 주어 없는 "~다고 봅니다". 진행자 판단처럼 들린다. 12-03 초안(대한주택임대인협회 성명): 기사는
+# "협회는 … 정부 방침이 기존 임대주택의 매각을 압박한다고 주장했다"였는데 대본은 "… 폐지하는
+# 방침이 기존 임대주택의 매각을 압박한다고 봅니다"였다. 문장에 말한 이가 없고, 가장 많이 겹치는
+# 기사 문장(낱말 3개 이상)이 남의 주장·설명으로 쓰였으면 잡는다. "저는 ~고 봅니다"는 진행자 말이라 둔다.
+_SUBJECTLESS_SEE_RE = re.compile(r"(?:다고|라고|로)\s?봅니다[.!]?$")
+# 말한 이를 밝힌 문장("협회는 …", "전문가들은 …", "저는 …").
+_SEE_SPEAKER_RE = re.compile(
+    r"저는|제가|(?:협회|정부|전문가들?|교수|위원|연구원|연구소|대표|소장|원장|장관|의원|센터장|관계자|"
+    r"업계|국토부|국토교통부|서울시|한국은행|한은|조사|보고서)(?:은|는|에선|에서는|도)?\s")
+_SRC_CLAIM_RE = re.compile(r"주장|밝혔|설명|강조|지적|비판|우려|분석|전망|말했")
+SEE_MIN_SHARED = 3
+
+
+def _subjectless_see_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    src_st = [(x, _stems(x)) for x in _SRC_SPLIT_RE.split(source_text or "") if x.strip()]
+    out = []
+    for sent in _CHECK_SPLIT_RE.split(script or ""):
+        sent = sent.strip()
+        if not _SUBJECTLESS_SEE_RE.search(sent) or _SEE_SPEAKER_RE.search(sent + " "):
+            continue
+        st = _stems(sent)
+        scored = [(len(st & ss), x) for x, ss in src_st]
+        best = max((k for k, _ in scored), default=0)
+        if best < SEE_MIN_SHARED:
+            continue
+        tops = [x for k, x in scored if k == best]
+        if all(_SRC_CLAIM_RE.search(x) for x in tops):
+            out.append((sent[:40], "기사에서는 남의 주장인데 주어 없이 '~고 봅니다'로 맺어 진행자 판단처럼 들린다"))
+    return out
+
 # 기사가 'N월 누적'으로 쓴 숫자를 N월 한 달 값처럼 말한 문장. 11-08 초안: 기사는 "10월 누적
 # 통계 기준 서울 강남구 아파트값 변동률 … 한국부동산원은 -1.38%"였는데 대본은 "10월 서울 강남
 # 아파트값 통계, 기관별 하락률이 …"로 열고 바로 1.38% 하락을 댔다. 10월 한 달 하락률로 들린다.
@@ -3072,6 +3103,7 @@ def script_defects(text: str, hay: str, title: str = "",
          + _scope_drop_problems(text, hay) + _adj_link_problems(text, hay)
          + _suspect_deed_problems(text, hay) + _only_way_problems(text, hay)
          + _pushed_out_problems(text, hay) + _rare_must_problems(text, hay)
+         + _subjectless_see_problems(text, hay)
          + _host_voice_problems(text, hay, title)
          + _dequoted_title_problems(text, title)
          + _direction_problems(text))
