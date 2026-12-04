@@ -1,13 +1,13 @@
 {
- "taken_at": "2026-12-03T18:51:36.023393+00:00",
+ "taken_at": "2026-12-04T23:57:02.226406+00:00",
  "videos": [
   {
    "video_id": "nLsvFX_Lkoc",
    "title": "임대인협회 \"공공매입임대 확대, 세입자 주거비 부담 키울 것\" #공공매입임대 #등록임대 #임대인협회",
    "published_kst": "2026-12-03 19:00",
    "duration_s": 41,
-   "views": 24,
-   "likes": 0,
+   "views": 36,
+   "likes": 1,
    "comments": 0,
    "averageViewDuration": null,
    "averageViewPercentage": null,
@@ -22,50 +22,59 @@
    "title": "공공매입임대, 나도 들어갈 수 있을까? #공공매입임대 #LH #무주택",
    "published_kst": "2026-12-02 19:00",
    "duration_s": 40,
-   "views": 1013,
+   "views": 1016,
    "likes": 2,
    "comments": 0,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 43,
+   "averageViewPercentage": 108.95000000000002,
+   "subscribersGained": 0,
+   "shares": 0,
+   "engagedViews": 288,
+   "estimatedMinutesWatched": 226,
+   "traffic": {
+    "SHORTS": 979,
+    "YT_SEARCH": 21,
+    "YT_OTHER_PAGE": 11,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "2V3NFW0RCk8",
    "title": "세종 분양, 청약 몇 곳까지 넣을 수 있을까? #세종청약 #엘수자인 #중복청약",
    "published_kst": "2026-12-01 19:00",
    "duration_s": 46,
-   "views": 41,
+   "views": 40,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 23,
+   "averageViewPercentage": 51.86999999999999,
+   "subscribersGained": 0,
+   "shares": 0,
+   "engagedViews": 9,
+   "estimatedMinutesWatched": 4,
+   "traffic": {
+    "SHORTS": 23,
+    "YT_SEARCH": 11,
+    "YT_OTHER_PAGE": 1
+   }
   },
   {
    "video_id": "g-CBj-S1nIQ",
    "title": "집값보다 비싼 전세까지…전세사기 의심 88건 적발 #전세사기 #갭투자 #임차권등기명령",
    "published_kst": "2026-11-29 19:00",
    "duration_s": 43,
-   "views": 97,
+   "views": 98,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 13,
    "averageViewPercentage": 32.2,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 12,
+   "engagedViews": 11,
    "estimatedMinutesWatched": 4,
    "traffic": {
     "SHORTS": 91,
-    "YT_SEARCH": 3,
+    "YT_SEARCH": 4,
     "YT_OTHER_PAGE": 1,
     "NO_LINK_OTHER": 0
    }
@@ -75,7 +84,7 @@
    "title": "강남 집주인들, 왜 돈까지 빌려주며 팔까? #집주인대출 #셀러파이낸싱 #강남아파트",
    "published_kst": "2026-11-28 19:00",
    "duration_s": 42,
-   "views": 23,
+   "views": 24,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 107,
@@ -123,7 +132,7 @@
    "estimatedMinutesWatched": 2,
    "traffic": {
     "SHORTS": 11,
-    "YT_SEARCH": 2,
+    "YT_SEARCH": 3,
     "YT_CHANNEL": 1
    }
   },
@@ -142,7 +151,7 @@
    "engagedViews": 9,
    "estimatedMinutesWatched": 4,
    "traffic": {
-    "YT_SEARCH": 17,
+    "YT_SEARCH": 20,
     "SHORTS": 13
    }
   },
@@ -220,7 +229,7 @@
    "estimatedMinutesWatched": 3,
    "traffic": {
     "SHORTS": 16,
-    "YT_SEARCH": 6
+    "YT_SEARCH": 8
    }
   },
   {
@@ -228,7 +237,7 @@
    "title": "경희궁 에피트, 당첨돼도 현금 7억 넘게 필요? #청약 #경희궁에피트 #대출규제",
    "published_kst": "2026-11-20 19:00",
    "duration_s": 54,
-   "views": 47,
+   "views": 49,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 24,
@@ -238,7 +247,7 @@
    "engagedViews": 13,
    "estimatedMinutesWatched": 6,
    "traffic": {
-    "YT_SEARCH": 37,
+    "YT_SEARCH": 38,
     "SHORTS": 9
    }
   },
@@ -318,7 +327,7 @@
    "estimatedMinutesWatched": 39,
    "traffic": {
     "SHORTS": 327,
-    "YT_SEARCH": 19,
+    "YT_SEARCH": 20,
     "YT_OTHER_PAGE": 3,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
@@ -340,7 +349,7 @@
    "estimatedMinutesWatched": 11,
    "traffic": {
     "SHORTS": 50,
-    "YT_SEARCH": 27,
+    "YT_SEARCH": 28,
     "YT_CHANNEL": 3,
     "NO_LINK_OTHER": 0
    }
@@ -354,14 +363,14 @@
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 11,
-   "averageViewPercentage": 35.6,
+   "averageViewPercentage": 35.68,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 15,
+   "engagedViews": 16,
    "estimatedMinutesWatched": 3,
    "traffic": {
     "SHORTS": 28,
-    "YT_SEARCH": 7,
+    "YT_SEARCH": 8,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
    }
@@ -475,7 +484,7 @@
    "title": "서울 분양전망지수 91.4로 올해 최저…한 달 새 14.3포인트 하락 #분양 #청약 #서울아파트",
    "published_kst": "2026-11-07 19:00",
    "duration_s": 37,
-   "views": 701,
+   "views": 702,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 17,
@@ -537,17 +546,17 @@
    "title": "고덕강일3단지 건물값 2억8천부터…토지임대료 월 51만원 조건 정리 #토지임대부 #고덕강일 #SH",
    "published_kst": "2026-11-04 19:00",
    "duration_s": 60,
-   "views": 142,
+   "views": 145,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 65,
-   "averageViewPercentage": 108.87,
+   "averageViewDuration": 62,
+   "averageViewPercentage": 104.10999999999999,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 36,
+   "engagedViews": 38,
    "estimatedMinutesWatched": 41,
    "traffic": {
-    "YT_SEARCH": 120,
+    "YT_SEARCH": 129,
     "SHORTS": 12,
     "YT_CHANNEL": 1
    }
@@ -586,8 +595,8 @@
    "engagedViews": 13,
    "estimatedMinutesWatched": 6,
    "traffic": {
-    "SHORTS": 17,
-    "YT_SEARCH": 16
+    "YT_SEARCH": 17,
+    "SHORTS": 17
    }
   },
   {
@@ -764,7 +773,7 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 536,
+   "views": 541,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
@@ -877,7 +886,7 @@
    "estimatedMinutesWatched": 3,
    "traffic": {
     "SHORTS": 34,
-    "YT_SEARCH": 4
+    "YT_SEARCH": 8
    }
   },
   {
@@ -895,7 +904,7 @@
    "engagedViews": 459,
    "estimatedMinutesWatched": 323,
    "traffic": {
-    "YT_SEARCH": 1357,
+    "YT_SEARCH": 1360,
     "SHORTS": 104,
     "YT_CHANNEL": 2,
     "YT_OTHER_PAGE": 1,
@@ -1028,7 +1037,7 @@
    "estimatedMinutesWatched": 40,
    "traffic": {
     "SHORTS": 281,
-    "YT_SEARCH": 56,
+    "YT_SEARCH": 57,
     "YT_OTHER_PAGE": 2,
     "NO_LINK_OTHER": 0
    }
@@ -1038,7 +1047,7 @@
    "title": "국토장관 \"민간 공급 회복 중요\"…PF 보증 신속 지원 주문 #국토부 #PF보증 #주택공급",
    "published_kst": "2026-10-11 09:00",
    "duration_s": 40,
-   "views": 1189,
+   "views": 1193,
    "likes": 8,
    "comments": 0,
    "averageViewDuration": 29,
@@ -1221,7 +1230,7 @@
    "estimatedMinutesWatched": 260,
    "traffic": {
     "SHORTS": 946,
-    "YT_SEARCH": 43,
+    "YT_SEARCH": 44,
     "YT_OTHER_PAGE": 4,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
@@ -1341,17 +1350,17 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 973,
+   "views": 974,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 38,
-   "averageViewPercentage": 67.59,
+   "averageViewPercentage": 67.46,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 420,
-   "estimatedMinutesWatched": 280,
+   "engagedViews": 422,
+   "estimatedMinutesWatched": 281,
    "traffic": {
-    "YT_SEARCH": 928,
+    "YT_SEARCH": 934,
     "SHORTS": 28,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1412,14 +1421,14 @@
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 31,
-   "averageViewPercentage": 59.43999999999999,
+   "averageViewPercentage": 59.260000000000005,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 135,
-   "estimatedMinutesWatched": 76,
+   "engagedViews": 137,
+   "estimatedMinutesWatched": 77,
    "traffic": {
     "SHORTS": 230,
-    "YT_SEARCH": 128,
+    "YT_SEARCH": 131,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 1,
@@ -1431,7 +1440,7 @@
    "title": "조정지역 일시적 2주택 처분기한 2년으로…10월 1일 시행 #부동산 #양도세 #종부세",
    "published_kst": "2026-09-29 19:40",
    "duration_s": 53,
-   "views": 353,
+   "views": 354,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 46,
@@ -1473,7 +1482,7 @@
    "title": "빌라 규모 44년 만에 확대…다가구 4층까지 허용 #부동산 #빌라 #다가구주택",
    "published_kst": "2026-09-28 17:45",
    "duration_s": 56,
-   "views": 690,
+   "views": 691,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 40,
@@ -1483,7 +1492,7 @@
    "engagedViews": 238,
    "estimatedMinutesWatched": 169,
    "traffic": {
-    "YT_SEARCH": 383,
+    "YT_SEARCH": 384,
     "SHORTS": 297,
     "YT_OTHER_PAGE": 6,
     "SUBSCRIBER": 3,
@@ -1538,7 +1547,7 @@
    "title": "\"강남 30평대 3억에 가능\"? 마곡은 건물값만 4억 #부동산 #토지임대부 #반값아파트",
    "published_kst": "2026-09-27 15:30",
    "duration_s": 61,
-   "views": 236,
+   "views": 237,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 143,
@@ -1549,7 +1558,7 @@
    "estimatedMinutesWatched": 216,
    "traffic": {
     "SHORTS": 182,
-    "YT_SEARCH": 49,
+    "YT_SEARCH": 51,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 1,
     "NO_LINK_OTHER": 0
@@ -1647,7 +1656,7 @@
    "title": "\"아파트 공사비 30% 급등\" 최도영 교수 분석의 속뜻 #부동산 #아파트 #공사비",
    "published_kst": "2026-09-21 12:58",
    "duration_s": 55,
-   "views": 1014,
+   "views": 1015,
    "likes": 8,
    "comments": 0,
    "averageViewDuration": 52,
@@ -1719,14 +1728,14 @@
    "likes": 4,
    "comments": 0,
    "averageViewDuration": 30,
-   "averageViewPercentage": 53.29999999999999,
+   "averageViewPercentage": 53.349999999999994,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 225,
-   "estimatedMinutesWatched": 123,
+   "engagedViews": 226,
+   "estimatedMinutesWatched": 124,
    "traffic": {
     "SHORTS": 643,
-    "YT_SEARCH": 11,
+    "YT_SEARCH": 13,
     "YT_CHANNEL": 4,
     "YT_OTHER_PAGE": 2,
     "NO_LINK_OTHER": 0
@@ -1831,14 +1840,14 @@
    "likes": 15,
    "comments": 1,
    "averageViewDuration": 43,
-   "averageViewPercentage": 73.29,
+   "averageViewPercentage": 73.18,
    "subscribersGained": 5,
    "shares": 2,
-   "engagedViews": 483,
+   "engagedViews": 484,
    "estimatedMinutesWatched": 362,
    "traffic": {
     "SHORTS": 1078,
-    "YT_SEARCH": 91,
+    "YT_SEARCH": 92,
     "YT_OTHER_PAGE": 21,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
@@ -1860,7 +1869,7 @@
    "estimatedMinutesWatched": 249,
    "traffic": {
     "SHORTS": 745,
-    "YT_SEARCH": 24,
+    "YT_SEARCH": 25,
     "YT_CHANNEL": 5,
     "YT_OTHER_PAGE": 3,
     "EXT_URL": 2,
@@ -1907,7 +1916,7 @@
    "estimatedMinutesWatched": 381,
    "traffic": {
     "SHORTS": 1356,
-    "YT_SEARCH": 54,
+    "YT_SEARCH": 55,
     "YT_OTHER_PAGE": 9,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
@@ -1929,7 +1938,7 @@
    "estimatedMinutesWatched": 309,
    "traffic": {
     "SHORTS": 931,
-    "YT_SEARCH": 60,
+    "YT_SEARCH": 61,
     "YT_OTHER_PAGE": 12,
     "YT_CHANNEL": 4,
     "EXT_URL": 2,
@@ -2089,18 +2098,18 @@
    "title": "공시가 18% 폭탄! 전세는 더 오른다? #부동산 #공시지가 #공시가",
    "published_kst": "2026-08-27 09:00",
    "duration_s": 54,
-   "views": 2259,
+   "views": 2261,
    "likes": 108,
    "comments": 13,
    "averageViewDuration": 52,
-   "averageViewPercentage": 98.01,
+   "averageViewPercentage": 97.94,
    "subscribersGained": 4,
    "shares": 1,
-   "engagedViews": 1229,
+   "engagedViews": 1230,
    "estimatedMinutesWatched": 1106,
    "traffic": {
     "SHORTS": 2144,
-    "YT_SEARCH": 92,
+    "YT_SEARCH": 93,
     "YT_OTHER_PAGE": 19,
     "YT_CHANNEL": 2,
     "HASHTAGS": 1,
@@ -2183,7 +2192,7 @@
    "title": "압구정 100억? 85억? 신고가? 정책 역효과가 만든 시장의 민낯 #부동산 #집값 #압구정",
    "published_kst": "2026-08-23 08:23",
    "duration_s": 62,
-   "views": 1234,
+   "views": 1235,
    "likes": 10,
    "comments": 0,
    "averageViewDuration": 43,
@@ -2435,7 +2444,7 @@
    "title": "🚨정책 쏟아지는데 왜 집값은 더 오를까? (임장왕 분석) #shorts #부동산 #집값 #정책",
    "published_kst": "2026-08-11 08:38",
    "duration_s": 88,
-   "views": 768,
+   "views": 771,
    "likes": 7,
    "comments": 0,
    "averageViewDuration": 61,
@@ -2512,7 +2521,7 @@
    "estimatedMinutesWatched": 370,
    "traffic": {
     "SHORTS": 1231,
-    "YT_SEARCH": 20,
+    "YT_SEARCH": 21,
     "YT_OTHER_PAGE": 17,
     "YT_CHANNEL": 6,
     "NO_LINK_OTHER": 0
@@ -2682,7 +2691,7 @@
    "title": "집값 더 오른다? 이례적인 소비자 심리 분석! #부동산 #집값 #부동산전망",
    "published_kst": "2026-07-29 09:00",
    "duration_s": 58,
-   "views": 711,
+   "views": 712,
    "likes": 6,
    "comments": 0,
    "averageViewDuration": 37,
@@ -3236,7 +3245,7 @@
    "title": "정부가 버린 부동산, 대구가 바로 잡는다 #부동산 #재개발 #정부정책 #대구 #주민중심",
    "published_kst": "2025-12-25 16:15",
    "duration_s": 42,
-   "views": 971,
+   "views": 970,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 18,
@@ -3247,7 +3256,7 @@
    "estimatedMinutesWatched": 131,
    "traffic": {
     "SHORTS": 920,
-    "YT_SEARCH": 36,
+    "YT_SEARCH": 37,
     "YT_OTHER_PAGE": 11,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
@@ -3725,14 +3734,14 @@
    "likes": 47,
    "comments": 5,
    "averageViewDuration": 40,
-   "averageViewPercentage": 91.16,
+   "averageViewPercentage": 91.05,
    "subscribersGained": 3,
    "shares": 36,
-   "engagedViews": 927,
-   "estimatedMinutesWatched": 637,
+   "engagedViews": 929,
+   "estimatedMinutesWatched": 638,
    "traffic": {
     "SHORTS": 1062,
-    "YT_SEARCH": 665,
+    "YT_SEARCH": 670,
     "SUBSCRIBER": 156,
     "RELATED_VIDEO": 112,
     "YT_OTHER_PAGE": 11,
@@ -4679,7 +4688,7 @@
    "title": "청약통장 필요 없는 로또 단지 등장 #청약 #청량리역 #부동산",
    "published_kst": "2025-11-30 19:02",
    "duration_s": 37,
-   "views": 456,
+   "views": 458,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 20,
@@ -4809,7 +4818,7 @@
    "title": "10·15 규제의 참혹한 후폭풍 #부동산 #정부규제",
    "published_kst": "2025-11-29 01:56",
    "duration_s": 58,
-   "views": 1421,
+   "views": 1422,
    "likes": 15,
    "comments": 4,
    "averageViewDuration": 66,
@@ -4899,7 +4908,7 @@
    "title": "대형 오피스텔? 지금 미친 듯이 오른다 #부동산 #오피스텔 #뉴스",
    "published_kst": "2025-11-28 13:44",
    "duration_s": 56,
-   "views": 2434,
+   "views": 2436,
    "likes": 22,
    "comments": 0,
    "averageViewDuration": 34,
