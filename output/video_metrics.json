@@ -1,40 +1,47 @@
 {
- "taken_at": "2026-12-04T23:57:02.226406+00:00",
+ "taken_at": "2026-12-05T23:16:34.698507+00:00",
  "videos": [
   {
    "video_id": "nLsvFX_Lkoc",
    "title": "임대인협회 \"공공매입임대 확대, 세입자 주거비 부담 키울 것\" #공공매입임대 #등록임대 #임대인협회",
    "published_kst": "2026-12-03 19:00",
    "duration_s": 41,
-   "views": 36,
+   "views": 39,
    "likes": 1,
    "comments": 0,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 26,
+   "averageViewPercentage": 65.49,
+   "subscribersGained": 0,
+   "shares": 0,
+   "engagedViews": 11,
+   "estimatedMinutesWatched": 5,
+   "traffic": {
+    "SHORTS": 28,
+    "YT_SEARCH": 2,
+    "NOTIFICATION": 2,
+    "YT_OTHER_PAGE": 1,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "ntbKCLg_rb0",
    "title": "공공매입임대, 나도 들어갈 수 있을까? #공공매입임대 #LH #무주택",
    "published_kst": "2026-12-02 19:00",
    "duration_s": 40,
-   "views": 1016,
+   "views": 1027,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 43,
-   "averageViewPercentage": 108.95000000000002,
+   "averageViewPercentage": 108.91999999999999,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 288,
-   "estimatedMinutesWatched": 226,
+   "engagedViews": 289,
+   "estimatedMinutesWatched": 227,
    "traffic": {
     "SHORTS": 979,
     "YT_SEARCH": 21,
     "YT_OTHER_PAGE": 11,
+    "PLAYLIST": 2,
     "NO_LINK_OTHER": 0
    }
   },
@@ -46,15 +53,15 @@
    "views": 40,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 23,
-   "averageViewPercentage": 51.86999999999999,
+   "averageViewDuration": 24,
+   "averageViewPercentage": 53.17000000000001,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 9,
+   "engagedViews": 10,
    "estimatedMinutesWatched": 4,
    "traffic": {
-    "SHORTS": 23,
-    "YT_SEARCH": 11,
+    "SHORTS": 26,
+    "YT_SEARCH": 12,
     "YT_OTHER_PAGE": 1
    }
   },
@@ -74,7 +81,7 @@
    "estimatedMinutesWatched": 4,
    "traffic": {
     "SHORTS": 91,
-    "YT_SEARCH": 4,
+    "YT_SEARCH": 5,
     "YT_OTHER_PAGE": 1,
     "NO_LINK_OTHER": 0
    }
@@ -95,7 +102,7 @@
    "estimatedMinutesWatched": 11,
    "traffic": {
     "SHORTS": 22,
-    "YT_SEARCH": 1
+    "YT_SEARCH": 2
    }
   },
   {
@@ -106,14 +113,15 @@
    "views": 7,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 14,
-   "averageViewPercentage": 32.67,
+   "averageViewDuration": 17,
+   "averageViewPercentage": 39.35,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 2,
+   "engagedViews": 3,
    "estimatedMinutesWatched": 0,
    "traffic": {
-    "SHORTS": 6
+    "SHORTS": 6,
+    "YT_SEARCH": 1
    }
   },
   {
@@ -247,7 +255,7 @@
    "engagedViews": 13,
    "estimatedMinutesWatched": 6,
    "traffic": {
-    "YT_SEARCH": 38,
+    "YT_SEARCH": 40,
     "SHORTS": 9
    }
   },
@@ -362,15 +370,15 @@
    "views": 40,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 11,
-   "averageViewPercentage": 35.68,
+   "averageViewDuration": 12,
+   "averageViewPercentage": 38.31,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 16,
-   "estimatedMinutesWatched": 3,
+   "engagedViews": 17,
+   "estimatedMinutesWatched": 4,
    "traffic": {
     "SHORTS": 28,
-    "YT_SEARCH": 8,
+    "YT_SEARCH": 10,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
    }
@@ -484,7 +492,7 @@
    "title": "서울 분양전망지수 91.4로 올해 최저…한 달 새 14.3포인트 하락 #분양 #청약 #서울아파트",
    "published_kst": "2026-11-07 19:00",
    "duration_s": 37,
-   "views": 702,
+   "views": 703,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 17,
@@ -556,7 +564,7 @@
    "engagedViews": 38,
    "estimatedMinutesWatched": 41,
    "traffic": {
-    "YT_SEARCH": 129,
+    "YT_SEARCH": 130,
     "SHORTS": 12,
     "YT_CHANNEL": 1
    }
@@ -773,17 +781,17 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 541,
+   "views": 542,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
-   "averageViewPercentage": 76.05,
+   "averageViewPercentage": 76.2,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 178,
+   "engagedViews": 179,
    "estimatedMinutesWatched": 115,
    "traffic": {
-    "YT_SEARCH": 441,
+    "YT_SEARCH": 448,
     "SHORTS": 91,
     "SUBSCRIBER": 1,
     "NO_LINK_OTHER": 0
@@ -980,7 +988,7 @@
    "title": "2027년 서울 입주 물량 바닥…김경민 교수 '격변의 서막' #김경민 #서울아파트 #입주물량",
    "published_kst": "2026-10-13 19:00",
    "duration_s": 53,
-   "views": 1290,
+   "views": 1291,
    "likes": 11,
    "comments": 0,
    "averageViewDuration": 42,
@@ -1350,7 +1358,7 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 974,
+   "views": 978,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 38,
@@ -1360,7 +1368,7 @@
    "engagedViews": 422,
    "estimatedMinutesWatched": 281,
    "traffic": {
-    "YT_SEARCH": 934,
+    "YT_SEARCH": 936,
     "SHORTS": 28,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1399,14 +1407,14 @@
    "likes": 4,
    "comments": 0,
    "averageViewDuration": 65,
-   "averageViewPercentage": 104.15,
+   "averageViewPercentage": 103.58000000000001,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 174,
+   "engagedViews": 175,
    "estimatedMinutesWatched": 195,
    "traffic": {
     "SHORTS": 347,
-    "YT_SEARCH": 31,
+    "YT_SEARCH": 32,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1,
     "NO_LINK_OTHER": 0
@@ -1417,7 +1425,7 @@
    "title": "서울 대학가 원룸 월세 70만원 돌파…서울대 인근 26% 뛰어 #부동산 #월세 #원룸",
    "published_kst": "2026-09-29 19:59",
    "duration_s": 53,
-   "views": 364,
+   "views": 365,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 31,
@@ -1451,7 +1459,7 @@
    "estimatedMinutesWatched": 121,
    "traffic": {
     "SHORTS": 306,
-    "YT_SEARCH": 47,
+    "YT_SEARCH": 48,
     "NO_LINK_OTHER": 0
    }
   },
@@ -1558,7 +1566,7 @@
    "estimatedMinutesWatched": 216,
    "traffic": {
     "SHORTS": 182,
-    "YT_SEARCH": 51,
+    "YT_SEARCH": 52,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 1,
     "NO_LINK_OTHER": 0
@@ -1667,7 +1675,7 @@
    "estimatedMinutesWatched": 323,
    "traffic": {
     "SHORTS": 960,
-    "YT_SEARCH": 38,
+    "YT_SEARCH": 39,
     "YT_OTHER_PAGE": 13,
     "YT_CHANNEL": 1,
     "PLAYLIST": 1,
@@ -2098,7 +2106,7 @@
    "title": "공시가 18% 폭탄! 전세는 더 오른다? #부동산 #공시지가 #공시가",
    "published_kst": "2026-08-27 09:00",
    "duration_s": 54,
-   "views": 2261,
+   "views": 2262,
    "likes": 108,
    "comments": 13,
    "averageViewDuration": 52,
@@ -2109,7 +2117,7 @@
    "estimatedMinutesWatched": 1106,
    "traffic": {
     "SHORTS": 2144,
-    "YT_SEARCH": 93,
+    "YT_SEARCH": 94,
     "YT_OTHER_PAGE": 19,
     "YT_CHANNEL": 2,
     "HASHTAGS": 1,
@@ -2330,7 +2338,7 @@
    "title": "🚨강남 집값 멈칫! 임장왕 긴급진단: 세금 정책 역설! #부동산 #집값 #강남집값",
    "published_kst": "2026-08-16 08:28",
    "duration_s": 75,
-   "views": 1206,
+   "views": 1207,
    "likes": 7,
    "comments": 0,
    "averageViewDuration": 30,
@@ -2422,7 +2430,7 @@
    "title": "집값 하락론자 변심, 이 경고 놓치면 후회! #부동산 #집값 #부동산전망",
    "published_kst": "2026-08-12 08:43",
    "duration_s": 70,
-   "views": 1156,
+   "views": 1157,
    "likes": 13,
    "comments": 0,
    "averageViewDuration": 36,
@@ -2444,7 +2452,7 @@
    "title": "🚨정책 쏟아지는데 왜 집값은 더 오를까? (임장왕 분석) #shorts #부동산 #집값 #정책",
    "published_kst": "2026-08-11 08:38",
    "duration_s": 88,
-   "views": 771,
+   "views": 772,
    "likes": 7,
    "comments": 0,
    "averageViewDuration": 61,
@@ -2455,7 +2463,7 @@
    "estimatedMinutesWatched": 334,
    "traffic": {
     "SHORTS": 744,
-    "YT_SEARCH": 13,
+    "YT_SEARCH": 16,
     "YT_OTHER_PAGE": 9,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
@@ -2532,7 +2540,7 @@
    "title": "도쿄 집값 진짜 꺾였을까? 부동산 임장왕이 말하는 숫자 뒤 진실! #부동산 #집값 #도쿄부동산",
    "published_kst": "2026-08-07 10:45",
    "duration_s": 87,
-   "views": 1039,
+   "views": 1040,
    "likes": 5,
    "comments": 0,
    "averageViewDuration": 30,
@@ -2703,7 +2711,7 @@
    "traffic": {
     "SHORTS": 697,
     "YT_OTHER_PAGE": 10,
-    "YT_SEARCH": 4,
+    "YT_SEARCH": 5,
     "NO_LINK_OTHER": 0
    }
   },
@@ -4691,15 +4699,15 @@
    "views": 458,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 54.15,
+   "averageViewDuration": 19,
+   "averageViewPercentage": 53.349999999999994,
    "subscribersGained": 0,
    "shares": 4,
-   "engagedViews": 79,
+   "engagedViews": 81,
    "estimatedMinutesWatched": 33,
    "traffic": {
     "SHORTS": 416,
-    "YT_SEARCH": 31,
+    "YT_SEARCH": 33,
     "YT_OTHER_PAGE": 5,
     "YT_CHANNEL": 4,
     "NO_LINK_OTHER": 0
@@ -4832,6 +4840,7 @@
     "YT_SEARCH": 10,
     "YT_OTHER_PAGE": 9,
     "YT_CHANNEL": 4,
+    "SUBSCRIBER": 1,
     "SOUND_PAGE": 1,
     "NO_LINK_OTHER": 0
    }
