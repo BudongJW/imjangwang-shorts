@@ -2799,6 +2799,68 @@ def _subjectless_see_problems(script: str, source_text: str) -> list[tuple[str, 
             out.append((sent[:40], "기사에서는 남의 주장인데 주어 없이 '~고 봅니다'로 맺어 진행자 판단처럼 들린다"))
     return out
 
+
+# 사람이 따옴표 없이 댄 숫자를 누구 말인지 빼고 사실로 말한 문장. 12-06 초안(뉴시스, 정태익
+# 더하이에듀 대표 유튜브 발언): 기사는 "정 대표에 따르면 … 계약갱신요구권을 모두 사용한 가구는
+# 약 5만 가구다. 이들은 … 최소 30~40%, 일부 지역에서는 60~70%까지 올려줘야 하는 상황이라는
+# 것이다"였는데 대본은 "… 세입자 약 5만 가구는 … 30에서 40퍼센트 … 올려줘야 하는 상황입니다"였다.
+# 따옴표 검사(_uncited_expert_problems)는 '~에 따르면', '~라는 것이다' 꼴을 못 본다. 대본 문장의
+# 숫자가 든 기사 문장이 모두 사람의 말로 쓰였는데 대본 문장에 말한 이가 없으면 잡는다.
+_PERSON_TITLE = (r"(?:평론가|교수|위원|대표|연구원|소장|팀장|실장|애널리스트|전문가|센터장|이사|"
+                 r"변호사|세무사|회계사|중개사)")
+_PERSON_SAYS_RE = re.compile(_PERSON_TITLE + r"(?:에|의)?\s?따르면|(?<![가-힣])그(?:에|의)?\s?따르면")
+_INDIRECT_END_RE = re.compile(r"(?:라는|다는)\s?(?:것|얘기|설명|주장)이다\.?\s*$")
+
+
+def _person_claim_sents(source_text: str) -> list[tuple[str, bool]]:
+    sents = [x.strip() for x in _SRC_SPLIT_RE.split(source_text or "") if x.strip()]
+    out, prev = [], False
+    for x in sents:
+        said = bool(_PERSON_SAYS_RE.search(x)) or (prev and bool(_INDIRECT_END_RE.search(x)))
+        out.append((x, said))
+        prev = said or bool(re.search(_PERSON_TITLE, x))
+    return out
+
+
+def _person_number_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    claims = _person_claim_sents(source_text)
+    out = []
+    for sent in _CHECK_SPLIT_RE.split(script or ""):
+        sent = sent.strip()
+        if not sent or _SCRIPT_ATTR_RE.search(sent) or _Q_END_RE.search(sent):
+            continue
+        for n, u, _, _ in _qnum_tokens(sent):
+            hits = [said for x, said in claims
+                    if any(sn == n and su == u for sn, su, _, _ in _qnum_tokens(x))]
+            if hits and all(hits):
+                out.append((sent[:40], f"기사에서는 사람이 한 말인 숫자({n}{u})인데 누구 말인지 빼고 사실로 말했다"))
+                break
+    return out
+
+
+# 기사는 '~ㄹ 수 있다는 경고'인데 대본은 지금 벌어지는 일("~고 있습니다")로 말한 문장. 12-06 초안:
+# 기사 첫 문장 "전셋값은 빠르게 오르면서 내년 세입자들의 주거 불안이 커질 수 있다는 경고가
+# 나왔다"가 대본에서 "… 세입자들의 주거 불안이 커지고 있습니다"가 됐다.
+_PROGRESSIVE_END_RE = re.compile(r"([가-힣]{2,})고\s?있습니다[.!]?$")
+_SRC_WARN_RE = re.compile(r"수\s?있|가능성|우려|경고|전망")
+
+
+def _progressive_hedge_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    src_st = [(x, _stems(x)) for x in _SRC_SPLIT_RE.split(source_text or "") if x.strip()]
+    out = []
+    for sent in _CHECK_SPLIT_RE.split(script or ""):
+        sent = sent.strip()
+        m = _PROGRESSIVE_END_RE.search(sent)
+        if not m or _SCRIPT_MAYBE_RE.search(sent) or _SCRIPT_ATTR_RE.search(sent):
+            continue
+        stem = m.group(1)
+        pat = re.compile(re.escape(stem[:-1]) + _syllable_any_coda(stem[-1]))
+        st = _stems(sent)
+        cands = [x for x, ss in src_st if pat.search(x) and len(st & ss) >= 3]
+        if cands and all(_SRC_WARN_RE.search(x[pat.search(x).start():]) for x in cands):
+            out.append((sent[:40], f"기사는 '~ㄹ 수 있다'로 쓴 일('{stem}')을 대본은 지금 일어나는 일로 말했다"))
+    return out
+
 # 기사가 'N월 누적'으로 쓴 숫자를 N월 한 달 값처럼 말한 문장. 11-08 초안: 기사는 "10월 누적
 # 통계 기준 서울 강남구 아파트값 변동률 … 한국부동산원은 -1.38%"였는데 대본은 "10월 서울 강남
 # 아파트값 통계, 기관별 하락률이 …"로 열고 바로 1.38% 하락을 댔다. 10월 한 달 하락률로 들린다.
@@ -3104,6 +3166,7 @@ def script_defects(text: str, hay: str, title: str = "",
          + _suspect_deed_problems(text, hay) + _only_way_problems(text, hay)
          + _pushed_out_problems(text, hay) + _rare_must_problems(text, hay)
          + _subjectless_see_problems(text, hay)
+         + _person_number_problems(text, hay) + _progressive_hedge_problems(text, hay)
          + _host_voice_problems(text, hay, title)
          + _dequoted_title_problems(text, title)
          + _direction_problems(text))
