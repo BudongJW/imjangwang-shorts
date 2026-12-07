@@ -4244,35 +4244,5 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
-  },
-  {
-    "title": "서울 아파트 전셋값 급등…국평 5억원 이하 도봉구뿐, 내년 전세대란 우려",
-    "video_id": "draft-47733512286",
-    "date": "2026-12-07T02:10:25.410974",
-    "title_style": "인용",
-    "len_mode": "normal",
-    "script_chars": 166,
-    "source": "패트론타임스",
-    "topic_score": 0,
-    "recency_score": 0,
-    "media": [
-      "p36475843",
-      "p4568710",
-      "p4569338",
-      "p20849998",
-      "p37384704",
-      "p12640884"
-    ],
-    "layout": "2026-11-26",
-    "exp": {
-      "len_mode": "normal",
-      "hook_card": "off",
-      "bg_mode": "graphic",
-      "outro_q": "off",
-      "title_q": "off",
-      "article_pos": "late",
-      "bgm": "on",
-      "cut_pace": "3s"
-    }
   }
 ]
