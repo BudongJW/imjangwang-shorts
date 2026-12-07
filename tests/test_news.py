@@ -140,3 +140,14 @@ def test_loan_photo_dropped_when_article_has_no_loan():
         assert not im._offtopic(meta)
     finally:
         im.ARTICLE_TEXT = old
+
+
+def test_column_with_trailing_expert_byline_is_opinion():
+    # 12-07: '박합수의 부동산 끝판' 연재 칼럼이 본문 끝 필자 표시만 있어 뉴스로 골라졌다.
+    from types import SimpleNamespace
+    from src.collector.news import _is_opinion
+    col = SimpleNamespace(title="강남·용산 '로또청약' 큰 장 … 자금조달 전략부터 짜라",
+                          summary="청약 전략을 세울 때는 다음을 챙겨야 한다. … [박합수 건국대 부동산대학원 겸임교수]")
+    news = SimpleNamespace(title="서울 아파트값 하락", summary="서울 아파트값이 내렸다. [박재영 기자 / 김중황 기자]")
+    assert _is_opinion(col)
+    assert not _is_opinion(news)

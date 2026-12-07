@@ -580,9 +580,20 @@ _OPINION_TITLE_RE = re.compile(r"\[(?:기고|칼럼|시론|사설|기자수첩|�
 _OPINION_BODY_RE = re.compile(r"다음은\s*\S{1,20}(?:\s\S{1,20}){0,2}의\s*글이다|필자는|\(필자")
 
 
+# 끝에 붙은 필자 표시. 12-07 초안: 매일경제 "강남·용산 '로또청약' 큰 장 … 자금조달 전략부터 짜라"는
+# '박합수의 부동산 끝판' 연재 칼럼이었고 본문 끝이 "[박합수 건국대 부동산대학원 겸임교수]"였다.
+# 제목에도 본문에도 '기고·필자' 표시가 없어 통과했고, 대본은 교수의 청약 조언을 진행자 말로 읽었다.
+# 기자 서명("[홍길동 기자]")은 직함 목록에 없어 걸리지 않는다. 지정 대본 기사 89편에 걸린 것은 없다.
+_OPINION_BYLINE_RE = re.compile(
+    r"\[[가-힣]{2,4}\s[^\]\[]{0,40}(?:교수|연구위원|전문위원|위원|대표|소장|원장|변호사|세무사|회계사|"
+    r"애널리스트)\]\s*$")
+
+
 def _is_opinion(art) -> bool:
+    summary = getattr(art, "summary", "") or ""
     return bool(_OPINION_TITLE_RE.search(getattr(art, "title", "") or "")
-                or _OPINION_BODY_RE.search(getattr(art, "summary", "") or ""))
+                or _OPINION_BODY_RE.search(summary)
+                or _OPINION_BYLINE_RE.search(summary[-120:]))
 
 
 # 분양 홍보 기사도 쓰지 않는다. 앞은 뉴스처럼 시작하지만 뒤는 건설사 단지
