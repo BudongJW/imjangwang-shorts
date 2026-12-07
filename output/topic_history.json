@@ -4244,40 +4244,5 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
-  },
-  {
-    "title": "강남·용산 '로또청약' 큰 장 … 자금조달 전략부터 짜라",
-    "video_id": "draft-47713148939",
-    "date": "2026-12-06T22:59:11.377148",
-    "title_style": "주장",
-    "len_mode": "normal",
-    "script_chars": 330,
-    "source": "매일경제",
-    "age_days": 0.634057972175926,
-    "topic_score": 8,
-    "recency_score": 4,
-    "media": [
-      "p33114817",
-      "p18771718",
-      "p20564060",
-      "p39125435",
-      "p20849998",
-      "p37384704"
-    ],
-    "nums": [
-      "1.79e+10원",
-      "20%"
-    ],
-    "layout": "2026-11-26",
-    "exp": {
-      "len_mode": "normal",
-      "hook_card": "off",
-      "bg_mode": "graphic",
-      "outro_q": "off",
-      "title_q": "off",
-      "article_pos": "late",
-      "bgm": "on",
-      "cut_pace": "3s"
-    }
   }
 ]
