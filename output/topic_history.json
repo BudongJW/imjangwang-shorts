@@ -4244,5 +4244,43 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "\"종부세 늘면 세입자도 부담\"…서울 전월세·반전세 가속화 우려",
+    "video_id": "draft-47968297255",
+    "date": "2026-12-08T02:10:40.259208",
+    "title_style": "인용",
+    "len_mode": "normal",
+    "script_chars": 238,
+    "source": "뉴시스",
+    "age_days": 0.46481187076388886,
+    "topic_score": 12,
+    "recency_score": 4,
+    "media": [
+      "p1591158",
+      "p8293716",
+      "p3943723",
+      "p3943722",
+      "p5752031",
+      "p6120253",
+      "v6781912",
+      "v7247861",
+      "v7710753"
+    ],
+    "nums": [
+      "1e+08원",
+      "500000원"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "graphic",
+      "outro_q": "on",
+      "title_q": "off",
+      "article_pos": "early",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
