@@ -2484,8 +2484,11 @@ def _injected_price_problems(script: str, source_text: str) -> list[tuple[str, s
 # "자본 차익보다 임대 수익을 노리는 투자 상품인 오피스텔의 특성상 높은 금리는 매수 심리를
 # 위축시킬 수밖에 없습니다"가 됐다. _opinion_problems는 '전망·우려' 같은 의견 표지가 있는
 # 따옴표만 보므로 이런 설명형 발언을 놓친다. 기관 발표(부동산원 등)는 보지 않는다.
+# 성만 쓴 꼴("정 대표는")도 본다. 12-08 초안: 기사는 첫 언급 뒤로 "정 대표는 \"전세자금대출이 많이
+# 나오지 않다 보니 반전세로 계약하는 분들이 많다\""처럼 성만 썼는데, 이름을 두 글자 이상으로만 찾아
+# 대본의 "전세자금대출이 많이 나오지 않아 … 반전세 계약도 늘고 있습니다"를 놓쳤다.
 _PERSON_BEFORE_QUOTE_RE = re.compile(
-    r"([가-힣]{2,4})\s?(?:[가-힣A-Za-z]{0,12}\s)?[가-힣]{0,8}(?:평론가|교수|위원|대표|연구원|소장|팀장|실장|"
+    r"([가-힣]{1,4})\s?(?:[가-힣A-Za-z]{0,12}\s)?[가-힣]{0,8}(평론가|교수|위원|대표|연구원|소장|팀장|실장|"
     r"애널리스트|전문가|센터장|이사|변호사|세무사|회계사|중개사)\s?(?:은|는|이|가)?\s*$")
 
 
@@ -2495,7 +2498,9 @@ def _uncited_expert_problems(script: str, source_text: str) -> list[tuple[str, s
     for m in re.finditer(r"[“\"]([^”\"]{10,200})[”\"]", src):
         pm = _PERSON_BEFORE_QUOTE_RE.search(src[max(0, m.start() - 40):m.start()])
         if pm:
-            spans.append((m.group(1), pm.group(1)))
+            # 한 글자(성)는 다른 낱말에 흔히 들어 있어("정부", "결정") 직함을 붙여 찾는다.
+            name = pm.group(1) if len(pm.group(1)) >= 2 else f"{pm.group(1)} {pm.group(2)}"
+            spans.append((m.group(1), name))
     out = []
     for sent in _CHECK_SPLIT_RE.split(script or ""):
         sent = sent.strip()
