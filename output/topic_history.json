@@ -4281,5 +4281,39 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "HUG, 정비보증 신탁사 상환책임 부담 완화…주택공급 확대 지원",
+    "video_id": "draft-48742938614",
+    "date": "2026-12-11T08:16:19.764530",
+    "title_style": "주장",
+    "len_mode": "normal",
+    "script_chars": 361,
+    "source": "연합뉴스",
+    "age_days": 0.2707673374537037,
+    "topic_score": 12,
+    "recency_score": 4,
+    "media": [
+      "p2246789",
+      "p2246792",
+      "p26630511",
+      "p20329131",
+      "p2122447",
+      "p39474791",
+      "v8555728",
+      "v8814706",
+      "v34812214"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "photo",
+      "outro_q": "off",
+      "title_q": "off",
+      "article_pos": "late",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
