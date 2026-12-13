@@ -1,5 +1,5 @@
 {
- "taken_at": "2026-12-12T08:47:20.725669+00:00",
+ "taken_at": "2026-12-13T02:08:40.645238+00:00",
  "videos": [
   {
    "video_id": "TxKlYdyR9Ws",
@@ -10,13 +10,13 @@
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 49,
-   "averageViewPercentage": 118.63999999999999,
+   "averageViewPercentage": 116.86000000000001,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 168,
+   "engagedViews": 171,
    "estimatedMinutesWatched": 145,
    "traffic": {
-    "SHORTS": 432,
+    "SHORTS": 436,
     "YT_SEARCH": 5,
     "NO_LINK_OTHER": 0
    }
@@ -182,7 +182,7 @@
    "engagedViews": 10,
    "estimatedMinutesWatched": 5,
    "traffic": {
-    "YT_SEARCH": 22,
+    "YT_SEARCH": 23,
     "SHORTS": 13
    }
   },
@@ -249,7 +249,7 @@
    "title": "지방 새 아파트 분양가, 기존 시세의 두 배 안팎 #미분양 #분양가 #지방아파트",
    "published_kst": "2026-11-21 19:00",
    "duration_s": 39,
-   "views": 24,
+   "views": 25,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 30,
@@ -260,7 +260,7 @@
    "estimatedMinutesWatched": 3,
    "traffic": {
     "SHORTS": 16,
-    "YT_SEARCH": 7,
+    "YT_SEARCH": 8,
     "NO_LINK_OTHER": 0
    }
   },
@@ -348,7 +348,7 @@
    "title": "노도강·금관구 월세 300만원 넘는 거래 41건…1년 새 2.7배 #월세 #노도강 #금관구",
    "published_kst": "2026-11-15 19:00",
    "duration_s": 38,
-   "views": 353,
+   "views": 354,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 20,
@@ -402,7 +402,7 @@
    "estimatedMinutesWatched": 5,
    "traffic": {
     "SHORTS": 28,
-    "YT_SEARCH": 19,
+    "YT_SEARCH": 21,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
    }
@@ -627,7 +627,7 @@
    "engagedViews": 13,
    "estimatedMinutesWatched": 6,
    "traffic": {
-    "YT_SEARCH": 18,
+    "YT_SEARCH": 19,
     "SHORTS": 17
    }
   },
@@ -805,17 +805,17 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 546,
+   "views": 547,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
-   "averageViewPercentage": 75.84,
+   "averageViewPercentage": 75.47,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 180,
+   "engagedViews": 181,
    "estimatedMinutesWatched": 116,
    "traffic": {
-    "YT_SEARCH": 453,
+    "YT_SEARCH": 454,
     "SHORTS": 91,
     "SUBSCRIBER": 1,
     "NO_LINK_OTHER": 0
@@ -926,17 +926,17 @@
    "title": "강동 3억대 새 아파트…매달 토지임대료 51만원 #고덕강일 #토지임대부 #SH",
    "published_kst": "2026-10-17 19:00",
    "duration_s": 52,
-   "views": 1473,
+   "views": 1474,
    "likes": 8,
    "comments": 2,
    "averageViewDuration": 39,
-   "averageViewPercentage": 76.66,
+   "averageViewPercentage": 76.51,
    "subscribersGained": 2,
    "shares": 5,
-   "engagedViews": 459,
-   "estimatedMinutesWatched": 323,
+   "engagedViews": 460,
+   "estimatedMinutesWatched": 324,
    "traffic": {
-    "YT_SEARCH": 1364,
+    "YT_SEARCH": 1366,
     "SHORTS": 104,
     "YT_CHANNEL": 2,
     "YT_OTHER_PAGE": 1,
@@ -1023,7 +1023,7 @@
    "estimatedMinutesWatched": 421,
    "traffic": {
     "SHORTS": 1109,
-    "YT_SEARCH": 174,
+    "YT_SEARCH": 175,
     "YT_OTHER_PAGE": 6,
     "PLAYLIST": 3,
     "NOTIFICATION": 2,
@@ -1392,7 +1392,7 @@
    "engagedViews": 437,
    "estimatedMinutesWatched": 290,
    "traffic": {
-    "YT_SEARCH": 965,
+    "YT_SEARCH": 968,
     "SHORTS": 28,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1453,14 +1453,14 @@
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 31,
-   "averageViewPercentage": 59.260000000000005,
+   "averageViewPercentage": 59.08,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 137,
-   "estimatedMinutesWatched": 77,
+   "engagedViews": 138,
+   "estimatedMinutesWatched": 78,
    "traffic": {
     "SHORTS": 230,
-    "YT_SEARCH": 135,
+    "YT_SEARCH": 136,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 1,
@@ -1496,14 +1496,14 @@
    "likes": 12,
    "comments": 0,
    "averageViewDuration": 71,
-   "averageViewPercentage": 133,
+   "averageViewPercentage": 132.85,
    "subscribersGained": 2,
    "shares": 12,
-   "engagedViews": 603,
+   "engagedViews": 604,
    "estimatedMinutesWatched": 734,
    "traffic": {
     "SHORTS": 1119,
-    "YT_SEARCH": 37,
+    "YT_SEARCH": 38,
     "YT_OTHER_PAGE": 8,
     "SOUND_PAGE": 1,
     "NO_LINK_OTHER": 0
@@ -1524,7 +1524,7 @@
    "engagedViews": 240,
    "estimatedMinutesWatched": 173,
    "traffic": {
-    "YT_SEARCH": 398,
+    "YT_SEARCH": 399,
     "SHORTS": 297,
     "YT_OTHER_PAGE": 6,
     "SUBSCRIBER": 3,
@@ -1579,7 +1579,7 @@
    "title": "\"강남 30평대 3억에 가능\"? 마곡은 건물값만 4억 #부동산 #토지임대부 #반값아파트",
    "published_kst": "2026-09-27 15:30",
    "duration_s": 61,
-   "views": 238,
+   "views": 239,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 143,
@@ -1669,15 +1669,15 @@
    "views": 289,
    "likes": 9,
    "comments": 1,
-   "averageViewDuration": 42,
-   "averageViewPercentage": 75.11,
+   "averageViewDuration": 41,
+   "averageViewPercentage": 74.32,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 98,
-   "estimatedMinutesWatched": 72,
+   "engagedViews": 100,
+   "estimatedMinutesWatched": 74,
    "traffic": {
     "SHORTS": 235,
-    "YT_SEARCH": 44,
+    "YT_SEARCH": 50,
     "YT_OTHER_PAGE": 2,
     "NO_LINK_OTHER": 1,
     "HASHTAGS": 1
@@ -1688,7 +1688,7 @@
    "title": "\"아파트 공사비 30% 급등\" 최도영 교수 분석의 속뜻 #부동산 #아파트 #공사비",
    "published_kst": "2026-09-21 12:58",
    "duration_s": 55,
-   "views": 1018,
+   "views": 1021,
    "likes": 8,
    "comments": 0,
    "averageViewDuration": 52,
@@ -1699,7 +1699,7 @@
    "estimatedMinutesWatched": 323,
    "traffic": {
     "SHORTS": 960,
-    "YT_SEARCH": 40,
+    "YT_SEARCH": 42,
     "YT_OTHER_PAGE": 13,
     "YT_CHANNEL": 1,
     "PLAYLIST": 1,
@@ -1924,7 +1924,7 @@
    "estimatedMinutesWatched": 698,
    "traffic": {
     "SHORTS": 1583,
-    "YT_SEARCH": 77,
+    "YT_SEARCH": 78,
     "YT_CHANNEL": 4,
     "YT_OTHER_PAGE": 4,
     "HASHTAGS": 2,
@@ -2130,7 +2130,7 @@
    "title": "공시가 18% 폭탄! 전세는 더 오른다? #부동산 #공시지가 #공시가",
    "published_kst": "2026-08-27 09:00",
    "duration_s": 54,
-   "views": 2263,
+   "views": 2264,
    "likes": 108,
    "comments": 13,
    "averageViewDuration": 52,
@@ -3764,7 +3764,7 @@
    "title": "토지배당법의 숨겨진 진실 #부동산 #토지배당법 #기본소득당 #정부정책 #집값상승 #세금폭탄",
    "published_kst": "2025-12-12 09:13",
    "duration_s": 44,
-   "views": 2022,
+   "views": 2024,
    "likes": 47,
    "comments": 5,
    "averageViewDuration": 40,
@@ -3775,7 +3775,7 @@
    "estimatedMinutesWatched": 638,
    "traffic": {
     "SHORTS": 1062,
-    "YT_SEARCH": 670,
+    "YT_SEARCH": 671,
     "SUBSCRIBER": 156,
     "RELATED_VIDEO": 112,
     "YT_OTHER_PAGE": 11,
