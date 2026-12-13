@@ -151,3 +151,12 @@ def test_column_with_trailing_expert_byline_is_opinion():
     news = SimpleNamespace(title="서울 아파트값 하락", summary="서울 아파트값이 내렸다. [박재영 기자 / 김중황 기자]")
     assert _is_opinion(col)
     assert not _is_opinion(news)
+
+
+def test_listing_ad_title_is_promo():
+    # 12-09: 매경부동산 추천매물 목록 기사를 뉴스로 골랐다.
+    from types import SimpleNamespace
+    from src.collector.news import _is_promo
+    assert _is_promo(SimpleNamespace(title="[12/9, 매경부동산 추천매물] 송파구 대단지 투자용 재건축 상가 12억 등",
+                                     summary=""))
+    assert not _is_promo(SimpleNamespace(title="서울 매매 매물 연초보다 40% 이상 늘어", summary=""))
