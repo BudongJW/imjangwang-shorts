@@ -160,3 +160,19 @@ def test_listing_ad_title_is_promo():
     assert _is_promo(SimpleNamespace(title="[12/9, 매경부동산 추천매물] 송파구 대단지 투자용 재건축 상가 12억 등",
                                      summary=""))
     assert not _is_promo(SimpleNamespace(title="서울 매매 매물 연초보다 40% 이상 늘어", summary=""))
+
+
+def test_seoul_landmark_dropped_for_regional_article():
+    # 12-13: 제주 미분양 기사에 남산타워 사진이 떴다.
+    from src.collector import images as im
+    meta = {"alt": "서울의 도심 풍경, 남산타워, 분주한 교통 및 높은 마천루", "url": "x"}
+    plain = {"alt": "서울의 현대적인 건물과 녹지", "url": "y"}
+    old = im.ARTICLE_TEXT
+    try:
+        im.ARTICLE_TEXT = "제주에서 미분양된 대형 아파트 단지들이 통째로 공매에 넘겨지고 있다"
+        assert im._offtopic(meta)
+        assert not im._offtopic(plain)
+        im.ARTICLE_TEXT = "서울 아파트값이 올랐다"
+        assert not im._offtopic(meta)
+    finally:
+        im.ARTICLE_TEXT = old

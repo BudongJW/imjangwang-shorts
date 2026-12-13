@@ -241,6 +241,22 @@ _TOPIC_WORD_PHOTO = [
 ]
 
 
+# 지방 기사에 서울 명소. 12-13 지정 영상(제주 미분양 공매)에 "서울의 도심 풍경, 남산타워 …" 사진이
+# '효성해링턴 플레이스도 425가구' 카드 밑에 떴다(12-01 세종 영상에도 남산타워 야경). 이름 없는 서울
+# 거리 사진은 그대로 두고, 한눈에 서울로 보이는 명소만 기사에 서울·수도권이 없을 때 뺀다.
+_SEOUL_LANDMARK_RE = re.compile(
+    r"남산|N\s?서울\s?타워|namsan|seoul\s?tower|롯데\s?월드\s?타워|lotte\s?world\s?tower|한강|han\s?river|"
+    r"63\s?빌딩|광화문|경복궁", re.I)
+_REGIONAL_ART_RE = re.compile(r"제주|부산|대구|대전|광주|울산|세종|강원|충북|충남|전북|전남|경북|경남|창원|전주|포항")
+
+
+def _seoul_landmark_mismatch(text: str) -> bool:
+    art = ARTICLE_TEXT or ""
+    if not art or not _REGIONAL_ART_RE.search(art) or re.search(r"서울|수도권", art):
+        return False
+    return bool(_SEOUL_LANDMARK_RE.search(text))
+
+
 def _topic_mismatch(text: str) -> bool:
     art = ARTICLE_TEXT or ""
     return bool(art) and any(p.search(text) and not a.search(art) for p, a in _TOPIC_WORD_PHOTO)
@@ -249,7 +265,7 @@ def _topic_mismatch(text: str) -> bool:
 def _offtopic(meta: dict) -> bool:
     text = f"{meta.get('alt') or ''} {meta.get('url') or ''}".replace("-", " ")
     if (_OFFTOPIC_RE.search(text) or _FOREIGN_RE.search(text) or _other_region(text)
-            or _topic_mismatch(text)):
+            or _topic_mismatch(text) or _seoul_landmark_mismatch(text)):
         return True
     from datetime import datetime, timezone, timedelta
     month = datetime.now(timezone(timedelta(hours=9))).month
