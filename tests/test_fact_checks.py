@@ -222,3 +222,11 @@ def test_shape_problems():
     assert any("첫 문장이 질문" in w for w in why)
     ok = "세종 분양, 청약 몇 곳까지 넣을 수 있을까요? " + "일반공급에서 1인당 최대 3곳입니다. " * 15
     assert _shape_problems(ok, title_q=True) == []
+
+
+def test_first_question_becomes_title():
+    # 12-13: 질문형 제목 팔인데 제목이 헤드라인형이었다. 대본 첫 질문을 제목으로 쓴다.
+    from src.script_gen.generator import _first_question
+    assert _first_question("제주도 아파트가 통째로 공매에 넘겨진 이유, 아시나요. 단지는 …") == \
+        "제주도 아파트가 통째로 공매에 넘겨진 이유, 아시나요?"
+    assert _first_question("서울 아파트값이 올랐습니다. 왜 그럴까요?") == ""

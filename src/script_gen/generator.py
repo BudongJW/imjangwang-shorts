@@ -3199,6 +3199,18 @@ def _shape_problems(script: str, title_q: bool = False) -> list[str]:
     return out
 
 
+def _first_question(script: str, limit: int = 38) -> str:
+    """대본 첫 문장이 질문꼴이면 물음표로 끝나는 제목으로, 아니면 ""."""
+    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", script or "") if x.strip()]
+    if not sents:
+        return ""
+    q = sents[0].rstrip(".!")
+    if not re.search(r"(?:까요|나요|가요|ㄹ까|을까|일까|는지요|습니까)\??$", q):
+        return ""
+    q = q if q.endswith("?") else q + "?"
+    return q if len(q) <= limit else ""
+
+
 def generate(art) -> ShortPlan:
     body = (getattr(art, "summary", "") or "").strip()
     has_body = len(body) >= MIN_BODY_FOR_STATS
@@ -3396,7 +3408,16 @@ def generate(art) -> ShortPlan:
         t = _soften_verdict(str(data["youtube_title"]), f"{getattr(art, 'title', '')} {body}")
         data["youtube_title"] = t or _headline_title(getattr(art, "title", ""))
     if title_q and not str(data.get("youtube_title", "")).strip()[:38].rstrip().endswith("?"):
-        note(f"실험 질문형 제목: on 팔인데 제목이 질문이 아니다({str(data.get('youtube_title', ''))[:30]})")
+        # 대본 첫 문장이 질문이면 그 문장을 제목으로 쓴다. 12-13 초안: 첫 문장은 "제주도 아파트가 통째로
+        # 공매에 넘겨진 이유, 아시나요."였는데 제목은 "제주 대형 미분양 아파트 통째로 공매행"이라 질문형
+        # 팔 표본에 헤드라인형 제목이 섞였다(12-06에도 같은 일).
+        first = _first_question(script)
+        if first:
+            note(f"실험 질문형 제목: on 팔인데 제목이 질문이 아니라 대본 첫 질문으로 바꿈"
+                 f"({str(data.get('youtube_title', ''))[:20]} → {first})")
+            data["youtube_title"] = first
+        else:
+            note(f"실험 질문형 제목: on 팔인데 제목이 질문이 아니다({str(data.get('youtube_title', ''))[:30]})")
     plan = ShortPlan(
         headline=headline,
         hook_word=_clean_script(normalize_caption(str(data.get("hook_word", headline[0].split()[0] if headline else "")))),
