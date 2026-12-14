@@ -176,3 +176,12 @@ def test_seoul_landmark_dropped_for_regional_article():
         assert not im._offtopic(meta)
     finally:
         im.ARTICLE_TEXT = old
+
+
+def test_column_that_says_so_in_lead_is_opinion():
+    # 12-14: 한경 로앤비즈 'Law Street' 칼럼이 뉴스로 골라졌다.
+    from types import SimpleNamespace
+    from src.collector.news import _is_opinion
+    col = SimpleNamespace(title="정부 말만 믿고 임대주택 했는데…양도세 폭탄이라고요? [김용우의 각개전투]",
+                          summary="한경 로앤비즈의 'Law Street' 칼럼은 기업과 개인에게 실용적인 법률 지식을 제공합니다.")
+    assert _is_opinion(col)

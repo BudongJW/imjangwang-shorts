@@ -589,10 +589,17 @@ _OPINION_BYLINE_RE = re.compile(
     r"애널리스트)\]\s*$")
 
 
+# 본문 첫머리에서 스스로 칼럼이라고 밝힌 글. 12-14 초안: 한국경제 "정부 말만 믿고 임대주택
+# 했는데…양도세 폭탄이라고요? [김용우의 각개전투]"는 본문 첫머리가 "한경 로앤비즈의 'Law Street'
+# 칼럼은 … 전문 변호사들이 …"였다. 본문이 2,500자에서 잘려 끝의 필자 표시는 보이지 않았다.
+_OPINION_LEAD_RE = re.compile(r"칼럼(?:은|입니다|이다)|['‘][^'’]{1,30}['’]\s*칼럼")
+
+
 def _is_opinion(art) -> bool:
     summary = getattr(art, "summary", "") or ""
     return bool(_OPINION_TITLE_RE.search(getattr(art, "title", "") or "")
                 or _OPINION_BODY_RE.search(summary)
+                or _OPINION_LEAD_RE.search(summary[:600])
                 or _OPINION_BYLINE_RE.search(summary[-120:]))
 
 
