@@ -3366,10 +3366,14 @@ def generate(art) -> ShortPlan:
                         f"{len(cut)}자만 남았다. 지운 이유: " + " / ".join(lwhy[:3]) + ".\n"
                         f"이 문제를 피해서 {SCRIPT_CHARS_MIN}~{SCRIPT_CHARS_MAX}자로 다시 써라. "
                         "기사 제목의 주제를 빠뜨리지 말고, 기사에 있는 사실(숫자, 누가 무엇을 "
-                        "했는지)로 채운다. 남의 의견은 누구 말인지 밝힌다.")
+                        "했는지)로 채운다. 남의 의견은 누구 말인지 밝힌다."
+                        + (" 첫 문장은 youtube_title과 같은 질문으로 시작한다." if title_q else ""))
                     data4 = _parse_json(raw4) if raw4 else None
                     s4 = str((data4 or {}).get("script", ""))
-                    if s4 and not _defects(s4)[0] and len(s4) >= SCRIPT_CHARS_MIN * 0.9:
+                    # 모양 검사도 다시 본다. 12-14 초안: 이 재요청본이 질문형 팔인데 "… 나만 집 못
+                    # 사나 불안하시죠."로 시작했고 355자였다. 첫 판은 모양 검사를 통과했었다.
+                    if (s4 and not _defects(s4)[0] and len(s4) >= SCRIPT_CHARS_MIN * 0.9
+                            and not any("질문" in w or "넘는 문장" in w for w in _shape_problems(s4, title_q))):
                         data = data4
                         note(f"대본: 삭제 후 {len(cut)}자로 짧아 재요청으로 교체({len(s4)}자)")
                     else:
