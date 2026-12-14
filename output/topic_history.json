@@ -4279,5 +4279,41 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "‘원수에 권유’ 주택 분양자 입주지연 피해…법원이 지목한 책임자 보니",
+    "video_id": "draft-49229604977",
+    "date": "2026-12-14T06:48:14.033944",
+    "title_style": "질문",
+    "len_mode": "normal",
+    "script_chars": 366,
+    "source": "매일경제",
+    "age_days": 0.06533278916666667,
+    "topic_score": 8,
+    "recency_score": 4,
+    "media": [
+      "p20130509",
+      "p10222273",
+      "p38975395",
+      "p11438347",
+      "p34574601",
+      "p41389773"
+    ],
+    "nums": [
+      "10%",
+      "19명",
+      "69%"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "graphic",
+      "outro_q": "off",
+      "title_q": "on",
+      "article_pos": "early",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
