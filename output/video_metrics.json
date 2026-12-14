@@ -1,12 +1,28 @@
 {
- "taken_at": "2026-12-13T06:52:54.985750+00:00",
+ "taken_at": "2026-12-14T02:08:05.485311+00:00",
  "videos": [
+  {
+   "video_id": "xFkFKHI3PKk",
+   "title": "제주 미분양 아파트, 왜 통째로 공매에 나왔을까? #제주부동산 #미분양 #공매",
+   "published_kst": "2026-12-13 19:00",
+   "duration_s": 47,
+   "views": 1237,
+   "likes": 3,
+   "comments": 0,
+   "averageViewDuration": null,
+   "averageViewPercentage": null,
+   "subscribersGained": null,
+   "shares": null,
+   "engagedViews": null,
+   "estimatedMinutesWatched": null,
+   "traffic": {}
+  },
   {
    "video_id": "TxKlYdyR9Ws",
    "title": "정지영 대표 \"조세 전가는 피할 수 없는 일\" #종부세 #전월세 #반전세",
    "published_kst": "2026-12-08 19:00",
    "duration_s": 42,
-   "views": 442,
+   "views": 443,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 49,
@@ -17,7 +33,7 @@
    "estimatedMinutesWatched": 145,
    "traffic": {
     "SHORTS": 436,
-    "YT_SEARCH": 5,
+    "YT_SEARCH": 6,
     "NO_LINK_OTHER": 0
    }
   },
@@ -172,17 +188,17 @@
    "title": "서울 오피스텔 매매 22개월 만에 하락, 월세는 0.30% 올라 #오피스텔 #월세 #전세",
    "published_kst": "2026-11-25 19:00",
    "duration_s": 48,
-   "views": 39,
+   "views": 40,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 25,
-   "averageViewPercentage": 52.83,
+   "averageViewDuration": 24,
+   "averageViewPercentage": 50.96000000000001,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 10,
+   "engagedViews": 11,
    "estimatedMinutesWatched": 5,
    "traffic": {
-    "YT_SEARCH": 23,
+    "YT_SEARCH": 24,
     "SHORTS": 13
    }
   },
@@ -279,7 +295,7 @@
    "engagedViews": 20,
    "estimatedMinutesWatched": 12,
    "traffic": {
-    "YT_SEARCH": 51,
+    "YT_SEARCH": 52,
     "SHORTS": 9
    }
   },
@@ -359,7 +375,7 @@
    "estimatedMinutesWatched": 39,
    "traffic": {
     "SHORTS": 327,
-    "YT_SEARCH": 20,
+    "YT_SEARCH": 21,
     "YT_OTHER_PAGE": 3,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
@@ -588,7 +604,7 @@
    "engagedViews": 39,
    "estimatedMinutesWatched": 42,
    "traffic": {
-    "YT_SEARCH": 133,
+    "YT_SEARCH": 134,
     "SHORTS": 12,
     "YT_CHANNEL": 1
    }
@@ -669,7 +685,7 @@
    "estimatedMinutesWatched": 28,
    "traffic": {
     "SHORTS": 218,
-    "YT_SEARCH": 26,
+    "YT_SEARCH": 27,
     "YT_OTHER_PAGE": 9,
     "NO_LINK_OTHER": 0
    }
@@ -1382,17 +1398,17 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 1008,
+   "views": 1012,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 38,
-   "averageViewPercentage": 67.21,
+   "averageViewPercentage": 67.12,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 437,
+   "engagedViews": 438,
    "estimatedMinutesWatched": 290,
    "traffic": {
-    "YT_SEARCH": 968,
+    "YT_SEARCH": 970,
     "SHORTS": 28,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1524,7 +1540,7 @@
    "engagedViews": 240,
    "estimatedMinutesWatched": 173,
    "traffic": {
-    "YT_SEARCH": 399,
+    "YT_SEARCH": 400,
     "SHORTS": 297,
     "YT_OTHER_PAGE": 6,
     "SUBSCRIBER": 3,
@@ -1647,14 +1663,14 @@
    "likes": 4,
    "comments": 1,
    "averageViewDuration": 52,
-   "averageViewPercentage": 96.83,
+   "averageViewPercentage": 96.76,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 395,
+   "engagedViews": 396,
    "estimatedMinutesWatched": 358,
    "traffic": {
     "SHORTS": 1009,
-    "YT_SEARCH": 27,
+    "YT_SEARCH": 28,
     "YT_OTHER_PAGE": 6,
     "YT_CHANNEL": 1,
     "SOUND_PAGE": 1,
@@ -1688,7 +1704,7 @@
    "title": "\"아파트 공사비 30% 급등\" 최도영 교수 분석의 속뜻 #부동산 #아파트 #공사비",
    "published_kst": "2026-09-21 12:58",
    "duration_s": 55,
-   "views": 1021,
+   "views": 1022,
    "likes": 8,
    "comments": 0,
    "averageViewDuration": 52,
@@ -2543,7 +2559,7 @@
    "title": "AI가 본 집값 하락장 승자! 슬세권 vs 학세권 #부동산 #집값 #슬세권",
    "published_kst": "2026-08-08 08:36",
    "duration_s": 68,
-   "views": 1277,
+   "views": 1279,
    "likes": 7,
    "comments": 0,
    "averageViewDuration": 37,
@@ -2554,7 +2570,7 @@
    "estimatedMinutesWatched": 370,
    "traffic": {
     "SHORTS": 1231,
-    "YT_SEARCH": 21,
+    "YT_SEARCH": 23,
     "YT_OTHER_PAGE": 17,
     "YT_CHANNEL": 6,
     "NO_LINK_OTHER": 0
@@ -2655,7 +2671,7 @@
    "title": "반년 만에 뒤집힌 부동산 민심, 지금이 기회일까? #부동산 #집값 #민심",
    "published_kst": "2026-08-01 09:04",
    "duration_s": 63,
-   "views": 1209,
+   "views": 1210,
    "likes": 12,
    "comments": 0,
    "averageViewDuration": 34,
