@@ -230,3 +230,11 @@ def test_first_question_becomes_title():
     assert _first_question("제주도 아파트가 통째로 공매에 넘겨진 이유, 아시나요. 단지는 …") == \
         "제주도 아파트가 통째로 공매에 넘겨진 이유, 아시나요?"
     assert _first_question("서울 아파트값이 올랐습니다. 왜 그럴까요?") == ""
+
+
+def test_title_owner_with_words_between():
+    # 12-15: 기사 제목의 말을 '서울시가 확인해 줬다 "…"'로 서울시 말처럼 붙였다.
+    from src.script_gen.generator import _title_owner_problems
+    art_title = "서울 아파트 토지거래허가 신청 월간 최저…가격 0.18% 하락 전환"
+    body = "15일 서울시에 따르면 지난달 서울 아파트 토지거래허가 신청은 2867건으로 줄었다."
+    assert _title_owner_problems('서울시가 확인해 줬다 "토지거래허가 신청 월간 최저"', art_title, body)

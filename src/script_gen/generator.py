@@ -2410,8 +2410,13 @@ def _cause_hedge_problems(script: str, source_text: str) -> list[tuple[str, str]
 _TITLE_OWNER_RE = re.compile(r"^\s*([가-힣A-Za-z0-9·]{2,14})\s?[\"“'‘]([^\"”'’]{2,30})[\"”'’]")
 
 
+# 말한 이와 따옴표 사이에 말이 끼어 있는 꼴. 12-15 초안: 기사 제목 "서울 아파트 토지거래허가 신청 월간
+# 최저…"가 유튜브 제목에서 '서울시가 확인해 줬다 "토지거래허가 신청 월간 최저"'가 됐다.
+_TITLE_OWNER_LOOSE_RE = re.compile(r"^\s*([가-힣A-Za-z0-9·]{2,14}?)(?:이|가|은|는)?\s[^\"“'‘]{0,16}[\"“'‘]([^\"”'’]{2,30})[\"”'’]")
+
+
 def _title_owner_problems(youtube_title: str, art_title: str, body: str) -> list[str]:
-    m = _TITLE_OWNER_RE.search(youtube_title or "")
+    m = _TITLE_OWNER_RE.search(youtube_title or "") or _TITLE_OWNER_LOOSE_RE.search(youtube_title or "")
     if not m:
         return []
     q = m.group(2).strip()
