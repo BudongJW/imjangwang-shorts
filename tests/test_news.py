@@ -185,3 +185,10 @@ def test_column_that_says_so_in_lead_is_opinion():
     col = SimpleNamespace(title="정부 말만 믿고 임대주택 했는데…양도세 폭탄이라고요? [김용우의 각개전투]",
                           summary="한경 로앤비즈의 'Law Street' 칼럼은 기업과 개인에게 실용적인 법률 지식을 제공합니다.")
     assert _is_opinion(col)
+
+
+def test_foreign_banknote_photo_dropped():
+    # 12-16: 유로 지폐가 꽂힌 집 모형 사진이 첫 화면에 떴다.
+    from src.collector import images as im
+    assert im._offtopic({"alt": "롤된 유로 지폐와 쌓인 동전으로 가득 찬 도자기 집", "url": "x"})
+    assert not im._offtopic({"alt": "금과 은 동전 더미", "url": "x"})
