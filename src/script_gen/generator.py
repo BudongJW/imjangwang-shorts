@@ -97,7 +97,8 @@ PROMPT = """당신은 한국 부동산 유튜브 쇼츠 대본 작가입니다.
 12. [제목 형식 — 중요] youtube_title은 기사 요약이 아니라 '누가 무슨 말을
    했는지'가 드러나야 한다. 다음 중 하나를 쓴다.
    (a) "발언 인용" + 주체:  "전세 감소는 정상화 과정" 이 대통령 발언의 속뜻
-   (b) 주체 + "발언 인용":  국토부가 확인해 줬다 "월세 비중 68% 역대 최고"
+   (b) 주체 + "발언 인용":  국토부 "월세 비중 68% 역대 최고"
+   (주체 뒤에 '확인해 줬다', '밝혀 줬다' 같은 말을 지어 붙이지 말 것)
    기사에 사람의 발언이 없으면 발표 주체(국토교통부·한국부동산원·국세청 등)를
    주체로 쓰고, 그 기관이 낸 수치를 따옴표 안에 넣는다.
    따옴표 안 문장은 기사에 실제로 있는 표현이어야 한다. 지어내지 말 것.
@@ -3204,6 +3205,9 @@ def _shape_problems(script: str, title_q: bool = False) -> list[str]:
     return out
 
 
+_GAVE_VERB_RE = re.compile(r"^\s*([가-힣A-Za-z0-9·]{2,14}?)(?:이|가)\s?(?:확인|밝혀|알려|공개|인정)해?\s?줬다\s*")
+
+
 def _first_question(script: str, limit: int = 38) -> str:
     """대본 첫 문장이 질문꼴이면 물음표로 끝나는 제목으로, 아니면 ""."""
     sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", script or "") if x.strip()]
@@ -3416,6 +3420,14 @@ def generate(art) -> ShortPlan:
     if has_body and data.get("youtube_title"):
         t = _soften_verdict(str(data["youtube_title"]), f"{getattr(art, 'title', '')} {body}")
         data["youtube_title"] = t or _headline_title(getattr(art, "title", ""))
+    # 규칙 12 예시("국토부가 확인해 줬다 \"…\"")를 모델이 그대로 베꼈다(12-15 서울시, 12-16 국토부).
+    # 기관이 '확인해 줬다'는 말은 기사에 없다. 예시를 고쳤고, 그래도 나오면 동사를 떼어 낸다.
+    if data.get("youtube_title"):
+        t0 = str(data["youtube_title"])
+        t1 = _GAVE_VERB_RE.sub(r"\1 ", t0, count=1)
+        if t1 != t0:
+            note(f"제목: 지어 붙인 '확인해 줬다'를 뗌({t1[:30]})")
+            data["youtube_title"] = t1
     if title_q and not str(data.get("youtube_title", "")).strip()[:38].rstrip().endswith("?"):
         # 대본 첫 문장이 질문이면 그 문장을 제목으로 쓴다. 12-13 초안: 첫 문장은 "제주도 아파트가 통째로
         # 공매에 넘겨진 이유, 아시나요."였는데 제목은 "제주 대형 미분양 아파트 통째로 공매행"이라 질문형

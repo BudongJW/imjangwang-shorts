@@ -238,3 +238,10 @@ def test_title_owner_with_words_between():
     art_title = "서울 아파트 토지거래허가 신청 월간 최저…가격 0.18% 하락 전환"
     body = "15일 서울시에 따르면 지난달 서울 아파트 토지거래허가 신청은 2867건으로 줄었다."
     assert _title_owner_problems('서울시가 확인해 줬다 "토지거래허가 신청 월간 최저"', art_title, body)
+
+
+def test_gave_verb_removed_from_title():
+    # 12-15·12-16: 규칙 12 예시를 베낀 '국토부가 확인해 줬다 "…"' 제목.
+    from src.script_gen.generator import _GAVE_VERB_RE
+    t = '국토부가 확인해 줬다 "내년 단독주택 공시가 2.83% 상승"'
+    assert _GAVE_VERB_RE.sub(r"\1 ", t, count=1) == '국토부 "내년 단독주택 공시가 2.83% 상승"'
