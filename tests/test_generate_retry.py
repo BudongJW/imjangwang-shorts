@@ -1,0 +1,52 @@
+"""generate()의 재요청 흐름. Gemini 응답을 차례로 꽂아 넣어 본다."""
+
+import json
+from types import SimpleNamespace
+
+import src.experiments as ex
+import src.script_gen.generator as g
+
+EUNMA = (  # 12-17 매일경제, 은마 이주기간 (본문 일부)
+    "서울 강남 재건축 대장주인 대치동 은마아파트(사진)가 내년 5월부터 10개월에 걸쳐 이주에 나선다. "
+    "강남구는 대규모 재건축 이주 수요가 한꺼번에 몰려 전월세 시장이 불안해지는 것을 막기 위해 통상 "
+    "4~5개월인 이주 기간을 두 배가량으로 늘리기로 했다. 16일 강남구에 따르면 은마는 내년 5월부터 "
+    "2028년 2월까지 이주를 진행한다. 강남구는 조합과 협의를 거쳐 주민들이 임대차계약 만료 시점과 "
+    "자녀의 학사 일정 등에 맞춰 이주할 수 있도록 10개월의 기간을 확보했다. 조합은 지난 10일 "
+    "관리처분계획 공람에 들어갔다. 내년 1월 관리처분계획인가를 신청하고 3월 말에 인가를 받는 게 "
+    "목표다. 기존 4424가구가 최고 49층, 5850가구 규모의 대단지로 탈바꿈한다. 지난 10월 "
+    "관리처분계획인가를 받은 개포주공6·7단지는 내년 1월 말 이주를 시작해 5월에 마무리할 예정이다. "
+    "은마를 포함한 이주 물량은 6384가구에 달한다.")
+
+PAIR_BAD = "기존 4424가구가 10개월에 걸쳐 집을 비웁니다."
+
+
+def _plan(script):
+    return json.dumps({"script": script, "youtube_title": "은마 이주 왜 10개월이나 걸릴까?",
+                       "headline": ["은마 이주", "10개월"], "hashtags": ["#은마"]},
+                      ensure_ascii=False)
+
+
+def test_retry_with_one_bad_sentence_beats_a_short_cut(monkeypatch):
+    first = ("은마 이주 왜 10개월이나 걸릴까? " + PAIR_BAD
+             + " 개포주공6·7단지 1960가구도 5개월 동안 이주합니다.")
+    good = ("은마 이주 왜 10개월이나 걸릴까? 은마아파트는 내년 5월부터 10개월에 걸쳐 이주에 나섭니다. "
+            "강남구는 통상 4~5개월인 이주 기간을 두 배가량으로 늘리기로 했습니다. "
+            "임대차계약 만료 시점과 자녀의 학사 일정에 맞춰 이주할 수 있도록 하려는 겁니다. "
+            "조합은 내년 1월 관리처분계획인가를 신청하고 3월 말 인가를 받는 게 목표입니다. "
+            "개포주공6·7단지는 내년 1월 말 이주를 시작해 5월에 마무리할 예정입니다. "
+            "은마를 포함한 이주 물량은 6384가구에 달합니다. " + PAIR_BAD)
+    replies = iter([_plan(first), _plan(first), _plan(first), _plan(good)])
+    monkeypatch.setattr(g, "_gemini", lambda prompt: next(replies))
+    monkeypatch.setattr(ex, "arm", lambda key, *a, **k: "on" if key == "title_q" else "off")
+    art = SimpleNamespace(title="전월세난 우려에 은마 이주기간 두배로", source="매일경제",
+                          summary=EUNMA, published="Wed, 16 Dec 2026 17:12:43 +09:00")
+    plan = g.generate(art)
+    script = plan.caption_script
+    assert "4424가구" not in script
+    assert "6384가구" in script
+    assert script.startswith("은마 이주 왜 10개월이나 걸릴까?")
+
+
+def test_drop_keeps_question_marks():
+    s = "은마 이주 왜 길어질까요? 기존 4424가구가 10개월에 걸쳐 이주합니다. 조합은 3월 말 인가가 목표입니다!"
+    assert g._drop_sentences_with(s, ["4424가구"]) == "은마 이주 왜 길어질까요? 조합은 3월 말 인가가 목표입니다!"

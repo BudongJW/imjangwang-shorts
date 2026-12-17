@@ -3124,15 +3124,25 @@ def _drop_sentences_with(script: str, quotes: list[str]) -> str:
     """
     if not quotes:
         return script
-    parts = [p.strip() for p in _CHECK_SPLIT_RE.split(script or "")]
-    parts = [p for p in parts if p]
+    # 문장 끝 부호는 그대로 둔다. 12-17 초안: 질문형 팔의 첫 문장 "…이유, 아시나요?"가
+    # 다른 문장을 지운 뒤 마침표로 바뀌어 질문이 아니게 됐다.
+    script = script or ""
+    parts, pos = [], 0
+    for m in _CHECK_SPLIT_RE.finditer(script):
+        seg = script[pos:m.start()].strip()
+        if seg:
+            end = "?" if "?" in m.group(0) else "!" if "!" in m.group(0) else "."
+            parts.append((seg, end))
+        pos = m.end()
+    if script[pos:].strip():
+        parts.append((script[pos:].strip(), "."))
     keep, dropped_prev = [], False
-    for p in parts:
+    for p, end in parts:
         drop = any(q in p for q in quotes) or (dropped_prev and _BACKREF_RE.match(p))
         if not drop:
-            keep.append(p)
+            keep.append(p + end)
         dropped_prev = bool(drop)
-    return (". ".join(keep) + ".") if keep else ""
+    return " ".join(keep)
 
 
 def script_defects(text: str, hay: str, title: str = "",
@@ -3346,7 +3356,9 @@ def generate(art) -> ShortPlan:
                 "기사가 나란히 쓴 두 사실을 인과로 묶지 말 것 — '대출 한도가 줄어든 가운데 "
                 "아파트값이 올랐다'를 '대출 규제가 아파트값 폭등을 낳았다'로 바꾸는 식이다. "
                 "해석을 하고 싶으면 '저는 ~로 봅니다'처럼 진행자 말로 쓴다. '~라는 지적이 "
-                "나옵니다', '전문가들은'은 기사에 그 지적·전문가가 있을 때만 쓴다.")
+                "나옵니다', '전문가들은'은 기사에 그 지적·전문가가 있을 때만 쓴다.\n"
+                f"고친 문장을 빼기만 하지 말고 기사의 다른 사실로 채워 {SCRIPT_CHARS_MIN}~"
+                f"{SCRIPT_CHARS_MAX}자를 지킨다.")
             data3 = _parse_json(raw3) if raw3 else None
             if data3 and data3.get("script") and not _defects(str(data3["script"]))[0]:
                 data = data3
@@ -3381,12 +3393,29 @@ def generate(art) -> ShortPlan:
                     s4 = str((data4 or {}).get("script", ""))
                     # 모양 검사도 다시 본다. 12-14 초안: 이 재요청본이 질문형 팔인데 "… 나만 집 못
                     # 사나 불안하시죠."로 시작했고 355자였다. 첫 판은 모양 검사를 통과했었다.
-                    if (s4 and not _defects(s4)[0] and len(s4) >= SCRIPT_CHARS_MIN * 0.9
-                            and not any("질문" in w or "넘는 문장" in w for w in _shape_problems(s4, title_q))):
+                    def _shape_ok(s: str) -> bool:
+                        return not any("질문" in w or "넘는 문장" in w for w in _shape_problems(s, title_q))
+                    bad4 = _defects(s4)[0] if s4 else []
+                    if (s4 and not bad4 and len(s4) >= SCRIPT_CHARS_MIN * 0.9 and _shape_ok(s4)):
                         data = data4
                         note(f"대본: 삭제 후 {len(cut)}자로 짧아 재요청으로 교체({len(s4)}자)")
                     else:
-                        note(f"대본: 삭제 후 {len(cut)}자로 짧다(재요청도 실패)")
+                        # 재요청본에도 틀린 문장이 있으면 그 문장만 버리고, 남은 것이 첫 판
+                        # 삭제본보다 확실히 길면 그쪽을 쓴다. 12-17 초안(은마 이주): 280자 초안에서
+                        # 숫자 짝 두 문장이 지워져 104자(11초)만 남았고 재요청본은 버려졌다.
+                        s4cut = _drop_sentences_with(s4, bad4) if bad4 else s4
+                        ua4 = _unanswered_question_problems(s4cut) if s4cut else []
+                        if ua4:
+                            s4cut = _drop_sentences_with(s4cut, [n for n, _ in ua4])
+                        if s4cut and len(s4cut) >= len(cut) + 40 and _shape_ok(s4cut):
+                            data = data4
+                            data["script"] = s4cut
+                            note(f"대본: 삭제 후 {len(cut)}자로 짧아 재요청본으로 교체"
+                                 f"({len(s4)}자에서 {len(bad4)}건 삭제, {len(s4cut)}자)")
+                        else:
+                            why4 = (f"재요청본 {len(s4)}자, 사실 대조 실패 {len(bad4)}건"
+                                    + ("" if _shape_ok(s4) else ", 모양 문제") if s4 else "재요청 응답 없음")
+                            note(f"대본: 삭제 후 {len(cut)}자로 짧다(재요청도 실패: {why4})")
         if not str(data.get("script", "")).strip():
             log.info("대본: 인용 삭제 후 남은 문장이 없다 → 폴백")
             return _fallback_plan(art)
