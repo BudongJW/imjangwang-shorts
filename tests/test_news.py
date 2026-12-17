@@ -192,3 +192,15 @@ def test_foreign_banknote_photo_dropped():
     from src.collector import images as im
     assert im._offtopic({"alt": "롤된 유로 지폐와 쌓인 동전으로 가득 찬 도자기 집", "url": "x"})
     assert not im._offtopic({"alt": "금과 은 동전 더미", "url": "x"})
+
+
+def test_car_keys_and_messy_alleys_are_offtopic():
+    # 12-17 지정 영상: 열쇠 검색어로 차 키가, 재건축 검색어로 고물 쌓인 골목이 떴다.
+    from src.collector import images as im
+    for alt in ("자동차 키를 교환하는 손의 클로즈업, 비즈니스 거래를 상징",
+                "close up of hand holding car key with remote",
+                "한국 서울에 위치한 좁고 어지러운 골목으로, 혼란스러운 분위기"):
+        assert im._offtopic({"alt": alt, "url": ""})
+    for alt in ("보안 키를 쥔 손을 자세히 클로즈업한 사진", "서울의 고층 아파트 단지 항공 사진",
+                "자동차가 지나가는 서울 도로와 아파트"):
+        assert not im._offtopic({"alt": alt, "url": ""})

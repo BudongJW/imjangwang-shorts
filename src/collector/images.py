@@ -146,7 +146,11 @@ _OFFTOPIC_RE = re.compile(
     # 11-07 지정 영상: 'korean city skyline night' b-roll로 "vibrant-seoul-night-market-street-scene"
     # (해산물 식당 간판, 야시장 골목)이 "11월 서울 분양전망지수는" 자막 밑에 떴다.
     r"night[\s-]?market|street[\s-]?(?:market|food)|market[\s-]?street|seafood|eatery|"
-    r"야시장|재래시장|전통시장|시장\s?골목|먹자골목|해산물|횟집|포장마차|음식점", re.I)
+    r"야시장|재래시장|전통시장|시장\s?골목|먹자골목|해산물|횟집|포장마차|음식점|"
+    # 12-17 지정 영상: 'apartment keys hand'로 "자동차 키를 교환하는 손"(리모컨 달린 차 키)이 첫 화면과
+    # 끝 화면에, 'old korean apartment'로 "좁고 어지러운 골목"(고물 쌓인 창고)이 은마 재건축 자막 밑에 떴다.
+    r"자동차\s?(?:키|열쇠)|차\s?(?:키|열쇠)|car[\s_-]?keys?|key[\s_-]?fob|스마트\s?키|"
+    r"어지러운|어수선|혼란스러운|지저분|쓰레기|폐허|고물|cluttered|messy|junk|rubbish|garbage", re.I)
 
 
 # 한국 부동산 영상에 외국 도시가 뜨면 안 된다. 검색어에 seoul·korean을
