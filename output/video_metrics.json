@@ -1,12 +1,28 @@
 {
- "taken_at": "2026-12-18T02:08:00.231716+00:00",
+ "taken_at": "2026-12-18T21:11:09.560493+00:00",
  "videos": [
+  {
+   "video_id": "cbMKClNXJzM",
+   "title": "보증금을 집주인 아닌 HUG가 맡는다고? #전월세안심신탁 #HUG #전세보증금",
+   "published_kst": "2026-12-18 19:00",
+   "duration_s": 42,
+   "views": 4,
+   "likes": 0,
+   "comments": 0,
+   "averageViewDuration": null,
+   "averageViewPercentage": null,
+   "subscribersGained": null,
+   "shares": null,
+   "engagedViews": null,
+   "estimatedMinutesWatched": null,
+   "traffic": {}
+  },
   {
    "video_id": "ObidcCVCZ2k",
    "title": "은마아파트 이주, 왜 10개월이나 걸릴까? #은마아파트 #재건축 #이주",
    "published_kst": "2026-12-17 19:00",
    "duration_s": 42,
-   "views": 34,
+   "views": 54,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": null,
@@ -22,16 +38,19 @@
    "title": "국토부 \"내년 단독주택 공시가 2.83% 상승\" #공시가격 #단독주택 #보유세",
    "published_kst": "2026-12-16 19:00",
    "duration_s": 43,
-   "views": 23,
+   "views": 24,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 41,
+   "averageViewPercentage": 97.64,
+   "subscribersGained": 1,
+   "shares": 0,
+   "engagedViews": 7,
+   "estimatedMinutesWatched": 5,
+   "traffic": {
+    "SHORTS": 22,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "BYYz6D97vqY",
@@ -42,13 +61,13 @@
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 29,
-   "averageViewPercentage": 68.88,
+   "averageViewPercentage": 68.43,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 150,
+   "engagedViews": 152,
    "estimatedMinutesWatched": 91,
    "traffic": {
-    "SHORTS": 753,
+    "SHORTS": 756,
     "YT_SEARCH": 7,
     "YT_OTHER_PAGE": 3,
     "NO_LINK_OTHER": 0
@@ -63,14 +82,14 @@
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 39,
-   "averageViewPercentage": 83.3,
+   "averageViewPercentage": 83.29,
    "subscribersGained": 0,
    "shares": 0,
    "engagedViews": 376,
    "estimatedMinutesWatched": 268,
    "traffic": {
     "SHORTS": 1131,
-    "YT_SEARCH": 139,
+    "YT_SEARCH": 141,
     "YT_OTHER_PAGE": 8,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
@@ -112,7 +131,7 @@
    "estimatedMinutesWatched": 7,
    "traffic": {
     "SHORTS": 34,
-    "YT_SEARCH": 8,
+    "YT_SEARCH": 9,
     "NOTIFICATION": 2,
     "NO_LINK_OTHER": 1,
     "YT_OTHER_PAGE": 1,
@@ -247,17 +266,17 @@
    "title": "서울 오피스텔 매매 22개월 만에 하락, 월세는 0.30% 올라 #오피스텔 #월세 #전세",
    "published_kst": "2026-11-25 19:00",
    "duration_s": 48,
-   "views": 46,
+   "views": 47,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 22,
-   "averageViewPercentage": 47.69,
+   "averageViewPercentage": 46.38,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 12,
-   "estimatedMinutesWatched": 5,
+   "engagedViews": 13,
+   "estimatedMinutesWatched": 6,
    "traffic": {
-    "YT_SEARCH": 31,
+    "YT_SEARCH": 33,
     "SHORTS": 13
    }
   },
@@ -477,7 +496,7 @@
    "estimatedMinutesWatched": 5,
    "traffic": {
     "SHORTS": 28,
-    "YT_SEARCH": 24,
+    "YT_SEARCH": 25,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
    }
@@ -602,7 +621,7 @@
    "estimatedMinutesWatched": 58,
    "traffic": {
     "SHORTS": 658,
-    "YT_SEARCH": 43,
+    "YT_SEARCH": 44,
     "YT_OTHER_PAGE": 3,
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 0
@@ -1457,17 +1476,17 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 1027,
+   "views": 1028,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 38,
-   "averageViewPercentage": 66.77,
+   "averageViewPercentage": 66.76,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 441,
-   "estimatedMinutesWatched": 291,
+   "engagedViews": 443,
+   "estimatedMinutesWatched": 292,
    "traffic": {
-    "YT_SEARCH": 980,
+    "YT_SEARCH": 983,
     "SHORTS": 28,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1599,8 +1618,8 @@
    "engagedViews": 241,
    "estimatedMinutesWatched": 173,
    "traffic": {
-    "YT_SEARCH": 403,
-    "SHORTS": 297,
+    "YT_SEARCH": 401,
+    "SHORTS": 299,
     "YT_OTHER_PAGE": 6,
     "SUBSCRIBER": 3,
     "NO_LINK_OTHER": 0
@@ -1787,7 +1806,7 @@
    "title": "토허제 실거주 유예 1년 연장, 진짜 분기점은 12월 31일 #부동산 #토허제 #토지거래허가",
    "published_kst": "2026-09-20 17:00",
    "duration_s": 54,
-   "views": 205,
+   "views": 207,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 15,
@@ -1951,10 +1970,10 @@
    "subscribersGained": 5,
    "shares": 2,
    "engagedViews": 484,
-   "estimatedMinutesWatched": 362,
+   "estimatedMinutesWatched": 363,
    "traffic": {
     "SHORTS": 1078,
-    "YT_SEARCH": 92,
+    "YT_SEARCH": 93,
     "YT_OTHER_PAGE": 21,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
@@ -2216,7 +2235,7 @@
    "estimatedMinutesWatched": 1107,
    "traffic": {
     "SHORTS": 2144,
-    "YT_SEARCH": 98,
+    "YT_SEARCH": 101,
     "YT_OTHER_PAGE": 19,
     "YT_CHANNEL": 2,
     "HASHTAGS": 1,
@@ -2449,7 +2468,7 @@
    "estimatedMinutesWatched": 320,
    "traffic": {
     "SHORTS": 1164,
-    "YT_SEARCH": 23,
+    "YT_SEARCH": 24,
     "YT_OTHER_PAGE": 14,
     "YT_CHANNEL": 5,
     "NOTIFICATION": 1,
@@ -2530,7 +2549,7 @@
    "title": "집값 하락론자 변심, 이 경고 놓치면 후회! #부동산 #집값 #부동산전망",
    "published_kst": "2026-08-12 08:43",
    "duration_s": 70,
-   "views": 1158,
+   "views": 1159,
    "likes": 13,
    "comments": 0,
    "averageViewDuration": 36,
@@ -3876,7 +3895,7 @@
    "estimatedMinutesWatched": 169,
    "traffic": {
     "SHORTS": 1048,
-    "YT_SEARCH": 11,
+    "YT_SEARCH": 12,
     "YT_OTHER_PAGE": 8,
     "YT_CHANNEL": 5,
     "NO_LINK_OTHER": 0
