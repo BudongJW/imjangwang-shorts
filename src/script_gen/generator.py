@@ -3218,6 +3218,14 @@ def _shape_problems(script: str, title_q: bool = False) -> list[str]:
 _GAVE_VERB_RE = re.compile(r"^\s*([가-힣A-Za-z0-9·]{2,14}?)(?:이|가)\s?(?:확인|밝혀|알려|공개|인정)해?\s?줬다\s*")
 
 
+_Q_PERIOD_RE = re.compile(r"(까|까요|나요|가요|는지요|습니까)\.(?=\s|$)")
+
+
+def _question_marks(script: str) -> str:
+    """'…아시나요.'처럼 묻는 꼴인데 마침표로 끝난 문장을 물음표로 바꾼다."""
+    return _Q_PERIOD_RE.sub(r"\1?", script or "")
+
+
 def _first_question(script: str, limit: int = 38) -> str:
     """대본 첫 문장이 질문꼴이면 물음표로 끝나는 제목으로, 아니면 ""."""
     sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", script or "") if x.strip()]
@@ -3435,6 +3443,9 @@ def generate(art) -> ShortPlan:
 
     script = _trim_incomplete_tail(
         _cap_length(_clean_script(normalize_caption(str(data["script"]).strip()))))
+    # 묻는 꼴 문장은 물음표로 끝낸다. 12-18 초안: 질문형 팔 첫 문장 "…걱정이신가요."가 마침표로 와서
+    # 자막과 나레이션이 평서문으로 나갔다(제목만 물음표로 고쳐졌다).
+    script = _question_marks(script)
     headline = [_clean_script(normalize_caption(h)) for h in (data.get("headline") or [])][:3]
     headline = [h for h in headline if h]
     if has_body:

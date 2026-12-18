@@ -50,3 +50,10 @@ def test_retry_with_one_bad_sentence_beats_a_short_cut(monkeypatch):
 def test_drop_keeps_question_marks():
     s = "은마 이주 왜 길어질까요? 기존 4424가구가 10개월에 걸쳐 이주합니다. 조합은 3월 말 인가가 목표입니다!"
     assert g._drop_sentences_with(s, ["4424가구"]) == "은마 이주 왜 길어질까요? 조합은 3월 말 인가가 목표입니다!"
+
+
+def test_question_form_gets_question_mark():
+    s = "전셋집 보증금, 돌려받을 수 있을지 걱정이신가요. HUG가 1호 계약을 맺었습니다. 여러분은 어떨까. 이유, 아시나요."
+    assert g._question_marks(s) == ("전셋집 보증금, 돌려받을 수 있을지 걱정이신가요? HUG가 1호 계약을 맺었습니다. "
+                                    "여러분은 어떨까? 이유, 아시나요?")
+    assert g._question_marks("가격은 3억까지 오릅니다. 9억 이하까지.") == "가격은 3억까지 오릅니다. 9억 이하까지."
