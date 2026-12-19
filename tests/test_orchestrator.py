@@ -167,3 +167,14 @@ def test_broken_pinned_plan_falls_back_to_auto(tmp_path, monkeypatch):
     (tmp_path / "pinned_plan.json").write_text("{not json", encoding="utf-8")
     monkeypatch.setattr(m, "OUTPUT_DIR", tmp_path)
     assert m._load_pinned_plan() is None
+
+
+def test_government_inside_an_experts_words_is_not_renamed():
+    # 12-19 초안: 랩장의 말 속 '정부'가 "이재명 정부"로 바뀌었다. 다음 문장의 '정부'에 박는다.
+    script = ("국토교통부가 토지거래허가구역을 연장했습니다. 함영진 우리은행 부동산리서치랩장은 정부가 "
+              "가격 안정세를 확신하기 어렵다는 의미로 해석했습니다. 정부는 6개월 뒤 다시 봅니다.")
+    out = m._name_government(plan(script)).caption_script
+    assert "랩장은 정부가" in out
+    assert f"{m.GOV_NAME}는 6개월 뒤" in out
+    only = "김효선 KB국민은행 부동산 수석전문위원은 정부가 규제를 재조정하겠다는 의미로 보인다고 말했습니다."
+    assert m._name_government(plan(only)).caption_script == only

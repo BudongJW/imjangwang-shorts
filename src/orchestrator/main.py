@@ -79,6 +79,25 @@ def _article_names_central_gov(article_text: str) -> bool:
     return GOV_NAME.split()[0] in t or bool(_GOV_RE.search(t))
 
 
+# 전문가·업계 사람의 말을 옮긴 문장. 그 안의 '정부'에 대통령 이름을 박으면 남의 말을 바꾼다.
+# 12-19 초안: 기사는 함영진 랩장이 "정부가 아직 … 확신하기 어렵고"라고 했는데, 대본의 첫
+# '정부'가 그 문장 안이라 "우리은행 부동산리서치랩장은 이재명 정부가 …로 해석했습니다"가 됐다.
+_SPEAKER_TITLE_RE = re.compile(
+    r"랩장|위원|교수|대표|연구원|연구위원|소장|팀장|전문가|애널리스트|센터장|원장|실장|"
+    r"본부장|이사|회장|박사|변호사|세무사|중개사|부사장|사장|관계자")
+_REPORT_VERB_RE = re.compile(
+    r"(?:해석|설명|말|내다봤|지적|분석|전망|평가|진단|강조|조언|덧붙|언급|주장)[했하]?|봤|봅니다|보고\s?있")
+
+
+def _in_reported_speech(text: str, pos: int) -> bool:
+    """pos가 '정부' 앞에 사람 직함이 있고 말하는 동사로 끝나는 문장 안인가."""
+    start = max(text.rfind(c, 0, pos) for c in ".?!") + 1
+    ends = [i for i in (text.find(c, pos) for c in ".?!") if i != -1]
+    sent_end = min(ends) if ends else len(text)
+    before, after = text[start:pos], text[pos:sent_end]
+    return bool(_SPEAKER_TITLE_RE.search(before) and _REPORT_VERB_RE.search(after[-15:]))
+
+
 def _name_government(plan):
     """대본·제목·헤드라인의 '정부'를 정책 비판 대상(이재명 정부)으로 명시한다.
 
@@ -90,7 +109,10 @@ def _name_government(plan):
         t = t.replace("새 정부", GOV_NAME).replace("현 정부", GOV_NAME).replace("현정부", GOV_NAME)
         # 과거 맥락이 없을 때만 첫 '정부'에 현 정부명을 박음
         if GOV_NAME.split()[0] not in t and not _PAST_CTX.search(t):
-            t = _GOV_RE.sub(GOV_NAME, t, count=1)
+            for gm in _GOV_RE.finditer(t):
+                if not _in_reported_speech(t, gm.start()):
+                    t = t[:gm.start()] + GOV_NAME + t[gm.end():]
+                    break
         return orig if _BAD_NAMING_RE.search(t) else t
     # 대본·제목·배너 중 하나라도 지난 정부를 말하면 어느 '정부'가 어느 정부인지
     # 줄마다 따로 가릴 수 없다(배너 한 줄이 "前정부", 다른 줄이 "정부"인 식).
