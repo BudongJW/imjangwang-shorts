@@ -1,12 +1,28 @@
 {
- "taken_at": "2026-12-19T02:07:59.759642+00:00",
+ "taken_at": "2026-12-19T20:18:36.709117+00:00",
  "videos": [
+  {
+   "video_id": "BAsSmwup-5Y",
+   "title": "서울 전역·경기 12곳 토허구역, 내년 6월 말까지 연장 #토지거래허가구역 #토허제 #갭투자",
+   "published_kst": "2026-12-19 19:00",
+   "duration_s": 42,
+   "views": 1058,
+   "likes": 5,
+   "comments": 0,
+   "averageViewDuration": null,
+   "averageViewPercentage": null,
+   "subscribersGained": null,
+   "shares": null,
+   "engagedViews": null,
+   "estimatedMinutesWatched": null,
+   "traffic": {}
+  },
   {
    "video_id": "cbMKClNXJzM",
    "title": "보증금을 집주인 아닌 HUG가 맡는다고? #전월세안심신탁 #HUG #전세보증금",
    "published_kst": "2026-12-18 19:00",
    "duration_s": 42,
-   "views": 6,
+   "views": 20,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": null,
@@ -22,16 +38,19 @@
    "title": "은마아파트 이주, 왜 10개월이나 걸릴까? #은마아파트 #재건축 #이주",
    "published_kst": "2026-12-17 19:00",
    "duration_s": 42,
-   "views": 59,
+   "views": 61,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 25,
+   "averageViewPercentage": 61.23,
+   "subscribersGained": 0,
+   "shares": 0,
+   "engagedViews": 12,
+   "estimatedMinutesWatched": 6,
+   "traffic": {
+    "YT_SEARCH": 29,
+    "SHORTS": 17
+   }
   },
   {
    "video_id": "DzOF-XrhLCM",
@@ -48,7 +67,7 @@
    "engagedViews": 7,
    "estimatedMinutesWatched": 5,
    "traffic": {
-    "SHORTS": 22,
+    "SHORTS": 23,
     "NO_LINK_OTHER": 0
    }
   },
@@ -67,7 +86,7 @@
    "engagedViews": 152,
    "estimatedMinutesWatched": 91,
    "traffic": {
-    "SHORTS": 756,
+    "SHORTS": 754,
     "YT_SEARCH": 7,
     "YT_OTHER_PAGE": 3,
     "NO_LINK_OTHER": 0
@@ -78,7 +97,7 @@
    "title": "제주 미분양 아파트, 왜 통째로 공매에 나왔을까? #제주부동산 #미분양 #공매",
    "published_kst": "2026-12-13 19:00",
    "duration_s": 47,
-   "views": 1284,
+   "views": 1286,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 39,
@@ -89,7 +108,7 @@
    "estimatedMinutesWatched": 268,
    "traffic": {
     "SHORTS": 1131,
-    "YT_SEARCH": 141,
+    "YT_SEARCH": 142,
     "YT_OTHER_PAGE": 8,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
@@ -120,7 +139,7 @@
    "title": "임대인협회 \"공공매입임대 확대, 세입자 주거비 부담 키울 것\" #공공매입임대 #등록임대 #임대인협회",
    "published_kst": "2026-12-03 19:00",
    "duration_s": 41,
-   "views": 47,
+   "views": 48,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 22,
@@ -496,7 +515,7 @@
    "estimatedMinutesWatched": 5,
    "traffic": {
     "SHORTS": 28,
-    "YT_SEARCH": 25,
+    "YT_SEARCH": 27,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
    }
@@ -899,7 +918,7 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 550,
+   "views": 553,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
@@ -909,7 +928,7 @@
    "engagedViews": 182,
    "estimatedMinutesWatched": 117,
    "traffic": {
-    "YT_SEARCH": 457,
+    "YT_SEARCH": 458,
     "SHORTS": 91,
     "SUBSCRIBER": 1,
     "NO_LINK_OTHER": 0
@@ -1106,7 +1125,7 @@
    "title": "2027년 서울 입주 물량 바닥…김경민 교수 '격변의 서막' #김경민 #서울아파트 #입주물량",
    "published_kst": "2026-10-13 19:00",
    "duration_s": 53,
-   "views": 1302,
+   "views": 1303,
    "likes": 11,
    "comments": 0,
    "averageViewDuration": 42,
@@ -1117,7 +1136,7 @@
    "estimatedMinutesWatched": 422,
    "traffic": {
     "SHORTS": 1109,
-    "YT_SEARCH": 179,
+    "YT_SEARCH": 180,
     "YT_OTHER_PAGE": 6,
     "PLAYLIST": 3,
     "NOTIFICATION": 2,
@@ -1356,7 +1375,7 @@
    "estimatedMinutesWatched": 260,
    "traffic": {
     "SHORTS": 946,
-    "YT_SEARCH": 44,
+    "YT_SEARCH": 45,
     "YT_OTHER_PAGE": 4,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
@@ -1400,7 +1419,7 @@
    "estimatedMinutesWatched": 336,
    "traffic": {
     "SHORTS": 933,
-    "YT_SEARCH": 30,
+    "YT_SEARCH": 31,
     "YT_OTHER_PAGE": 23,
     "HASHTAGS": 6,
     "YT_CHANNEL": 1,
@@ -1455,7 +1474,7 @@
    "title": "LH 사장 \"대출규제 필요한 시점\"…6억 대출 더 조이나 #대출규제 #LH #생애최초",
    "published_kst": "2026-10-01 15:00",
    "duration_s": 54,
-   "views": 142,
+   "views": 143,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 24,
@@ -1476,17 +1495,17 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 1029,
+   "views": 1030,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 38,
-   "averageViewPercentage": 66.76,
+   "averageViewPercentage": 66.68,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 443,
-   "estimatedMinutesWatched": 292,
+   "engagedViews": 444,
+   "estimatedMinutesWatched": 293,
    "traffic": {
-    "YT_SEARCH": 983,
+    "YT_SEARCH": 990,
     "SHORTS": 28,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1547,14 +1566,14 @@
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 31,
-   "averageViewPercentage": 58.67,
+   "averageViewPercentage": 58.98,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 139,
-   "estimatedMinutesWatched": 78,
+   "engagedViews": 140,
+   "estimatedMinutesWatched": 79,
    "traffic": {
     "SHORTS": 230,
-    "YT_SEARCH": 139,
+    "YT_SEARCH": 141,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 1,
@@ -1608,7 +1627,7 @@
    "title": "빌라 규모 44년 만에 확대…다가구 4층까지 허용 #부동산 #빌라 #다가구주택",
    "published_kst": "2026-09-28 17:45",
    "duration_s": 56,
-   "views": 709,
+   "views": 711,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 40,
@@ -1806,7 +1825,7 @@
    "title": "토허제 실거주 유예 1년 연장, 진짜 분기점은 12월 31일 #부동산 #토허제 #토지거래허가",
    "published_kst": "2026-09-20 17:00",
    "duration_s": 54,
-   "views": 207,
+   "views": 208,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 15,
@@ -1817,7 +1836,7 @@
    "estimatedMinutesWatched": 12,
    "traffic": {
     "SHORTS": 178,
-    "YT_SEARCH": 25,
+    "YT_SEARCH": 27,
     "YT_OTHER_PAGE": 2,
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 0
@@ -2760,7 +2779,7 @@
    "estimatedMinutesWatched": 359,
    "traffic": {
     "SHORTS": 1174,
-    "YT_SEARCH": 15,
+    "YT_SEARCH": 16,
     "YT_OTHER_PAGE": 14,
     "YT_CHANNEL": 6,
     "HASHTAGS": 1,
@@ -4483,7 +4502,7 @@
    "title": "청약 800대 1? 이유가 있었다 #부동산 #청약 #집값상승 #주상복합",
    "published_kst": "2025-12-04 10:15",
    "duration_s": 37,
-   "views": 1378,
+   "views": 1379,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 23,
