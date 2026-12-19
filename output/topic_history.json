@@ -4457,5 +4457,36 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "\"집값 겨우 꺾였는데 갭투자 살아날라\"…서울·경기 토허제 6개월 연장",
+    "video_id": "draft-50429821413",
+    "date": "2026-12-19T02:12:18.440912",
+    "title_style": "주장",
+    "len_mode": "normal",
+    "script_chars": 342,
+    "source": "아시아경제",
+    "age_days": 0.7671289698032407,
+    "topic_score": 12,
+    "recency_score": 4,
+    "media": [
+      "p12640884",
+      "p20837362",
+      "p20849999",
+      "p38650645",
+      "p20849990",
+      "p36965350"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "photo",
+      "outro_q": "off",
+      "title_q": "off",
+      "article_pos": "late",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
