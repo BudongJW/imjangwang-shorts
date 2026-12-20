@@ -245,3 +245,28 @@ def test_gave_verb_removed_from_title():
     from src.script_gen.generator import _GAVE_VERB_RE
     t = '국토부가 확인해 줬다 "내년 단독주택 공시가 2.83% 상승"'
     assert _GAVE_VERB_RE.sub(r"\1 ", t, count=1) == '국토부 "내년 단독주택 공시가 2.83% 상승"'
+
+
+ART_LISTINGS = (   # 12-20 매일경제, 노원·도봉 매물
+    "매물 시장의 경우 가격 조정 움직임이 더욱 뚜렷하다. 서울 500가구 이상 아파트 832개 단지의 매물을 "
+    "조사한 결과 지난달 19일부터 이달 17일까지 직전 상승 지역 15개 구의 매물은 1만4010건에서 "
+    "1만5708건으로 12.1% 늘었다. 특히 노원·도봉구 86개 단지의 매물은 2499건에서 2891건으로 15.7% 늘었다.")
+ART_OLPARK2 = (    # 10-23, 올림픽파크포레온 (원인이 다른 문장에 있다)
+    "현장에서는 전세 매물이 크게 줄어든 상태다. 전세 매물 감소의 주된 원인으로는 집주인들의 실거주 "
+    "요건과 세제 혜택이 꼽힌다.")
+
+
+def test_myeonseo_link_between_separate_article_sentences():
+    bad, why = script_defects(
+        "가격 조정 움직임이 뚜렷해지면서 직전 상승 지역 15개 구의 매물은 1만 4010건에서 1만 5708건으로 "
+        "12.1퍼센트 늘었습니다.", ART_LISTINGS)
+    assert any("'~면서'" in w for w in why)
+    ok, _ = script_defects(
+        "지난달 19일부터 이달 17일까지 직전 상승 지역 15개 구의 매물은 1만 4010건에서 1만 5708건으로 "
+        "12.1퍼센트 늘었습니다.", ART_LISTINGS)
+    assert not ok
+
+
+def test_myeonseo_link_passes_when_article_names_the_cause():
+    bad, why = script_defects("이번엔 집주인들이 직접 들어오면서 전세 매물이 크게 줄었습니다.", ART_OLPARK2)
+    assert not any("'~면서'" in w for w in why)

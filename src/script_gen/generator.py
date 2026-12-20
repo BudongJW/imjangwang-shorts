@@ -2676,8 +2676,17 @@ def _scope_drop_problems(script: str, source_text: str) -> list[tuple[str, str]]
 # 앞 구절과 뒤 구절이 가장 많이 겹치는 기사 문장이 서로 다르고, 뒤쪽 기사 문장에 까닭 말이 없으면 잡는다.
 _ADJ_LINK_RE = re.compile(
     r"(?:높아|낮아|많아|적어|커|작아|비싸|싸|어려워|부족해|높아져|낮아져|커져|많아져|늘어|줄어)(?:서)?,\s*")
-_SRC_BECAUSE_RE = re.compile(r"때문|탓|따라|로\s?인해|으로\s?인해|[아어해]서\s|면서|결과|이에|이로")
+# '조사한 결과'는 까닭이 아니다(12-20 기사: "832개 단지의 매물을 조사한 결과 … 12.1% 늘었다").
+_SRC_BECAUSE_RE = re.compile(r"때문|탓|따라|로\s?인해|으로\s?인해|[아어해]서\s|면서|"
+                             r"(?<!조사한 )(?<!분석한 )(?<!집계한 )(?<!조회한 )결과|이에|이로")
 LINK_MIN_SHARED = 2
+_SRC_CAUSE_NOUN_RE = re.compile(r"원인|요인|때문|탓|로\s?인해|여파")
+
+
+# 같은 꼴을 '~면서'로 이은 문장. 12-20 초안: 기사는 "매물 시장의 경우 가격 조정 움직임이 더욱
+# 뚜렷하다."라고 쓰고 다음 문장에 매물 수를 댔는데, 대본은 "가격 조정 움직임이 뚜렷해지면서 …
+# 매물은 1만 4010건에서 1만 5708건으로 12.1퍼센트 늘었습니다"였다. 기사에 없는 인과가 생긴다.
+_MYEONSEO_LINK_RE = re.compile(r"(?<=[가-힣])면서,?\s+")
 
 
 def _adj_link_problems(script: str, source_text: str) -> list[tuple[str, str]]:
@@ -2686,6 +2695,10 @@ def _adj_link_problems(script: str, source_text: str) -> list[tuple[str, str]]:
     for sent in _CHECK_SPLIT_RE.split(script or ""):
         sent = sent.strip()
         m = _ADJ_LINK_RE.search(sent)
+        how = "'~아,'"
+        if not m:
+            m = _MYEONSEO_LINK_RE.search(sent)
+            how = "'~면서'"
         if not m:
             continue
         head, tail = sent[:m.end()], sent[m.end():]
@@ -2701,7 +2714,12 @@ def _adj_link_problems(script: str, source_text: str) -> list[tuple[str, str]]:
             continue
         if any(_SRC_BECAUSE_RE.search(x) for i, x, _ in src_st if i in ti):
             continue
-        out.append((sent[:40], "기사에서 따로 나온 두 사실을 '~아,'로 이어 원인처럼 말했다"))
+        # 기사가 다른 문장에서 원인을 밝혀 두었으면 통과. 10-23 올파포 기사: "전세 매물 감소의 주된
+        # 원인으로는 집주인들의 실거주 요건과 세제 혜택이 꼽힌다"가 따로 있었다.
+        hs, ts = _stems(head), _stems(tail)
+        if any(_SRC_CAUSE_NOUN_RE.search(x) and ss & hs and ss & ts for _, x, ss in src_st):
+            continue
+        out.append((sent[:40], f"기사에서 따로 나온 두 사실을 {how}로 이어 원인처럼 말했다"))
     return out
 
 
