@@ -1,5 +1,5 @@
 {
- "taken_at": "2026-12-20T02:07:48.695947+00:00",
+ "taken_at": "2026-12-20T20:35:36.852584+00:00",
  "videos": [
   {
    "video_id": "BAsSmwup-5Y",
@@ -22,34 +22,36 @@
    "title": "보증금을 집주인 아닌 HUG가 맡는다고? #전월세안심신탁 #HUG #전세보증금",
    "published_kst": "2026-12-18 19:00",
    "duration_s": 42,
-   "views": 27,
+   "views": 42,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 10,
+   "averageViewPercentage": 23.81,
+   "subscribersGained": 0,
+   "shares": 0,
+   "engagedViews": 3,
+   "estimatedMinutesWatched": 0,
+   "traffic": {
+    "SHORTS": 6
+   }
   },
   {
    "video_id": "ObidcCVCZ2k",
    "title": "은마아파트 이주, 왜 10개월이나 걸릴까? #은마아파트 #재건축 #이주",
    "published_kst": "2026-12-17 19:00",
    "duration_s": 42,
-   "views": 61,
+   "views": 64,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 25,
-   "averageViewPercentage": 61.23,
+   "averageViewDuration": 26,
+   "averageViewPercentage": 64.26,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 12,
-   "estimatedMinutesWatched": 6,
+   "engagedViews": 18,
+   "estimatedMinutesWatched": 9,
    "traffic": {
-    "YT_SEARCH": 29,
-    "SHORTS": 17
+    "YT_SEARCH": 35,
+    "SHORTS": 24
    }
   },
   {
@@ -57,17 +59,17 @@
    "title": "국토부 \"내년 단독주택 공시가 2.83% 상승\" #공시가격 #단독주택 #보유세",
    "published_kst": "2026-12-16 19:00",
    "duration_s": 43,
-   "views": 24,
+   "views": 25,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 41,
-   "averageViewPercentage": 97.64,
+   "averageViewPercentage": 97.44,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 7,
+   "engagedViews": 8,
    "estimatedMinutesWatched": 5,
    "traffic": {
-    "SHORTS": 23,
+    "SHORTS": 24,
     "NO_LINK_OTHER": 0
    }
   },
@@ -76,7 +78,7 @@
    "title": "서울 아파트 토허 신청 월간 최저…가격 0.18% 하락 #토지거래허가 #서울아파트 #강북",
    "published_kst": "2026-12-15 19:00",
    "duration_s": 43,
-   "views": 764,
+   "views": 766,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 29,
@@ -97,18 +99,18 @@
    "title": "제주 미분양 아파트, 왜 통째로 공매에 나왔을까? #제주부동산 #미분양 #공매",
    "published_kst": "2026-12-13 19:00",
    "duration_s": 47,
-   "views": 1286,
+   "views": 1288,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 39,
-   "averageViewPercentage": 83.29,
+   "averageViewPercentage": 83.34,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 376,
-   "estimatedMinutesWatched": 268,
+   "engagedViews": 377,
+   "estimatedMinutesWatched": 269,
    "traffic": {
     "SHORTS": 1131,
-    "YT_SEARCH": 142,
+    "YT_SEARCH": 145,
     "YT_OTHER_PAGE": 8,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
@@ -150,7 +152,7 @@
    "estimatedMinutesWatched": 7,
    "traffic": {
     "SHORTS": 34,
-    "YT_SEARCH": 9,
+    "YT_SEARCH": 10,
     "NOTIFICATION": 2,
     "NO_LINK_OTHER": 1,
     "YT_OTHER_PAGE": 1,
@@ -295,7 +297,7 @@
    "engagedViews": 13,
    "estimatedMinutesWatched": 6,
    "traffic": {
-    "YT_SEARCH": 33,
+    "YT_SEARCH": 34,
     "SHORTS": 13
    }
   },
@@ -918,7 +920,7 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 553,
+   "views": 554,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
@@ -1485,7 +1487,7 @@
    "estimatedMinutesWatched": 22,
    "traffic": {
     "SHORTS": 109,
-    "YT_SEARCH": 31,
+    "YT_SEARCH": 32,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1
    }
@@ -1495,17 +1497,17 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 1030,
+   "views": 1032,
    "likes": 3,
    "comments": 0,
-   "averageViewDuration": 38,
-   "averageViewPercentage": 66.68,
+   "averageViewDuration": 37,
+   "averageViewPercentage": 66.64,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 444,
+   "engagedViews": 445,
    "estimatedMinutesWatched": 293,
    "traffic": {
-    "YT_SEARCH": 990,
+    "YT_SEARCH": 992,
     "SHORTS": 28,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1562,7 +1564,7 @@
    "title": "서울 대학가 원룸 월세 70만원 돌파…서울대 인근 26% 뛰어 #부동산 #월세 #원룸",
    "published_kst": "2026-09-29 19:59",
    "duration_s": 53,
-   "views": 374,
+   "views": 376,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 31,
@@ -1637,7 +1639,7 @@
    "engagedViews": 241,
    "estimatedMinutesWatched": 173,
    "traffic": {
-    "YT_SEARCH": 401,
+    "YT_SEARCH": 403,
     "SHORTS": 299,
     "YT_OTHER_PAGE": 6,
     "SUBSCRIBER": 3,
@@ -1734,7 +1736,7 @@
    "title": "박원갑 수석전문위원 \"전세 불안 당분간 지속\" #부동산 #서울월세 #전세대출",
    "published_kst": "2026-09-25 11:36",
    "duration_s": 55,
-   "views": 727,
+   "views": 728,
    "likes": 5,
    "comments": 0,
    "averageViewDuration": 31,
@@ -1836,7 +1838,7 @@
    "estimatedMinutesWatched": 12,
    "traffic": {
     "SHORTS": 178,
-    "YT_SEARCH": 27,
+    "YT_SEARCH": 28,
     "YT_OTHER_PAGE": 2,
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 0
@@ -2568,7 +2570,7 @@
    "title": "집값 하락론자 변심, 이 경고 놓치면 후회! #부동산 #집값 #부동산전망",
    "published_kst": "2026-08-12 08:43",
    "duration_s": 70,
-   "views": 1159,
+   "views": 1160,
    "likes": 13,
    "comments": 0,
    "averageViewDuration": 36,
@@ -2579,7 +2581,7 @@
    "estimatedMinutesWatched": 350,
    "traffic": {
     "SHORTS": 1111,
-    "YT_SEARCH": 31,
+    "YT_SEARCH": 32,
     "YT_OTHER_PAGE": 11,
     "YT_CHANNEL": 5,
     "NO_LINK_OTHER": 0
@@ -4226,7 +4228,7 @@
    "title": "세입자도 이제 면접 본다 #부동산 #전세 #월세 #세입자 #면접",
    "published_kst": "2025-12-07 18:49",
    "duration_s": 41,
-   "views": 1244,
+   "views": 1245,
    "likes": 4,
    "comments": 0,
    "averageViewDuration": 34,
@@ -4513,7 +4515,7 @@
    "estimatedMinutesWatched": 153,
    "traffic": {
     "SHORTS": 1349,
-    "YT_SEARCH": 20,
+    "YT_SEARCH": 21,
     "YT_OTHER_PAGE": 7,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
@@ -4919,7 +4921,7 @@
    "title": "양도세 75%, 정부가 만든 세금지옥 #부동산 #양도세 #민주당",
    "published_kst": "2025-11-29 10:53",
    "duration_s": 50,
-   "views": 2111,
+   "views": 2114,
    "likes": 55,
    "comments": 1,
    "averageViewDuration": 50,
