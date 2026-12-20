@@ -47,3 +47,11 @@ def test_card_keeps_yeo():
     p = "사흘간 1만 5천여 명이 다녀갔습니다"
     assert with_tail("1만 5천", approx_tail(p, "1만 5천")) == "1만 5천여"
     assert approx_tail("총 2316가구입니다", "2316가구") == ""
+
+
+def test_listed_ranks_are_not_split():
+    # 12-20 지정 영상: "1, 2위였던 노원구와 도봉구도"에서 "2위"만 숫자 카드로 떴다.
+    from src.editor.stat_callout import pick_stat
+    assert pick_stat("지난주 상승률 1, 2위였던 노원구와 도봉구도") is None
+    assert pick_stat("상승률 1·2위를 기록했던") is None
+    assert pick_stat("상승률 2위를 기록했던")[0] == "2위"

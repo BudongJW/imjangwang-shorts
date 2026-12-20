@@ -229,6 +229,10 @@ def pick_stat(phrase: str) -> tuple[str, str] | None:
         if (cand.endswith(("㎡", "제곱미터", "m²", "평"))
                 and re.match(r"\s?당", phrase[m.start() + len(cand):])):
             continue
+        # "1, 2위"·"1·2위"의 뒤 순위만 띄우면 두 곳 중 한 곳만 2위인 것처럼 보인다.
+        # 12-20 지정 영상: "지난주 상승률 1, 2위였던 노원구와 도봉구도"에서 "2위"가 떴다.
+        if cand.endswith("위") and re.search(r"\d\s?[,·]\s?$", phrase[:m.start()]):
+            continue
         # 자막 줄이 "서울 7개"에서 끊기면 무엇의 개수인지 화면에 없다. 11-23 지정 영상.
         if cand.endswith("개") and not phrase[m.start() + len(cand):].strip(" ,."):
             continue
