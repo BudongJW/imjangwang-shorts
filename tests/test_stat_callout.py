@@ -55,3 +55,11 @@ def test_listed_ranks_are_not_split():
     assert pick_stat("지난주 상승률 1, 2위였던 노원구와 도봉구도") is None
     assert pick_stat("상승률 1·2위를 기록했던") is None
     assert pick_stat("상승률 2위를 기록했던")[0] == "2위"
+
+
+def test_rank_split_across_subtitle_lines():
+    from src.editor.stat_callout import rank_continues_list
+    assert rank_continues_list("지난주 상승률 1, ", "2위였던 노원구와 도봉구도")
+    assert rank_continues_list("상승률 1·", "2위를 기록했던")
+    assert not rank_continues_list("지난주 상승률 ", "2위였던 노원구")
+    assert not rank_continues_list("1, ", "도봉구도 2위였다")

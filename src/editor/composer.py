@@ -828,7 +828,7 @@ def _plan_stat_overlays(caption_script: str, total_sec: float, title_dur: float,
     (2026-09-14 검증 프레임 12초 지점에서 실제로 그렇게 나왔다).
     """
     from src.editor.stat_callout import (pick_stat, pick_keyword, range_head, approx_tail, with_tail,
-                                          render_stat_card, is_weak, stat_context)
+                                          render_stat_card, is_weak, stat_context, rank_continues_list)
     if max_n is None:
         max_n = max(MIN_CALLOUT_N, round(total_sec / SEC_PER_CALLOUT))
     cands, kw_cands = [], []
@@ -871,6 +871,9 @@ def _plan_stat_overlays(caption_script: str, total_sec: float, title_dur: float,
         if any(cs < b and ce > a for a, b in (avoid or [])):
             continue
         st = pick_stat(ph)
+        # 자막 줄이 "1, 2위"의 쉼표에서 끊기면 이 구절에는 "2위"만 남는다(12-20 지정 영상).
+        if st and ph_at > 0 and rank_continues_list(norm[max(0, ph_at - 8):ph_at], ph):
+            st = None
         if st and skip_values and st[0] in skip_values:
             continue      # 첫 화면에 이미 띄운 숫자
         if st:

@@ -152,6 +152,12 @@ def pick_keyword(phrase: str) -> str | None:
     return None
 
 
+def rank_continues_list(prev_text: str, phrase: str) -> bool:
+    """구절이 순위로 시작하고 앞 구절이 "1," "1·"로 끝나면 나열된 순위의 뒷부분이다."""
+    return bool(re.match(r"\s*\d+\s?위", phrase or "")
+                and re.search(r"\d\s?[,·]\s?$", prev_text or ""))
+
+
 def pick_stat(phrase: str) -> tuple[str, str] | None:
     """구절에서 대표 수치 1개와 방향(up/down/flat)을 뽑는다. 없으면 None.
 
