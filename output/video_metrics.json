@@ -1,13 +1,13 @@
 {
- "taken_at": "2026-12-21T02:07:56.497934+00:00",
+ "taken_at": "2026-12-21T23:37:52.536478+00:00",
  "videos": [
   {
-   "video_id": "BAsSmwup-5Y",
-   "title": "서울 전역·경기 12곳 토허구역, 내년 6월 말까지 연장 #토지거래허가구역 #토허제 #갭투자",
-   "published_kst": "2026-12-19 19:00",
-   "duration_s": 42,
-   "views": 1058,
-   "likes": 5,
+   "video_id": "zsH2q50Cwc0",
+   "title": "새해엔 은행 대출 받기 쉬워질까? #대출규제 #가계대출 #은행대출",
+   "published_kst": "2026-12-21 19:00",
+   "duration_s": 45,
+   "views": 51,
+   "likes": 0,
    "comments": 0,
    "averageViewDuration": null,
    "averageViewPercentage": null,
@@ -18,6 +18,27 @@
    "traffic": {}
   },
   {
+   "video_id": "BAsSmwup-5Y",
+   "title": "서울 전역·경기 12곳 토허구역, 내년 6월 말까지 연장 #토지거래허가구역 #토허제 #갭투자",
+   "published_kst": "2026-12-19 19:00",
+   "duration_s": 42,
+   "views": 1058,
+   "likes": 5,
+   "comments": 0,
+   "averageViewDuration": 27,
+   "averageViewPercentage": 65.22,
+   "subscribersGained": 0,
+   "shares": 0,
+   "engagedViews": 332,
+   "estimatedMinutesWatched": 171,
+   "traffic": {
+    "SHORTS": 1036,
+    "YT_SEARCH": 16,
+    "YT_OTHER_PAGE": 7,
+    "NO_LINK_OTHER": 0
+   }
+  },
+  {
    "video_id": "cbMKClNXJzM",
    "title": "보증금을 집주인 아닌 HUG가 맡는다고? #전월세안심신탁 #HUG #전세보증금",
    "published_kst": "2026-12-18 19:00",
@@ -25,14 +46,14 @@
    "views": 42,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 10,
-   "averageViewPercentage": 23.81,
+   "averageViewDuration": 21,
+   "averageViewPercentage": 52.01,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 3,
-   "estimatedMinutesWatched": 0,
+   "engagedViews": 18,
+   "estimatedMinutesWatched": 7,
    "traffic": {
-    "SHORTS": 6
+    "SHORTS": 38
    }
   },
   {
@@ -50,7 +71,7 @@
    "engagedViews": 18,
    "estimatedMinutesWatched": 9,
    "traffic": {
-    "YT_SEARCH": 35,
+    "YT_SEARCH": 38,
     "SHORTS": 24
    }
   },
@@ -69,7 +90,7 @@
    "engagedViews": 8,
    "estimatedMinutesWatched": 5,
    "traffic": {
-    "SHORTS": 24,
+    "SHORTS": 25,
     "NO_LINK_OTHER": 0
    }
   },
@@ -78,18 +99,18 @@
    "title": "서울 아파트 토허 신청 월간 최저…가격 0.18% 하락 #토지거래허가 #서울아파트 #강북",
    "published_kst": "2026-12-15 19:00",
    "duration_s": 43,
-   "views": 766,
+   "views": 767,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 29,
-   "averageViewPercentage": 68.43,
+   "averageViewPercentage": 68.22,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 152,
-   "estimatedMinutesWatched": 91,
+   "engagedViews": 153,
+   "estimatedMinutesWatched": 92,
    "traffic": {
     "SHORTS": 754,
-    "YT_SEARCH": 7,
+    "YT_SEARCH": 9,
     "YT_OTHER_PAGE": 3,
     "NO_LINK_OTHER": 0
    }
@@ -103,14 +124,14 @@
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 39,
-   "averageViewPercentage": 83.34,
+   "averageViewPercentage": 83.18,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 377,
+   "engagedViews": 378,
    "estimatedMinutesWatched": 269,
    "traffic": {
     "SHORTS": 1131,
-    "YT_SEARCH": 145,
+    "YT_SEARCH": 148,
     "YT_OTHER_PAGE": 8,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
@@ -506,7 +527,7 @@
    "title": "LH 창사 첫 총파업 위기…노조 가입률 99%, 공급·임대 차질 우려 #LH #총파업 #공공임대",
    "published_kst": "2026-11-13 19:00",
    "duration_s": 32,
-   "views": 57,
+   "views": 58,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 13,
@@ -588,7 +609,7 @@
    "title": "금리 올려도 집값 오르는 이유…부읽남 정태익 대표 진단 #집값 #금리 #전세",
    "published_kst": "2026-11-09 19:00",
    "duration_s": 35,
-   "views": 89,
+   "views": 90,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 193,
@@ -920,17 +941,17 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 554,
+   "views": 557,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
-   "averageViewPercentage": 75.68,
+   "averageViewPercentage": 76.1,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 182,
-   "estimatedMinutesWatched": 117,
+   "engagedViews": 183,
+   "estimatedMinutesWatched": 119,
    "traffic": {
-    "YT_SEARCH": 458,
+    "YT_SEARCH": 462,
     "SHORTS": 91,
     "SUBSCRIBER": 1,
     "NO_LINK_OTHER": 0
@@ -1127,7 +1148,7 @@
    "title": "2027년 서울 입주 물량 바닥…김경민 교수 '격변의 서막' #김경민 #서울아파트 #입주물량",
    "published_kst": "2026-10-13 19:00",
    "duration_s": 53,
-   "views": 1303,
+   "views": 1307,
    "likes": 11,
    "comments": 0,
    "averageViewDuration": 42,
@@ -1138,7 +1159,7 @@
    "estimatedMinutesWatched": 422,
    "traffic": {
     "SHORTS": 1109,
-    "YT_SEARCH": 180,
+    "YT_SEARCH": 181,
     "YT_OTHER_PAGE": 6,
     "PLAYLIST": 3,
     "NOTIFICATION": 2,
@@ -1497,7 +1518,7 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 1032,
+   "views": 1037,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 37,
@@ -1507,7 +1528,7 @@
    "engagedViews": 445,
    "estimatedMinutesWatched": 293,
    "traffic": {
-    "YT_SEARCH": 992,
+    "YT_SEARCH": 994,
     "SHORTS": 28,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1564,7 +1585,7 @@
    "title": "서울 대학가 원룸 월세 70만원 돌파…서울대 인근 26% 뛰어 #부동산 #월세 #원룸",
    "published_kst": "2026-09-29 19:59",
    "duration_s": 53,
-   "views": 376,
+   "views": 379,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 31,
@@ -2581,7 +2602,7 @@
    "estimatedMinutesWatched": 350,
    "traffic": {
     "SHORTS": 1111,
-    "YT_SEARCH": 32,
+    "YT_SEARCH": 33,
     "YT_OTHER_PAGE": 11,
     "YT_CHANNEL": 5,
     "NO_LINK_OTHER": 0
@@ -3879,7 +3900,7 @@
    "title": "토지배당법의 숨겨진 진실 #부동산 #토지배당법 #기본소득당 #정부정책 #집값상승 #세금폭탄",
    "published_kst": "2025-12-12 09:13",
    "duration_s": 44,
-   "views": 2026,
+   "views": 2027,
    "likes": 47,
    "comments": 5,
    "averageViewDuration": 40,
