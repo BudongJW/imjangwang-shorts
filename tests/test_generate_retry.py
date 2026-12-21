@@ -57,3 +57,21 @@ def test_question_form_gets_question_mark():
     assert g._question_marks(s) == ("전셋집 보증금, 돌려받을 수 있을지 걱정이신가요? HUG가 1호 계약을 맺었습니다. "
                                     "여러분은 어떨까? 이유, 아시나요?")
     assert g._question_marks("가격은 3억까지 오릅니다. 9억 이하까지.") == "가격은 3억까지 오릅니다. 9억 이하까지."
+
+
+def test_fact_retry_that_drops_the_title_question_is_not_used(monkeypatch):
+    # 12-21 초안: 질문형 팔인데 사실 대조 재요청본이 평서문으로 시작했고, 그걸 그대로 썼다.
+    good_q = "은마 이주 왜 10개월이나 걸릴까?"
+    first = (good_q + " 은마아파트는 내년 5월부터 10개월에 걸쳐 이주에 나섭니다. "
+             "강남구는 통상 4~5개월인 이주 기간을 두 배가량으로 늘리기로 했습니다. " + PAIR_BAD)
+    statement = ("은마아파트는 내년 5월부터 10개월에 걸쳐 이주에 나섭니다. "
+                 "강남구는 통상 4~5개월인 이주 기간을 두 배가량으로 늘리기로 했습니다. "
+                 "은마를 포함한 이주 물량은 6384가구에 달합니다.")
+    replies = iter([_plan(first), _plan(first), _plan(statement), _plan(statement)])
+    monkeypatch.setattr(g, "_gemini", lambda prompt: next(replies, None))
+    monkeypatch.setattr(ex, "arm", lambda key, *a, **k: "on" if key == "title_q" else "off")
+    art = SimpleNamespace(title="전월세난 우려에 은마 이주기간 두배로", source="매일경제",
+                          summary=EUNMA, published="Wed, 16 Dec 2026 17:12:43 +09:00")
+    script = g.generate(art).caption_script
+    assert script.startswith(good_q)
+    assert "4424가구" not in script

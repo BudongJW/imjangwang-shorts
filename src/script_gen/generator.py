@@ -3384,15 +3384,22 @@ def generate(art) -> ShortPlan:
                 "해석을 하고 싶으면 '저는 ~로 봅니다'처럼 진행자 말로 쓴다. '~라는 지적이 "
                 "나옵니다', '전문가들은'은 기사에 그 지적·전문가가 있을 때만 쓴다.\n"
                 f"고친 문장을 빼기만 하지 말고 기사의 다른 사실로 채워 {SCRIPT_CHARS_MIN}~"
-                f"{SCRIPT_CHARS_MAX}자를 지킨다.")
+                f"{SCRIPT_CHARS_MAX}자를 지킨다."
+                + (" 첫 문장은 youtube_title과 같은 질문으로 시작하고 대본 안에서 답한다." if title_q else ""))
             data3 = _parse_json(raw3) if raw3 else None
-            if data3 and data3.get("script") and not _defects(str(data3["script"]))[0]:
+            s3 = str((data3 or {}).get("script", ""))
+            # 재요청본이 사실은 맞아도 모양이 더 나빠지면 쓰지 않는다. 12-21 초안: 질문형 팔인데 첫 판은
+            # 질문으로 시작했고, 사실 대조 재요청본은 평서문으로 시작한 276자였다. 제목만 질문으로 남았다.
+            shape3 = _shape_problems(s3, title_q) if s3 else []
+            shape_ok3 = bool(s3) and len(shape3) <= len(_shape_problems(str(data.get("script", "")), title_q))
+            if s3 and not _defects(s3)[0] and shape_ok3:
                 data = data3
                 note(f"대본: 사실 대조 실패 {len(bad)}건 → 재요청으로 교체")
             else:
+                if s3 and not shape_ok3:
+                    note(f"대본: 사실 대조 재요청본은 모양이 나빠 버림({' / '.join(shape3)[:50]})")
                 # 재요청본이 덜 틀렸으면 그쪽에서 문장을 버린다.
-                if (data3 and data3.get("script")
-                        and len(_defects(str(data3["script"]))[0]) < len(bad)):
+                if s3 and shape_ok3 and len(_defects(s3)[0]) < len(bad):
                     data = data3
                 left, lwhy = _defects(str(data.get("script", "")))
                 data["script"] = _drop_sentences_with(str(data.get("script", "")), left)
