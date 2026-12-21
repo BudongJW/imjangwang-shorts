@@ -63,3 +63,19 @@ def test_rank_split_across_subtitle_lines():
     assert rank_continues_list("상승률 1·", "2위를 기록했던")
     assert not rank_continues_list("지난주 상승률 ", "2위였던 노원구")
     assert not rank_continues_list("1, ", "도봉구도 2위였다")
+
+
+def test_keyword_for_something_that_did_not_happen_is_skipped():
+    # 12-21 지정 영상: "규제 완화 신호가 돼 … 우려" 자막 위에 "규제 완화" 카드가 떴다.
+    from src.editor.stat_callout import pick_keyword
+    assert pick_keyword("목표치를 높이는 것만으로도 규제 완화 신호가 돼") is None
+    assert pick_keyword("금융당국은 규제 완화에 신중한 입장") is None
+    assert pick_keyword("정부가 규제 완화를 발표했다") == "규제 완화"
+
+
+def test_unreal_after_across_lines():
+    from src.editor.stat_callout import unreal_after
+    t = "목표치를 높이는 것만으로도 규제 완화 신호가 돼"
+    assert unreal_after(t, t.find("규제 완화") + len("규제 완화"))
+    t2 = "정부가 규제 완화를 발표했다"
+    assert not unreal_after(t2, t2.find("규제 완화") + len("규제 완화"))

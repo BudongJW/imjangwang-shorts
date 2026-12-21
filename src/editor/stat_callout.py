@@ -134,6 +134,8 @@ _KEY_TERMS = (
 # 세금 얘기처럼 보였다(10-01 청년 전세대출 영상 55초 지점).
 _NOT_AFTER = {"세금": ("전", "월")}
 _SUSPECT_AFTER_RE = re.compile(r"\s?(의심|혐의)")
+_UNREAL_AFTER_RE = re.compile(
+    r"\s?(?:신호|우려|기대|가능성|요구|목소리|주장|검토|논의|여부|에\s?신중|[은는이가]\s?(?:없|어렵|쉽지)|하지\s?않|되지\s?않)")
 
 
 def pick_keyword(phrase: str) -> str | None:
@@ -141,15 +143,30 @@ def pick_keyword(phrase: str) -> str | None:
 
     긴 것부터 찾는다 — "공급 부족"이 있는데 "공급"만 띄우면 뜻이 달라진다.
     """
+    unreal: list[tuple[int, int]] = []
     for term in sorted(_KEY_TERMS, key=len, reverse=True):
         for m in re.finditer(re.escape(term), phrase):
             if phrase[:m.start()].endswith(_NOT_AFTER.get(term, ())):
+                continue
+            # 건너뛴 긴 말의 일부("규제 완화"의 "규제")도 띄우지 않는다.
+            if any(a <= m.start() < b for a, b in unreal):
+                continue
+            # 일어나지 않은 일을 가리키는 말이 뒤에 붙으면 띄우지 않는다. 12-21 지정 영상: 대본은
+            # "목표치를 높이는 것만으로도 규제 완화 신호가 돼 … 우려"(당국은 완화에 신중)인데 카드에는
+            # "규제 완화"만 크게 떠서 규제가 풀린 것처럼 보였다.
+            if _UNREAL_AFTER_RE.match(phrase, m.end()):
+                unreal.append((m.start(), m.end()))
                 continue
             # 뒤에 붙은 '의심·혐의'는 같이 띄운다. 11-29 지정 영상: 자막은 "갭투기형 전세사기
             # 의심"인데 카드에는 "전세사기"만 떠서 확정된 사기처럼 보였다.
             sus = _SUSPECT_AFTER_RE.match(phrase, m.end())
             return f"{term} {sus.group(1)}" if sus else term
     return None
+
+
+def unreal_after(text: str, end: int) -> bool:
+    """text[end:]가 '신호·우려·검토'처럼 일어나지 않은 일을 가리키는 말로 이어지는가."""
+    return bool(_UNREAL_AFTER_RE.match(text or "", end))
 
 
 def rank_continues_list(prev_text: str, phrase: str) -> bool:

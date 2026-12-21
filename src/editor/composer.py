@@ -828,7 +828,8 @@ def _plan_stat_overlays(caption_script: str, total_sec: float, title_dur: float,
     (2026-09-14 검증 프레임 12초 지점에서 실제로 그렇게 나왔다).
     """
     from src.editor.stat_callout import (pick_stat, pick_keyword, range_head, approx_tail, with_tail,
-                                          render_stat_card, is_weak, stat_context, rank_continues_list)
+                                          render_stat_card, is_weak, stat_context, rank_continues_list,
+                                          unreal_after)
     if max_n is None:
         max_n = max(MIN_CALLOUT_N, round(total_sec / SEC_PER_CALLOUT))
     cands, kw_cands = [], []
@@ -894,6 +895,11 @@ def _plan_stat_overlays(caption_script: str, total_sec: float, title_dur: float,
         # 없는 사실을 만들지 않는 방법이 이것뿐이다.
         if not in_article:
             kw = pick_keyword(ph)
+            # 자막 줄이 핵심어 바로 뒤에서 끊기면 '신호·우려'가 다음 구절로 넘어간다. 대본 전체로 다시 본다.
+            if kw and ph_at >= 0:
+                k_at = norm.find(kw, ph_at)
+                if k_at >= 0 and unreal_after(norm, k_at + len(kw)):
+                    kw = None
             if kw:
                 kw_cands.append(((kw, "flat"), cs, ce))
     note(f"콜아웃 후보: 구절 {n_phrase}개 중 수치 {n_stat}개 "
