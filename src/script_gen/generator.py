@@ -3504,6 +3504,14 @@ def generate(art) -> ShortPlan:
             data["youtube_title"] = first
         else:
             note(f"실험 질문형 제목: on 팔인데 제목이 질문이 아니다({str(data.get('youtube_title', ''))[:30]})")
+    # 반대로 제목은 질문인데 대본 첫 문장이 질문이 아니면 제목을 첫 문장으로 붙인다. 12-22 초안: 제목은
+    # "경기 전세 매물 67% 증발, 내 전세는 안전할까?"인데 대본은 "한국부동산원에 따르면 …"으로 시작했다
+    # (모양 재요청도 실패). 질문형 팔은 제목과 첫 문장이 같은 질문이어야 한다.
+    elif title_q and any("질문" in w for w in _shape_problems(script, True)):
+        q = _clean_script(normalize_caption(str(data.get("youtube_title", "")).strip()))[:38]
+        if q.endswith("?") and len(script) + len(q) + 1 <= SCRIPT_CHARS_CAP:
+            script = f"{q} {script}"
+            note(f"실험 질문형 제목: 대본 첫 문장이 질문이 아니라 제목 질문을 앞에 붙임({q})")
     plan = ShortPlan(
         headline=headline,
         hook_word=_clean_script(normalize_caption(str(data.get("hook_word", headline[0].split()[0] if headline else "")))),

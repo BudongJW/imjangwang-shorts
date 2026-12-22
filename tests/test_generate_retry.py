@@ -75,3 +75,17 @@ def test_fact_retry_that_drops_the_title_question_is_not_used(monkeypatch):
     script = g.generate(art).caption_script
     assert script.startswith(good_q)
     assert "4424가구" not in script
+
+
+def test_question_title_is_prepended_when_script_starts_with_a_statement(monkeypatch):
+    # 12-22 초안: 제목은 질문인데 대본 첫 문장이 평서문이었고 모양 재요청도 실패했다.
+    statement = ("은마아파트는 내년 5월부터 10개월에 걸쳐 이주에 나섭니다. "
+                 "강남구는 통상 4~5개월인 이주 기간을 두 배가량으로 늘리기로 했습니다. "
+                 "은마를 포함한 이주 물량은 6384가구에 달합니다.")
+    monkeypatch.setattr(g, "_gemini", lambda prompt: _plan(statement))
+    monkeypatch.setattr(ex, "arm", lambda key, *a, **k: "on" if key == "title_q" else "off")
+    art = SimpleNamespace(title="전월세난 우려에 은마 이주기간 두배로", source="매일경제",
+                          summary=EUNMA, published="Wed, 16 Dec 2026 17:12:43 +09:00")
+    plan = g.generate(art)
+    assert plan.caption_script.startswith("은마 이주 왜 10개월이나 걸릴까? 은마아파트는")
+    assert plan.youtube_title == "은마 이주 왜 10개월이나 걸릴까?"
