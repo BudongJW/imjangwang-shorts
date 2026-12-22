@@ -1,12 +1,28 @@
 {
- "taken_at": "2026-12-22T02:07:32.754897+00:00",
+ "taken_at": "2026-12-22T22:03:20.493810+00:00",
  "videos": [
+  {
+   "video_id": "13-P0RcwUWw",
+   "title": "경기 전셋값, 왜 서울보다 두 배 빨리 오를까? #경기전세 #전셋값 #광명",
+   "published_kst": "2026-12-22 19:00",
+   "duration_s": 43,
+   "views": 5,
+   "likes": 0,
+   "comments": 0,
+   "averageViewDuration": null,
+   "averageViewPercentage": null,
+   "subscribersGained": null,
+   "shares": null,
+   "engagedViews": null,
+   "estimatedMinutesWatched": null,
+   "traffic": {}
+  },
   {
    "video_id": "zsH2q50Cwc0",
    "title": "새해엔 은행 대출 받기 쉬워질까? #대출규제 #가계대출 #은행대출",
    "published_kst": "2026-12-21 19:00",
    "duration_s": 45,
-   "views": 52,
+   "views": 53,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": null,
@@ -33,7 +49,7 @@
    "estimatedMinutesWatched": 171,
    "traffic": {
     "SHORTS": 1036,
-    "YT_SEARCH": 16,
+    "YT_SEARCH": 18,
     "YT_OTHER_PAGE": 7,
     "NO_LINK_OTHER": 0
    }
@@ -46,14 +62,14 @@
    "views": 42,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 21,
-   "averageViewPercentage": 52.01,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 49.02,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 18,
+   "engagedViews": 21,
    "estimatedMinutesWatched": 7,
    "traffic": {
-    "SHORTS": 38
+    "SHORTS": 43
    }
   },
   {
@@ -72,7 +88,8 @@
    "estimatedMinutesWatched": 9,
    "traffic": {
     "YT_SEARCH": 38,
-    "SHORTS": 24
+    "SHORTS": 24,
+    "SUBSCRIBER": 2
    }
   },
   {
@@ -110,7 +127,7 @@
    "estimatedMinutesWatched": 92,
    "traffic": {
     "SHORTS": 754,
-    "YT_SEARCH": 9,
+    "YT_SEARCH": 10,
     "YT_OTHER_PAGE": 3,
     "NO_LINK_OTHER": 0
    }
@@ -308,7 +325,7 @@
    "title": "서울 오피스텔 매매 22개월 만에 하락, 월세는 0.30% 올라 #오피스텔 #월세 #전세",
    "published_kst": "2026-11-25 19:00",
    "duration_s": 48,
-   "views": 47,
+   "views": 48,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 22,
@@ -531,14 +548,14 @@
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 13,
-   "averageViewPercentage": 42.16,
+   "averageViewPercentage": 40.67,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 21,
+   "engagedViews": 22,
    "estimatedMinutesWatched": 5,
    "traffic": {
+    "YT_SEARCH": 28,
     "SHORTS": 28,
-    "YT_SEARCH": 27,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
    }
@@ -620,7 +637,7 @@
    "estimatedMinutesWatched": 88,
    "traffic": {
     "SHORTS": 50,
-    "YT_SEARCH": 39,
+    "YT_SEARCH": 40,
     "NO_LINK_OTHER": 0
    }
   },
@@ -941,7 +958,7 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 557,
+   "views": 558,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
@@ -1518,7 +1535,7 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 1037,
+   "views": 1040,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 37,
@@ -1528,7 +1545,7 @@
    "engagedViews": 445,
    "estimatedMinutesWatched": 293,
    "traffic": {
-    "YT_SEARCH": 994,
+    "YT_SEARCH": 996,
     "SHORTS": 28,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1589,14 +1606,14 @@
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 31,
-   "averageViewPercentage": 58.98,
+   "averageViewPercentage": 58.599999999999994,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 140,
+   "engagedViews": 142,
    "estimatedMinutesWatched": 79,
    "traffic": {
     "SHORTS": 230,
-    "YT_SEARCH": 141,
+    "YT_SEARCH": 145,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 1,
@@ -1650,7 +1667,7 @@
    "title": "빌라 규모 44년 만에 확대…다가구 4층까지 허용 #부동산 #빌라 #다가구주택",
    "published_kst": "2026-09-28 17:45",
    "duration_s": 56,
-   "views": 711,
+   "views": 712,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 40,
@@ -1768,7 +1785,7 @@
    "estimatedMinutesWatched": 173,
    "traffic": {
     "SHORTS": 676,
-    "YT_SEARCH": 39,
+    "YT_SEARCH": 40,
     "YT_OTHER_PAGE": 11,
     "NOTIFICATION": 1,
     "NO_LINK_OTHER": 0
@@ -1824,7 +1841,7 @@
    "title": "\"아파트 공사비 30% 급등\" 최도영 교수 분석의 속뜻 #부동산 #아파트 #공사비",
    "published_kst": "2026-09-21 12:58",
    "duration_s": 55,
-   "views": 1022,
+   "views": 1025,
    "likes": 8,
    "comments": 0,
    "averageViewDuration": 52,
@@ -2453,7 +2470,7 @@
    "title": "대구는 폭락! 서울은 폭등! 누가 이런 부동산 불균형을 만들었나? #부동산 #집값 #대구부동산",
    "published_kst": "2026-08-18 08:26",
    "duration_s": 62,
-   "views": 935,
+   "views": 936,
    "likes": 4,
    "comments": 1,
    "averageViewDuration": 39,
@@ -2802,7 +2819,7 @@
    "estimatedMinutesWatched": 359,
    "traffic": {
     "SHORTS": 1174,
-    "YT_SEARCH": 16,
+    "YT_SEARCH": 17,
     "YT_OTHER_PAGE": 14,
     "YT_CHANNEL": 6,
     "HASHTAGS": 1,
@@ -3911,7 +3928,7 @@
    "estimatedMinutesWatched": 639,
    "traffic": {
     "SHORTS": 1062,
-    "YT_SEARCH": 675,
+    "YT_SEARCH": 676,
     "SUBSCRIBER": 156,
     "RELATED_VIDEO": 112,
     "YT_OTHER_PAGE": 11,
@@ -4260,7 +4277,7 @@
    "estimatedMinutesWatched": 198,
    "traffic": {
     "SHORTS": 1209,
-    "YT_SEARCH": 20,
+    "YT_SEARCH": 21,
     "YT_OTHER_PAGE": 15,
     "NO_LINK_OTHER": 0
    }
@@ -4945,15 +4962,15 @@
    "views": 2114,
    "likes": 55,
    "comments": 1,
-   "averageViewDuration": 50,
-   "averageViewPercentage": 101.95,
+   "averageViewDuration": 51,
+   "averageViewPercentage": 102.07,
    "subscribersGained": 2,
    "shares": 14,
-   "engagedViews": 664,
-   "estimatedMinutesWatched": 587,
+   "engagedViews": 665,
+   "estimatedMinutesWatched": 588,
    "traffic": {
     "SHORTS": 2071,
-    "YT_SEARCH": 21,
+    "YT_SEARCH": 24,
     "YT_OTHER_PAGE": 11,
     "YT_CHANNEL": 5,
     "EXT_URL": 3,
