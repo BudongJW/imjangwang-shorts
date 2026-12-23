@@ -270,3 +270,17 @@ def test_myeonseo_link_between_separate_article_sentences():
 def test_myeonseo_link_passes_when_article_names_the_cause():
     bad, why = script_defects("이번엔 집주인들이 직접 들어오면서 전세 매물이 크게 줄었습니다.", ART_OLPARK2)
     assert not any("'~면서'" in w for w in why)
+
+
+ART_UNIVERSAL = (  # 12-23 뉴시스, 보편형 임대주택
+    "기본 거주 기간은 8년이며 자녀 수에 따라 최대 20년까지 거주할 수 있다. 남 연구원은 \"자녀 수에 따라 "
+    "최대 20년까지 거주할 수 있어 제도가 정착된다면 내 집 마련을 준비하는 '징검다리' 역할을 기대할 수 "
+    "있다\"고 말했다.")
+
+
+def test_condition_on_max_value_is_kept():
+    bad, why = script_defects(
+        "남혁우 연구원은 최대 20년까지 거주할 수 있어 징검다리 역할을 기대할 수 있다고 밝혔습니다.", ART_UNIVERSAL)
+    assert any("조건을 뺐다" in w for w in why)
+    _, why = script_defects("기본 거주 기간은 8년이고 자녀 수에 따라 최대 20년까지 살 수 있습니다.", ART_UNIVERSAL)
+    assert not any("조건을 뺐다" in w for w in why)

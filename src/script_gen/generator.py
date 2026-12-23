@@ -2534,6 +2534,27 @@ def _syllable_any_coda(ch: str) -> str:
     return f"[{chr(base)}-{chr(base + 27)}]"
 
 
+# 기사가 '~에 따라 최대 N'으로 조건을 단 수치를 대본이 조건 없이 '최대 N'으로 말한 문장. 12-23 초안:
+# 기사는 남혁우 연구원의 "자녀 수에 따라 최대 20년까지 거주할 수 있어"였는데 대본은 "최대 20년까지
+# 거주할 수 있어"였다. 누구나 20년 사는 것처럼 들린다.
+_COND_MAX_RE = re.compile(
+    r"([가-힣]+(?:\s[가-힣]+)?)\s?에\s?따라\s?(최대|최장|최고|최소|최저)\s?(\d[\d,.]*)\s?([가-힣%])")
+_SCRIPT_COND_RE = re.compile(r"따라|따른|별로|경우|조건|[가-힣]면\s")
+
+
+def _condition_dropped_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    out, seen = [], set()
+    for m in _COND_MAX_RE.finditer(source_text or ""):
+        cond, q, num, unit = m.groups()
+        pat = re.compile(rf"{q}\s?{re.escape(num)}\s?{re.escape(unit)}")
+        for sent in _CHECK_SPLIT_RE.split(script or ""):
+            sent = sent.strip()
+            if sent and sent not in seen and pat.search(sent) and not _SCRIPT_COND_RE.search(sent):
+                seen.add(sent)
+                out.append((sent[:40], f"기사는 '{cond}에 따라 {q} {num}{unit}'인데 대본은 조건을 뺐다"))
+    return out
+
+
 def _cond_hedge_drop_problems(script: str, source_text: str) -> list[tuple[str, str]]:
     src_sents = [x for x in _SRC_SPLIT_RE.split(source_text or "") if x.strip()]
     out = []
@@ -3200,6 +3221,7 @@ def script_defects(text: str, hay: str, title: str = "",
          + _only_gain_problems(text, hay) + _unanswered_question_problems(text)
          + _mult_overstate_problems(text, hay) + _injected_price_problems(text, hay)
          + _uncited_expert_problems(text, hay) + _cond_hedge_drop_problems(text, hay)
+         + _condition_dropped_problems(text, hay)
          + _plural_expert_problems(text, hay) + _announcer_problems(text, hay)
          + _scope_drop_problems(text, hay) + _adj_link_problems(text, hay)
          + _suspect_deed_problems(text, hay) + _only_way_problems(text, hay)
