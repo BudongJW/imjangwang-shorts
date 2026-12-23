@@ -1618,6 +1618,20 @@ OPINION_SHARED_STRONG = 5
 OPINION_SHARED_WEAK = 3
 
 
+# 기사가 같은 사실을 따옴표 밖에서도 썼으면 남의 말을 옮긴 게 아니다. 12-23 기사: "기본 거주 기간은
+# 8년이며 자녀 수에 따라 최대 20년까지 거주할 수 있다."를 기자가 먼저 쓰고, 연구원이 같은 말로 시작하는
+# 따옴표 발언을 했다. 대본의 "기본 거주 기간은 8년이고, 자녀 수에 따라 최대 20년까지 살 수 있습니다"가
+# 그 발언을 옮긴 것으로 잡혔다.
+# 대본이 따옴표와 겹치는 낱말을 따옴표 밖 기사 문장 하나가 모두 담고 있을 때만 그렇게 본다. 12-08 초안은
+# 따옴표 밖 사실("반전세 계약도 늘고 있다")에 따옴표 속 까닭("전세자금대출이 많이 나오지 않다 보니")을
+# 붙였다. 그건 여전히 잡는다.
+def _plain_covers(shared: set[str], source_text: str) -> bool:
+    if not shared:
+        return False
+    plain = re.sub(r'["“][^"”]*["”]', " ", source_text or "")
+    return any(shared <= _stems(x) for x in _SRC_SPLIT_RE.split(plain) if x.strip())
+
+
 def _opinion_problems(script: str, source_text: str) -> list[tuple[str, str]]:
     spans = [m.group(1) for m in _OPINION_QUOTE_RE.finditer(source_text or "")
              if _OPINION_MARK_RE.search(m.group(1)) and not _PLEDGE_RE.search(m.group(1))]
@@ -1636,6 +1650,8 @@ def _opinion_problems(script: str, source_text: str) -> list[tuple[str, str]]:
         hedged = bool(_HOST_READ_RE.search(sent))
         for sp in spans:
             k = len(mine & _stems(sp))
+            if _plain_covers(mine & _stems(sp), source_text):
+                continue
             if k >= OPINION_SHARED_STRONG or (
                     not hedged and k >= OPINION_SHARED_WEAK and k * 2 >= len(mine)):
                 out.append((sent[:40], f"기사에서는 따옴표 속 의견인데 누구 말인지 빼고 사실로 말했다: \"{sp[:30]}\""))
@@ -2516,7 +2532,8 @@ def _uncited_expert_problems(script: str, source_text: str) -> list[tuple[str, s
         for sp, name in spans:
             if name in sent:
                 continue
-            if len(st & _stems(sp)) >= OPINION_SHARED_STRONG:
+            if (len(st & _stems(sp)) >= OPINION_SHARED_STRONG
+                    and not _plain_covers(st & _stems(sp), src)):
                 out.append((sent[:40], f"{name}의 따옴표 발언을 누구 말인지 빼고 옮겼다: \"{sp[:30]}\""))
                 break
     return out

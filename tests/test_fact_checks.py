@@ -282,5 +282,6 @@ def test_condition_on_max_value_is_kept():
     bad, why = script_defects(
         "남혁우 연구원은 최대 20년까지 거주할 수 있어 징검다리 역할을 기대할 수 있다고 밝혔습니다.", ART_UNIVERSAL)
     assert any("조건을 뺐다" in w for w in why)
-    _, why = script_defects("기본 거주 기간은 8년이고 자녀 수에 따라 최대 20년까지 살 수 있습니다.", ART_UNIVERSAL)
-    assert not any("조건을 뺐다" in w for w in why)
+    # 기자가 따옴표 밖에서도 쓴 사실이라 연구원 발언을 옮긴 것으로 잡지 않는다.
+    ok, _ = script_defects("기본 거주 기간은 8년이고 자녀 수에 따라 최대 20년까지 살 수 있습니다.", ART_UNIVERSAL)
+    assert not ok
