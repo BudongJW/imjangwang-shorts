@@ -89,3 +89,10 @@ def test_question_title_is_prepended_when_script_starts_with_a_statement(monkeyp
     plan = g.generate(art)
     assert plan.caption_script.startswith("은마 이주 왜 10개월이나 걸릴까? 은마아파트는")
     assert plan.youtube_title == "은마 이주 왜 10개월이나 걸릴까?"
+
+
+def test_long_headline_is_cut_at_the_ellipsis():
+    # 12-24 초안: 낱말 경계에서 잘라 "…고금리에 꺾였다 전세난에"로 끝났다.
+    t = g._headline_title("주산연, 내년 서울 집값 '상저하고' 전망…고금리에 꺾였다 전세난에 반등")
+    assert t == "주산연, 내년 서울 집값 '상저하고' 전망"
+    assert g._headline_title("서울 토허 신청 월간 최저…가격 0.18% 하락") == "서울 토허 신청 월간 최저…가격 0.18% 하락"

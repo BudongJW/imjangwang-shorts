@@ -824,6 +824,17 @@ def _headline_title(t: str, limit: int = 38) -> str:
     t = re.sub(r"\s+", " ", t).strip()
     if len(t) <= limit:
         return t
+    # '…'로 이은 헤드라인은 앞 토막부터 들어가는 데까지만 쓴다. 12-24 초안: "주산연, 내년 서울 집값
+    # '상저하고' 전망…고금리에 꺾였다 전세난에 반등"을 낱말 경계에서 잘라 "…전세난에"로 끝났다.
+    parts = [p for p in re.split(r"\s*(?:…|\.{3})\s*", t) if p]
+    if len(parts) > 1 and len(parts[0]) <= limit:
+        acc = parts[0]
+        for p in parts[1:]:
+            if len(acc) + 1 + len(p) > limit:
+                break
+            acc = f"{acc}…{p}"
+        if len(acc) >= limit * 0.4:
+            return acc
     cut = t[:limit]
     sp = cut.rfind(" ")
     return (cut[:sp] if sp >= limit * 0.6 else cut).rstrip(" …·,")
