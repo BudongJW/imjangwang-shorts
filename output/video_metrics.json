@@ -1,12 +1,28 @@
 {
- "taken_at": "2026-12-25T02:08:05.717655+00:00",
+ "taken_at": "2026-12-25T21:58:21.938811+00:00",
  "videos": [
+  {
+   "video_id": "DILMG5vDl-8",
+   "title": "세종 전세, 내년엔 더 구하기 어려울까? #세종시 #세종전세 #공공기관이전",
+   "published_kst": "2026-12-25 19:00",
+   "duration_s": 44,
+   "views": 1356,
+   "likes": 7,
+   "comments": 0,
+   "averageViewDuration": null,
+   "averageViewPercentage": null,
+   "subscribersGained": null,
+   "shares": null,
+   "engagedViews": null,
+   "estimatedMinutesWatched": null,
+   "traffic": {}
+  },
   {
    "video_id": "MZhESmasJrE",
    "title": "주산연, 내년 서울 집값 '상저하고' 전망 #서울집값 #주택산업연구원 #부동산전망",
    "published_kst": "2026-12-24 19:00",
    "duration_s": 46,
-   "views": 764,
+   "views": 982,
    "likes": 3,
    "comments": 1,
    "averageViewDuration": null,
@@ -22,16 +38,21 @@
    "title": "중산층도 공공임대 입주…내년 주거 지원에 35조원 #공공임대 #보편형임대주택 #주거지원",
    "published_kst": "2026-12-23 19:00",
    "duration_s": 42,
-   "views": 423,
+   "views": 451,
    "likes": 2,
    "comments": 0,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 32,
+   "averageViewPercentage": 76.57,
+   "subscribersGained": 1,
+   "shares": 0,
+   "engagedViews": 135,
+   "estimatedMinutesWatched": 79,
+   "traffic": {
+    "SHORTS": 399,
+    "YT_SEARCH": 13,
+    "YT_OTHER_PAGE": 3,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "13-P0RcwUWw",
@@ -42,13 +63,13 @@
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 23,
-   "averageViewPercentage": 54.88000000000001,
+   "averageViewPercentage": 55.53,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 2,
-   "estimatedMinutesWatched": 0,
+   "engagedViews": 5,
+   "estimatedMinutesWatched": 2,
    "traffic": {
-    "SHORTS": 7,
+    "SHORTS": 15,
     "YT_SEARCH": 1
    }
   },
@@ -87,7 +108,7 @@
    "estimatedMinutesWatched": 170,
    "traffic": {
     "SHORTS": 1034,
-    "YT_SEARCH": 18,
+    "YT_SEARCH": 19,
     "YT_OTHER_PAGE": 6,
     "NO_LINK_OTHER": 0
    }
@@ -97,7 +118,7 @@
    "title": "보증금을 집주인 아닌 HUG가 맡는다고? #전월세안심신탁 #HUG #전세보증금",
    "published_kst": "2026-12-18 19:00",
    "duration_s": 42,
-   "views": 43,
+   "views": 45,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 21,
@@ -107,7 +128,8 @@
    "engagedViews": 20,
    "estimatedMinutesWatched": 7,
    "traffic": {
-    "SHORTS": 42
+    "SHORTS": 42,
+    "YT_SEARCH": 1
    }
   },
   {
@@ -115,7 +137,7 @@
    "title": "은마아파트 이주, 왜 10개월이나 걸릴까? #은마아파트 #재건축 #이주",
    "published_kst": "2026-12-17 19:00",
    "duration_s": 42,
-   "views": 64,
+   "views": 65,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 26,
@@ -165,7 +187,7 @@
    "estimatedMinutesWatched": 92,
    "traffic": {
     "SHORTS": 754,
-    "YT_SEARCH": 10,
+    "YT_SEARCH": 11,
     "YT_OTHER_PAGE": 3,
     "NO_LINK_OTHER": 0
    }
@@ -539,7 +561,7 @@
    "title": "노도강·금관구 월세 300만원 넘는 거래 41건…1년 새 2.7배 #월세 #노도강 #금관구",
    "published_kst": "2026-11-15 19:00",
    "duration_s": 38,
-   "views": 357,
+   "views": 358,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 20,
@@ -667,14 +689,14 @@
    "views": 92,
    "likes": 1,
    "comments": 0,
-   "averageViewDuration": 193,
-   "averageViewPercentage": 552.65,
+   "averageViewDuration": 187,
+   "averageViewPercentage": 536.78,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 27,
+   "engagedViews": 28,
    "estimatedMinutesWatched": 88,
    "traffic": {
-    "SHORTS": 50,
+    "SHORTS": 52,
     "YT_SEARCH": 40,
     "NO_LINK_OTHER": 0
    }
@@ -688,13 +710,13 @@
    "likes": 5,
    "comments": 0,
    "averageViewDuration": 27,
-   "averageViewPercentage": 49.09,
+   "averageViewPercentage": 49.21,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 460,
-   "estimatedMinutesWatched": 223,
+   "engagedViews": 461,
+   "estimatedMinutesWatched": 224,
    "traffic": {
-    "SHORTS": 972,
+    "SHORTS": 973,
     "YT_SEARCH": 30,
     "YT_OTHER_PAGE": 10,
     "YT_CHANNEL": 3,
@@ -966,7 +988,7 @@
    "engagedViews": 24,
    "estimatedMinutesWatched": 8,
    "traffic": {
-    "YT_SEARCH": 60,
+    "YT_SEARCH": 61,
     "SHORTS": 11,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
@@ -1000,13 +1022,13 @@
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
-   "averageViewPercentage": 76.05,
+   "averageViewPercentage": 75.84,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 184,
+   "engagedViews": 185,
    "estimatedMinutesWatched": 120,
    "traffic": {
-    "YT_SEARCH": 467,
+    "YT_SEARCH": 470,
     "SHORTS": 91,
     "SUBSCRIBER": 1,
     "NO_LINK_OTHER": 0
@@ -1573,7 +1595,7 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 1042,
+   "views": 1044,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 37,
@@ -1640,7 +1662,7 @@
    "title": "서울 대학가 원룸 월세 70만원 돌파…서울대 인근 26% 뛰어 #부동산 #월세 #원룸",
    "published_kst": "2026-09-29 19:59",
    "duration_s": 53,
-   "views": 380,
+   "views": 381,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 31,
@@ -1651,7 +1673,7 @@
    "estimatedMinutesWatched": 79,
    "traffic": {
     "SHORTS": 230,
-    "YT_SEARCH": 146,
+    "YT_SEARCH": 147,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 1,
@@ -1770,7 +1792,7 @@
    "title": "\"강남 30평대 3억에 가능\"? 마곡은 건물값만 4억 #부동산 #토지임대부 #반값아파트",
    "published_kst": "2026-09-27 15:30",
    "duration_s": 61,
-   "views": 239,
+   "views": 240,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 143,
@@ -2565,7 +2587,7 @@
    "estimatedMinutesWatched": 320,
    "traffic": {
     "SHORTS": 1164,
-    "YT_SEARCH": 24,
+    "YT_SEARCH": 25,
     "YT_OTHER_PAGE": 14,
     "YT_CHANNEL": 5,
     "NOTIFICATION": 1,
@@ -2919,15 +2941,15 @@
    "likes": 6,
    "comments": 0,
    "averageViewDuration": 37,
-   "averageViewPercentage": 65.24,
+   "averageViewPercentage": 65.03,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 286,
+   "engagedViews": 287,
    "estimatedMinutesWatched": 191,
    "traffic": {
     "SHORTS": 697,
     "YT_OTHER_PAGE": 10,
-    "YT_SEARCH": 5,
+    "YT_SEARCH": 6,
     "NO_LINK_OTHER": 0
    }
   },
@@ -3762,14 +3784,14 @@
    "views": 6,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 23,
-   "averageViewPercentage": 49.11,
+   "averageViewDuration": 19,
+   "averageViewPercentage": 39.67,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 4,
+   "engagedViews": 5,
    "estimatedMinutesWatched": 1,
    "traffic": {
-    "YT_SEARCH": 3,
+    "YT_SEARCH": 4,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
    }
