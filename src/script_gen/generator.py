@@ -3543,6 +3543,14 @@ def generate(art) -> ShortPlan:
         if t1 != t0:
             note(f"제목: 지어 붙인 '확인해 줬다'를 뗌({t1[:30]})")
             data["youtube_title"] = t1
+    # 묻는 꼴로 끝나는데 물음표가 없는 제목. 12-25 초안: "내년 입주 0인데 공공기관 이전? 세종시 전세
+    # 어쩌나"는 질문형 팔 제목인데 물음표로 끝나지 않아 질문이 아닌 것으로 처리됐다.
+    if title_q:
+        t0 = str(data.get("youtube_title", "")).strip()
+        if (t0 and not t0.endswith("?") and len(t0) < 38
+                and re.search(r"(?:까|나|는가|인가|은가|는지|을지|일지)$", t0)):
+            data["youtube_title"] = t0 + "?"
+            note(f"실험 질문형 제목: 묻는 꼴인데 물음표가 없어 붙임({t0}?)")
     if title_q and not str(data.get("youtube_title", "")).strip()[:38].rstrip().endswith("?"):
         # 대본 첫 문장이 질문이면 그 문장을 제목으로 쓴다. 12-13 초안: 첫 문장은 "제주도 아파트가 통째로
         # 공매에 넘겨진 이유, 아시나요."였는데 제목은 "제주 대형 미분양 아파트 통째로 공매행"이라 질문형

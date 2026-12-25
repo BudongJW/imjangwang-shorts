@@ -58,3 +58,12 @@ def test_merge_history_keeps_both_sides_without_duplicates(tmp_path):
                     str(bp), str(rp), str(out)], check=True)
     merged = json.loads(out.read_text(encoding="utf-8"))
     assert [r["video_id"] for r in merged] == ["a1", "b2", "c3"]
+
+
+def test_month_range_missing_first_month_unit():
+    # 12-25 초안: "올해 1부터 10월"(기사는 "1~10월").
+    assert normalize_caption("올해 1부터 10월 세종 전세 계약") == "올해 1~10월 세종 전세 계약"
+    assert normalize_caption("올해 1부터 11월까지 6.26% 올랐다") == "올해 1~11월 6.26% 올랐다"
+    assert normalize_caption("1에서 9월 사이") == "1~9월 사이"
+    assert normalize_caption("3월에서 5월로 미뤘다") == "3월에서 5월로 미뤘다"
+    assert "1~10월" not in normalize_caption("15부터 10월")

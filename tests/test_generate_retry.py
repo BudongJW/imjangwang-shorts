@@ -96,3 +96,19 @@ def test_long_headline_is_cut_at_the_ellipsis():
     t = g._headline_title("주산연, 내년 서울 집값 '상저하고' 전망…고금리에 꺾였다 전세난에 반등")
     assert t == "주산연, 내년 서울 집값 '상저하고' 전망"
     assert g._headline_title("서울 토허 신청 월간 최저…가격 0.18% 하락") == "서울 토허 신청 월간 최저…가격 0.18% 하락"
+
+
+def test_question_shaped_title_gets_a_mark_and_leads_the_script(monkeypatch):
+    # 12-25 초안: 제목 "… 세종시 전세 어쩌나"에 물음표가 없어 질문형 팔 처리가 안 됐다.
+    statement = ("은마아파트는 내년 5월부터 10개월에 걸쳐 이주에 나섭니다. "
+                 "강남구는 통상 4~5개월인 이주 기간을 두 배가량으로 늘리기로 했습니다. "
+                 "은마를 포함한 이주 물량은 6384가구에 달합니다.")
+    reply = json.dumps({"script": statement, "youtube_title": "은마 이주 10개월, 전세는 어쩌나",
+                        "headline": ["은마 이주", "10개월"], "hashtags": ["#은마"]}, ensure_ascii=False)
+    monkeypatch.setattr(g, "_gemini", lambda prompt: reply)
+    monkeypatch.setattr(ex, "arm", lambda key, *a, **k: "on" if key == "title_q" else "off")
+    art = SimpleNamespace(title="전월세난 우려에 은마 이주기간 두배로", source="매일경제",
+                          summary=EUNMA, published="Wed, 16 Dec 2026 17:12:43 +09:00")
+    plan = g.generate(art)
+    assert plan.youtube_title == "은마 이주 10개월, 전세는 어쩌나?"
+    assert plan.caption_script.startswith("은마 이주 10개월, 전세는 어쩌나? 은마아파트는")
