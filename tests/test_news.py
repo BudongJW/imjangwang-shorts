@@ -204,3 +204,19 @@ def test_car_keys_and_messy_alleys_are_offtopic():
     for alt in ("보안 키를 쥔 손을 자세히 클로즈업한 사진", "서울의 고층 아파트 단지 항공 사진",
                 "자동차가 지나가는 서울 도로와 아파트"):
         assert not im._offtopic({"alt": alt, "url": ""})
+
+
+def test_regional_article_mentioning_relocation_still_filters_other_regions(monkeypatch):
+    # 12-25 지정 영상(세종 입주 0): '공공기관 지방이전' 두 번과 '수도권' 한 번 때문에 지역 거르기와
+    # 서울 명소 거르기가 꺼져 부산 사진 세 컷, 63빌딩 사진이 떴다.
+    from src.collector import images as im
+    art = ("세종 내년 입주 예정 물량 0, 공공기관 이전에 전세난 우려. 정부의 2차 공공기관 지방이전 계획 "
+           "발표가 임박하면서 세종에서 전세난이 재연될 수 있다. 수도권 소재 중앙행정기관을 세종으로 "
+           "이전한다. 23일 2차 공공기관 지방이전안까지 발표되면 세종의 주거 수요도 드러난다. 세종 전셋값.")
+    monkeypatch.setattr(im, "ARTICLE_TEXT", art)
+    assert im._offtopic({"alt": "벚꽃이 만개한 봄날 부산의 고층 건물들.", "url": ""})
+    assert im._offtopic({"alt": "63빌딩과 한강이 있는 서울의 평화로운 스카이라인.", "url": ""})
+    assert not im._offtopic({"alt": "세종시의 아파트 단지와 호수공원", "url": ""})
+    # 전국을 고루 다루는 기사는 예전처럼 둔다.
+    monkeypatch.setattr(im, "ARTICLE_TEXT", "지방 집값 하락, 전국 미분양, 비수도권 청약 미달, 지방 대출")
+    assert not im._offtopic({"alt": "부산의 마천루 항공 사진", "url": ""})

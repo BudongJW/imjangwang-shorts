@@ -221,7 +221,8 @@ _REGION_PHOTO = [
     ("전북", re.compile(r"jeonju|전주", re.I)),
     ("전남", re.compile(r"yeosu|여수", re.I)),
 ]
-_REGION_ANY_RE = re.compile(r"지방|비수도권|전국")
+# '지방 이전'(공공기관을 옮기는 일)은 전국 기사라는 뜻이 아니다(12-25 세종 기사).
+_REGION_ANY_RE = re.compile(r"지방(?!\s?이전)|비수도권|전국")
 
 
 def _other_region(text: str) -> str:
@@ -233,7 +234,10 @@ def _other_region(text: str) -> str:
     # 밑에 떴다. 서울·수도권 얘기가 더 많으면 서울 기사로 보고 계속 거른다. 기사에 이름이
     # 나온 지역은 아래에서 그대로 허용된다.
     wide = len(_REGION_ANY_RE.findall(art))
-    if wide and art.count("서울") + art.count("수도권") <= wide:
+    # 한 지역을 다루는 기사면(세종이 '지방'보다 많이 나오면) 계속 거른다. 12-25 지정 영상(세종 입주 0)에
+    # "부산의 마천루", "벚꽃이 만개한 봄날 부산의 고층 건물들"이 세 컷 떴다.
+    if (wide and art.count("서울") + art.count("수도권") <= wide
+            and len(_REGIONAL_ART_RE.findall(art)) <= wide):
         return ""
     for name, rx in _REGION_PHOTO:
         if rx.search(text) and not rx.search(art) and name not in art:
@@ -259,7 +263,9 @@ _REGIONAL_ART_RE = re.compile(r"제주|부산|대구|대전|광주|울산|세종
 
 def _seoul_landmark_mismatch(text: str) -> bool:
     art = ARTICLE_TEXT or ""
-    if not art or not _REGIONAL_ART_RE.search(art) or re.search(r"서울|수도권", art):
+    # 서울·수도권이 한 번 나와도 지역 이름이 더 많이 나오면 지역 기사다. 12-25 세종 기사는 "수도권 소재
+    # 중앙행정기관"을 한 번 말해, "63빌딩과 한강이 있는 서울의 평화로운 스카이라인"이 남았다.
+    if not art or len(_REGIONAL_ART_RE.findall(art)) <= len(re.findall(r"서울|수도권", art)):
         return False
     return bool(_SEOUL_LANDMARK_RE.search(text))
 
