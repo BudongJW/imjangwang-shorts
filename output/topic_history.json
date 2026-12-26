@@ -4761,5 +4761,46 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "금리 0.25% 포인트 올리면 수도권 집값 0.6% 하락⋯전국의 2배",
+    "video_id": "draft-51882459306",
+    "date": "2026-12-26T02:15:52.567459",
+    "title_style": "질문",
+    "len_mode": "normal",
+    "script_chars": 316,
+    "source": "국민일보",
+    "age_days": 2.081160017337963,
+    "topic_score": 8,
+    "recency_score": 1,
+    "media": [
+      "p8297220",
+      "p8292798",
+      "p8296984",
+      "p37384708",
+      "p40591840",
+      "p38043598"
+    ],
+    "nums": [
+      "0.25%",
+      "0.3%",
+      "0.4%",
+      "0.6%",
+      "0.75%",
+      "11.3%",
+      "6.5%",
+      "9.6%"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "photo",
+      "outro_q": "off",
+      "title_q": "on",
+      "article_pos": "early",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
