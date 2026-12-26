@@ -239,8 +239,17 @@ def _other_region(text: str) -> str:
     if (wide and art.count("서울") + art.count("수도권") <= wide
             and len(_REGIONAL_ART_RE.findall(art)) <= wide):
         return ""
+    seoulish = art.count("서울") + art.count("수도권")
     for name, rx in _REGION_PHOTO:
-        if rx.search(text) and not rx.search(art) and name not in art:
+        if not rx.search(text):
+            continue
+        if not rx.search(art) and name not in art:
+            return name
+        # 기사에 이름만 한두 번 나온 지역은 서울·수도권 얘기가 더 많으면 그 지역 사진도 뺀다. 12-26 지정
+        # 영상(금리 인상과 수도권 집값): "부산·대구 … 5대 광역시" 한 줄 때문에 부산 사진 세 컷이
+        # "수도권 집값은 … 0.6% 떨어지는 것으로 분석됐습니다" 밑에 떴다.
+        n = len(rx.findall(art))
+        if n <= 2 and seoulish > n:
             return name
     return ""
 

@@ -220,3 +220,16 @@ def test_regional_article_mentioning_relocation_still_filters_other_regions(monk
     # 전국을 고루 다루는 기사는 예전처럼 둔다.
     monkeypatch.setattr(im, "ARTICLE_TEXT", "지방 집값 하락, 전국 미분양, 비수도권 청약 미달, 지방 대출")
     assert not im._offtopic({"alt": "부산의 마천루 항공 사진", "url": ""})
+
+
+def test_region_named_once_in_a_capital_area_article_is_still_filtered(monkeypatch):
+    # 12-26 지정 영상: 수도권 기사에 '부산·대구 … 5대 광역시'가 한 번 나와 부산 사진이 세 컷 떴다.
+    from src.collector import images as im
+    art = ("금리 0.25%포인트 올리면 수도권 집값 0.6% 하락. 수도권이 가장 민감했다. 서울과 경기·인천 등 "
+           "수도권 주택가격은 6개월 뒤 하락폭이 가장 컸다. 부산·대구·광주 등 5대 광역시는 0.4%였다. "
+           "수도권 아파트 실거래가. 수도권 집값 안정.")
+    monkeypatch.setattr(im, "ARTICLE_TEXT", art)
+    assert im._offtopic({"alt": "벚꽃이 만개한 봄날 부산의 고층 건물들.", "url": ""})
+    # 그 지역을 다루는 기사면 둔다.
+    monkeypatch.setattr(im, "ARTICLE_TEXT", "부산 집값 반등. 부산 해운대 신고가. 부산 수영구 거래 증가. 서울은 보합.")
+    assert not im._offtopic({"alt": "부산의 마천루 항공 사진", "url": ""})
