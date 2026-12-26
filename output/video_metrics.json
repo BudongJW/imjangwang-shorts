@@ -1,12 +1,12 @@
 {
- "taken_at": "2026-12-26T02:08:03.470307+00:00",
+ "taken_at": "2026-12-26T20:56:26.910175+00:00",
  "videos": [
   {
    "video_id": "DILMG5vDl-8",
    "title": "세종 전세, 내년엔 더 구하기 어려울까? #세종시 #세종전세 #공공기관이전",
    "published_kst": "2026-12-25 19:00",
    "duration_s": 44,
-   "views": 1387,
+   "views": 1458,
    "likes": 7,
    "comments": 0,
    "averageViewDuration": null,
@@ -22,33 +22,38 @@
    "title": "주산연, 내년 서울 집값 '상저하고' 전망 #서울집값 #주택산업연구원 #부동산전망",
    "published_kst": "2026-12-24 19:00",
    "duration_s": 46,
-   "views": 987,
+   "views": 1018,
    "likes": 3,
    "comments": 1,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 26,
+   "averageViewPercentage": 56.88999999999999,
+   "subscribersGained": 0,
+   "shares": 2,
+   "engagedViews": 519,
+   "estimatedMinutesWatched": 237,
+   "traffic": {
+    "SHORTS": 941,
+    "YT_SEARCH": 25,
+    "YT_OTHER_PAGE": 10,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "Gvig5KdWnFY",
    "title": "중산층도 공공임대 입주…내년 주거 지원에 35조원 #공공임대 #보편형임대주택 #주거지원",
    "published_kst": "2026-12-23 19:00",
    "duration_s": 42,
-   "views": 456,
+   "views": 461,
    "likes": 2,
    "comments": 0,
-   "averageViewDuration": 32,
-   "averageViewPercentage": 76.57,
+   "averageViewDuration": 34,
+   "averageViewPercentage": 81.52,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 135,
-   "estimatedMinutesWatched": 79,
+   "engagedViews": 147,
+   "estimatedMinutesWatched": 91,
    "traffic": {
-    "SHORTS": 399,
+    "SHORTS": 426,
     "YT_SEARCH": 13,
     "YT_OTHER_PAGE": 3,
     "NO_LINK_OTHER": 0
@@ -89,7 +94,7 @@
    "estimatedMinutesWatched": 4,
    "traffic": {
     "SHORTS": 51,
-    "YT_SEARCH": 6
+    "YT_SEARCH": 2
    }
   },
   {
@@ -147,7 +152,7 @@
    "engagedViews": 18,
    "estimatedMinutesWatched": 9,
    "traffic": {
-    "YT_SEARCH": 38,
+    "YT_SEARCH": 39,
     "SHORTS": 24,
     "SUBSCRIBER": 2
    }
@@ -296,7 +301,7 @@
    "estimatedMinutesWatched": 4,
    "traffic": {
     "SHORTS": 26,
-    "YT_SEARCH": 14,
+    "YT_SEARCH": 15,
     "YT_OTHER_PAGE": 1,
     "NO_LINK_OTHER": 0
    }
@@ -462,7 +467,7 @@
    "title": "지방 새 아파트 분양가, 기존 시세의 두 배 안팎 #미분양 #분양가 #지방아파트",
    "published_kst": "2026-11-21 19:00",
    "duration_s": 39,
-   "views": 27,
+   "views": 28,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 30,
@@ -470,10 +475,10 @@
    "subscribersGained": 0,
    "shares": 0,
    "engagedViews": 7,
-   "estimatedMinutesWatched": 3,
+   "estimatedMinutesWatched": 4,
    "traffic": {
     "SHORTS": 16,
-    "YT_SEARCH": 10,
+    "YT_SEARCH": 11,
     "NO_LINK_OTHER": 0
    }
   },
@@ -565,14 +570,14 @@
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 20,
-   "averageViewPercentage": 55.2,
+   "averageViewPercentage": 54.86,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 96,
-   "estimatedMinutesWatched": 39,
+   "engagedViews": 97,
+   "estimatedMinutesWatched": 40,
    "traffic": {
     "SHORTS": 327,
-    "YT_SEARCH": 25,
+    "YT_SEARCH": 26,
     "YT_OTHER_PAGE": 3,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 0
@@ -978,7 +983,7 @@
    "title": "고분양가 논란 올파포, 13억 분양에 30억 거래 #올림픽파크포레온 #올파포 #고분양가",
    "published_kst": "2026-10-26 19:00",
    "duration_s": 40,
-   "views": 74,
+   "views": 75,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 17,
@@ -1018,17 +1023,17 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 563,
+   "views": 564,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
-   "averageViewPercentage": 75.84,
+   "averageViewPercentage": 75.73,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 185,
-   "estimatedMinutesWatched": 120,
+   "engagedViews": 186,
+   "estimatedMinutesWatched": 121,
    "traffic": {
-    "YT_SEARCH": 470,
+    "YT_SEARCH": 471,
     "SHORTS": 91,
     "SUBSCRIBER": 1,
     "NO_LINK_OTHER": 0
@@ -1605,7 +1610,7 @@
    "engagedViews": 448,
    "estimatedMinutesWatched": 295,
    "traffic": {
-    "YT_SEARCH": 1004,
+    "YT_SEARCH": 1006,
     "SHORTS": 28,
     "EXT_URL": 7,
     "YT_CHANNEL": 1,
@@ -1662,7 +1667,7 @@
    "title": "서울 대학가 원룸 월세 70만원 돌파…서울대 인근 26% 뛰어 #부동산 #월세 #원룸",
    "published_kst": "2026-09-29 19:59",
    "duration_s": 53,
-   "views": 381,
+   "views": 382,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 31,
@@ -1673,7 +1678,7 @@
    "estimatedMinutesWatched": 79,
    "traffic": {
     "SHORTS": 230,
-    "YT_SEARCH": 147,
+    "YT_SEARCH": 148,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 1,
@@ -1727,7 +1732,7 @@
    "title": "빌라 규모 44년 만에 확대…다가구 4층까지 허용 #부동산 #빌라 #다가구주택",
    "published_kst": "2026-09-28 17:45",
    "duration_s": 56,
-   "views": 713,
+   "views": 714,
    "likes": 4,
    "comments": 0,
    "averageViewDuration": 40,
@@ -1879,7 +1884,7 @@
    "title": "광명시 \"공공임대 1%로 대폭 축소\" 분담금 폭탄 막았나 #부동산 #재건축 #광명",
    "published_kst": "2026-09-22 13:07",
    "duration_s": 56,
-   "views": 289,
+   "views": 291,
    "likes": 9,
    "comments": 1,
    "averageViewDuration": 41,
@@ -1901,7 +1906,7 @@
    "title": "\"아파트 공사비 30% 급등\" 최도영 교수 분석의 속뜻 #부동산 #아파트 #공사비",
    "published_kst": "2026-09-21 12:58",
    "duration_s": 55,
-   "views": 1025,
+   "views": 1026,
    "likes": 8,
    "comments": 0,
    "averageViewDuration": 52,
@@ -2294,7 +2299,7 @@
    "title": "이재명 정부 정책 역효과! 서울 원룸 월세 100만원 시대 돌입 #부동산 #월세폭등 #전세사기",
    "published_kst": "2026-08-29 10:19",
    "duration_s": 55,
-   "views": 3236,
+   "views": 3237,
    "likes": 165,
    "comments": 18,
    "averageViewDuration": 44,
@@ -2805,13 +2810,13 @@
    "likes": 13,
    "comments": 0,
    "averageViewDuration": 54,
-   "averageViewPercentage": 67.78,
+   "averageViewPercentage": 67.83,
    "subscribersGained": 3,
    "shares": 1,
-   "engagedViews": 535,
-   "estimatedMinutesWatched": 496,
+   "engagedViews": 536,
+   "estimatedMinutesWatched": 497,
    "traffic": {
-    "SHORTS": 1025,
+    "SHORTS": 1026,
     "YT_SEARCH": 22,
     "YT_OTHER_PAGE": 17,
     "YT_CHANNEL": 2,
