@@ -4854,5 +4854,41 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "구역지정 후에 전입해도 임대공급 … '세입자 알박기' 우려",
+    "video_id": "draft-52170884573",
+    "date": "2026-12-27T21:04:16.781333",
+    "title_style": "인용",
+    "len_mode": "normal",
+    "script_chars": 347,
+    "source": "매일경제",
+    "age_days": 0.5613798610185186,
+    "topic_score": 10,
+    "recency_score": 4,
+    "media": [
+      "p35868120",
+      "p32103375",
+      "p3018978",
+      "p34642280",
+      "p7641904",
+      "p7578984",
+      "v38489828"
+    ],
+    "nums": [
+      "1675가구",
+      "2146가구"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "photo",
+      "outro_q": "on",
+      "title_q": "off",
+      "article_pos": "early",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
