@@ -444,6 +444,11 @@ def stat_context(sentence: str, big: str, near: int = 0) -> tuple[str, str]:
                      or label[0] in ("이하", "이상", "미만", "초과", "이내", "동안", "정도", "가량")
                      or label[0] in _BOUND_LEAD):
         label.pop(0)
+    # "A와 B는 각각 X와 Y"는 숫자마다 주어가 다르다. 이름표를 달면 앞 주어가 잘려 틀린 짝이 된다.
+    # 12-27 초안: "군포시와 용인 기흥구는 각각 1.86퍼센트와 1.73퍼센트"에서 1.86%(군포) 카드의
+    # 이름표가 "용인 기흥구는 각각"으로 떴다.
+    if any(w.startswith("각각") for w in label) or re.search(r"각각\s*$", sentence[:ws]):
+        label = []
     # 날짜에서 멈췄으면 그 날짜에 붙는 말("6월 말보다"의 '말보다')을 뗀다. 11-05 영상의
     # 31.8% 카드 이름표가 "말보다"만 남았다.
     if at_date:

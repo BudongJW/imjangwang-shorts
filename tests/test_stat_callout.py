@@ -79,3 +79,12 @@ def test_unreal_after_across_lines():
     assert unreal_after(t, t.find("규제 완화") + len("규제 완화"))
     t2 = "정부가 규제 완화를 발표했다"
     assert not unreal_after(t2, t2.find("규제 완화") + len("규제 완화"))
+
+
+def test_no_label_for_respectively_lists():
+    # 12-27 초안: 1.86%(군포) 카드 이름표가 "용인 기흥구는 각각"으로 떴다.
+    from src.editor.stat_callout import stat_context
+    sent = "반면 군포시와 용인 기흥구는 각각 1.86퍼센트와 1.73퍼센트 상승했습니다"
+    assert stat_context(sent, "1.86%")[0] == ""
+    assert stat_context(sent, "1.73%")[0] == ""
+    assert stat_context("서울 아파트값은 전주보다 0.10% 내렸습니다", "0.10%")[0] != ""
