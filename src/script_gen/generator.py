@@ -2583,6 +2583,32 @@ def _condition_dropped_problems(script: str, source_text: str) -> list[tuple[str
     return out
 
 
+# 모집 규모로 쓴 숫자를 몰린 사람 수로 말한 문장. 12-28 초안: 기사는 "SH가 지난 9월 공가 입주자
+# 1675가구와 예비 입주자 2146가구를 모집한 결과 평균 9.5대1의 경쟁률"이었는데 대본은 "1675가구
+# 모집에 예비 입주자 2146가구가 몰려 평균 9.5대1"이었다. 2146은 모집한 예비 입주자 수다.
+_CROWD_IN_RE = re.compile(r"몰려|몰렸|몰린|몰리|신청했|신청이|신청자|지원했|지원자|접수됐|접수된|응모")
+_RECRUIT_RE = re.compile(r"모집")
+_COUNT_TOK_RE = re.compile(r"(\d[\d,]*)\s?(?:가구|명|호|세대|건)")
+
+
+def _recruit_as_crowd_problems(script: str, source_text: str) -> list[tuple[str, str]]:
+    src_sents = [x for x in _SRC_SPLIT_RE.split(source_text or "") if x.strip()]
+    out = []
+    for sent in _CHECK_SPLIT_RE.split(script or ""):
+        sent = sent.strip()
+        if not sent or not _CROWD_IN_RE.search(sent):
+            continue
+        for m in _COUNT_TOK_RE.finditer(sent):
+            n = m.group(1).replace(",", "")
+            if len(n) < 2:
+                continue
+            hits = [x for x in src_sents if re.search(rf"(?<![\d,]){n[:-3] + ',?' + n[-3:] if len(n) > 3 else n}(?![\d])", x)]
+            if hits and all(_RECRUIT_RE.search(x) and not _CROWD_IN_RE.search(x) for x in hits):
+                out.append((sent[:40], f"기사는 '{m.group(0)}'을 모집 규모로 썼는데 몰린 수처럼 말했다"))
+                break
+    return out
+
+
 def _cond_hedge_drop_problems(script: str, source_text: str) -> list[tuple[str, str]]:
     src_sents = [x for x in _SRC_SPLIT_RE.split(source_text or "") if x.strip()]
     out = []
@@ -3249,7 +3275,7 @@ def script_defects(text: str, hay: str, title: str = "",
          + _only_gain_problems(text, hay) + _unanswered_question_problems(text)
          + _mult_overstate_problems(text, hay) + _injected_price_problems(text, hay)
          + _uncited_expert_problems(text, hay) + _cond_hedge_drop_problems(text, hay)
-         + _condition_dropped_problems(text, hay)
+         + _condition_dropped_problems(text, hay) + _recruit_as_crowd_problems(text, hay)
          + _plural_expert_problems(text, hay) + _announcer_problems(text, hay)
          + _scope_drop_problems(text, hay) + _adj_link_problems(text, hay)
          + _suspect_deed_problems(text, hay) + _only_way_problems(text, hay)

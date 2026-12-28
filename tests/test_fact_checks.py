@@ -285,3 +285,19 @@ def test_condition_on_max_value_is_kept():
     # 기자가 따옴표 밖에서도 쓴 사실이라 연구원 발언을 옮긴 것으로 잡지 않는다.
     ok, _ = script_defects("기본 거주 기간은 8년이고 자녀 수에 따라 최대 20년까지 살 수 있습니다.", ART_UNIVERSAL)
     assert not ok
+
+
+ART_SH_RECRUIT = (  # 12-28 매일경제, SH 공가 모집
+    "지난 9월 모집 때는 저소득 청년층의 입주 기회를 넓히기 위해 연령 가점을 폐지했다. SH가 지난 9월 공가 "
+    "입주자 1675가구와 예비 입주자 2146가구를 모집한 결과 평균 9.5대1의 경쟁률을 기록했다.")
+
+
+def test_recruitment_count_is_not_a_crowd():
+    bad, why = script_defects(
+        "서울시가 지난 9월 모집한 공가 일반공급에는 1675가구 모집에 예비 입주자 2146가구가 몰려 평균 9.5대1의 "
+        "경쟁률을 기록했습니다.", ART_SH_RECRUIT)
+    assert any("모집 규모" in w for w in why)
+    ok, _ = script_defects(
+        "SH는 공가 입주자 1675가구와 예비 입주자 2146가구를 모집했고, 평균 경쟁률은 9.5대1이었습니다.",
+        ART_SH_RECRUIT)
+    assert not ok
