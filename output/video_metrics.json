@@ -1,24 +1,41 @@
 {
- "taken_at": "2026-12-29T02:08:02.894717+00:00",
+ "taken_at": "2026-12-29T22:43:49.250994+00:00",
  "videos": [
+  {
+   "video_id": "5unkGRv5VrM",
+   "title": "서울 월세 매물, 왜 전세보다 빨리 늘까? #월세 #서울아파트 #보유세",
+   "published_kst": "2026-12-29 19:00",
+   "duration_s": 43,
+   "views": 5,
+   "likes": 0,
+   "comments": 0,
+   "averageViewDuration": null,
+   "averageViewPercentage": null,
+   "subscribersGained": null,
+   "shares": null,
+   "engagedViews": null,
+   "estimatedMinutesWatched": null,
+   "traffic": {}
+  },
   {
    "video_id": "DILMG5vDl-8",
    "title": "세종 전세, 내년엔 더 구하기 어려울까? #세종시 #세종전세 #공공기관이전",
    "published_kst": "2026-12-25 19:00",
    "duration_s": 44,
-   "views": 1474,
+   "views": 1475,
    "likes": 7,
    "comments": 0,
    "averageViewDuration": 33,
-   "averageViewPercentage": 77.05,
+   "averageViewPercentage": 76.75,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 673,
-   "estimatedMinutesWatched": 401,
+   "engagedViews": 677,
+   "estimatedMinutesWatched": 402,
    "traffic": {
-    "SHORTS": 1383,
-    "YT_SEARCH": 63,
-    "YT_OTHER_PAGE": 21,
+    "SHORTS": 1385,
+    "YT_SEARCH": 66,
+    "YT_OTHER_PAGE": 20,
+    "SUBSCRIBER": 1,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
    }
@@ -28,18 +45,18 @@
    "title": "주산연, 내년 서울 집값 '상저하고' 전망 #서울집값 #주택산업연구원 #부동산전망",
    "published_kst": "2026-12-24 19:00",
    "duration_s": 46,
-   "views": 1024,
+   "views": 1025,
    "likes": 3,
    "comments": 1,
    "averageViewDuration": 25,
-   "averageViewPercentage": 56.25,
+   "averageViewPercentage": 56.18,
    "subscribersGained": 0,
    "shares": 2,
-   "engagedViews": 547,
+   "engagedViews": 550,
    "estimatedMinutesWatched": 247,
    "traffic": {
-    "SHORTS": 985,
-    "YT_SEARCH": 26,
+    "SHORTS": 986,
+    "YT_SEARCH": 27,
     "YT_OTHER_PAGE": 12,
     "NO_LINK_OTHER": 0
    }
@@ -49,18 +66,18 @@
    "title": "중산층도 공공임대 입주…내년 주거 지원에 35조원 #공공임대 #보편형임대주택 #주거지원",
    "published_kst": "2026-12-23 19:00",
    "duration_s": 42,
-   "views": 468,
+   "views": 470,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 33,
-   "averageViewPercentage": 80.03,
+   "averageViewPercentage": 80.06,
    "subscribersGained": 2,
    "shares": 0,
-   "engagedViews": 157,
-   "estimatedMinutesWatched": 95,
+   "engagedViews": 160,
+   "estimatedMinutesWatched": 97,
    "traffic": {
     "SHORTS": 443,
-    "YT_SEARCH": 15,
+    "YT_SEARCH": 20,
     "YT_OTHER_PAGE": 3,
     "HASHTAGS": 1,
     "NO_LINK_OTHER": 0
@@ -90,7 +107,7 @@
    "title": "새해엔 은행 대출 받기 쉬워질까? #대출규제 #가계대출 #은행대출",
    "published_kst": "2026-12-21 19:00",
    "duration_s": 45,
-   "views": 54,
+   "views": 58,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 12,
@@ -130,7 +147,7 @@
    "title": "보증금을 집주인 아닌 HUG가 맡는다고? #전월세안심신탁 #HUG #전세보증금",
    "published_kst": "2026-12-18 19:00",
    "duration_s": 42,
-   "views": 45,
+   "views": 46,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 21,
@@ -199,7 +216,7 @@
    "estimatedMinutesWatched": 92,
    "traffic": {
     "SHORTS": 754,
-    "YT_SEARCH": 11,
+    "YT_SEARCH": 12,
     "YT_OTHER_PAGE": 3,
     "NO_LINK_OTHER": 0
    }
@@ -407,7 +424,7 @@
    "engagedViews": 13,
    "estimatedMinutesWatched": 6,
    "traffic": {
-    "YT_SEARCH": 35,
+    "YT_SEARCH": 36,
     "SHORTS": 13
    }
   },
@@ -474,7 +491,7 @@
    "title": "지방 새 아파트 분양가, 기존 시세의 두 배 안팎 #미분양 #분양가 #지방아파트",
    "published_kst": "2026-11-21 19:00",
    "duration_s": 39,
-   "views": 28,
+   "views": 29,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 30,
@@ -595,7 +612,7 @@
    "title": "서울 매매 매물 연초보다 40% 이상 늘어…토허제 조정 12월 결론 #매물 #전세 #월세",
    "published_kst": "2026-11-14 19:00",
    "duration_s": 57,
-   "views": 81,
+   "views": 82,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 28,
@@ -1040,7 +1057,7 @@
    "engagedViews": 186,
    "estimatedMinutesWatched": 121,
    "traffic": {
-    "YT_SEARCH": 473,
+    "YT_SEARCH": 474,
     "SHORTS": 91,
     "SUBSCRIBER": 1,
     "NO_LINK_OTHER": 0
@@ -1465,7 +1482,7 @@
    "estimatedMinutesWatched": 66,
    "traffic": {
     "SHORTS": 315,
-    "YT_SEARCH": 67,
+    "YT_SEARCH": 68,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1,
     "NO_LINK_OTHER": 0
@@ -1749,7 +1766,7 @@
    "engagedViews": 243,
    "estimatedMinutesWatched": 175,
    "traffic": {
-    "YT_SEARCH": 406,
+    "YT_SEARCH": 409,
     "SHORTS": 299,
     "YT_OTHER_PAGE": 6,
     "SUBSCRIBER": 3,
@@ -1895,14 +1912,14 @@
    "likes": 9,
    "comments": 1,
    "averageViewDuration": 41,
-   "averageViewPercentage": 74.32,
+   "averageViewPercentage": 74.01,
    "subscribersGained": 0,
    "shares": 1,
-   "engagedViews": 100,
+   "engagedViews": 101,
    "estimatedMinutesWatched": 74,
    "traffic": {
     "SHORTS": 235,
-    "YT_SEARCH": 52,
+    "YT_SEARCH": 53,
     "YT_OTHER_PAGE": 2,
     "NO_LINK_OTHER": 1,
     "HASHTAGS": 1
@@ -2779,7 +2796,7 @@
    "estimatedMinutesWatched": 371,
    "traffic": {
     "SHORTS": 1231,
-    "YT_SEARCH": 26,
+    "YT_SEARCH": 27,
     "YT_OTHER_PAGE": 17,
     "YT_CHANNEL": 6,
     "NO_LINK_OTHER": 0
@@ -2813,7 +2830,7 @@
    "title": "수도권 부동산 정책의 역설, 지방은 침몰한다? | 임장왕 분석 #부동산 #집값 #수도권",
    "published_kst": "2026-08-06 09:02",
    "duration_s": 80,
-   "views": 1069,
+   "views": 1070,
    "likes": 13,
    "comments": 0,
    "averageViewDuration": 54,
@@ -3641,14 +3658,14 @@
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 47,
-   "averageViewPercentage": 95.39,
+   "averageViewPercentage": 95.16,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 407,
+   "engagedViews": 408,
    "estimatedMinutesWatched": 338,
    "traffic": {
     "SHORTS": 1013,
-    "YT_SEARCH": 11,
+    "YT_SEARCH": 12,
     "YT_OTHER_PAGE": 8,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
