@@ -233,3 +233,12 @@ def test_region_named_once_in_a_capital_area_article_is_still_filtered(monkeypat
     # 그 지역을 다루는 기사면 둔다.
     monkeypatch.setattr(im, "ARTICLE_TEXT", "부산 집값 반등. 부산 해운대 신고가. 부산 수영구 거래 증가. 서울은 보합.")
     assert not im._offtopic({"alt": "부산의 마천루 항공 사진", "url": ""})
+
+
+def test_foreign_and_antique_coins_are_offtopic():
+    # 12-29 지정 영상: "다양한 국제 동전", "복고풍 동전으로 가득 찬 앤티크 저울"이 떴다.
+    from src.collector import images as im
+    for alt in ("다양한 화폐와 디자인을 보여주는 다양한 국제 동전의 클로즈업",
+                "복고풍 동전으로 가득 찬 앤티크 저울의 모습"):
+        assert im._offtopic({"alt": alt, "url": ""})
+    assert not im._offtopic({"alt": "금융 주제에 적합한 노란색 줄무늬 종이에 쌓인 동전", "url": ""})
