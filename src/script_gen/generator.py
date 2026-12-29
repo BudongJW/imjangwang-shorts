@@ -1876,6 +1876,44 @@ def _quote_speaker_problems(script: str, source_text: str) -> list[tuple[str, st
 _REL_MONTH_RE = re.compile(r"지난달|지난 달|이달|이번\s?달|전달|다음\s?달|내달|오는\s?달")
 
 
+# 기사가 날짜를 '27일'처럼 일만 썼는데 대본이 다른 달을 붙인 문장. 12-29 초안: 12월 28일 기사의 "27일 조사
+# 기준"(12월 27일)을 대본은 "8월 3일부터 11월 27일까지"로 옮겼다. 기사가 쓰는 '일'은 기사가 나온 달이다
+# (그 달보다 앞날이면 그달, 1일 전후로 넘어가는 경우만 앞달일 수 있다).
+_SCRIPT_MD_RE = re.compile(r"(?<!\d)(\d{1,2})\s?월\s?(\d{1,2})\s?일")
+
+
+def _guessed_month_problems(script: str, source_text: str, published: str) -> list[tuple[str, str]]:
+    try:
+        from email.utils import parsedate_to_datetime
+        kst = timezone(timedelta(hours=9))
+        pub = parsedate_to_datetime(re.sub(r"([+-]\d{2}):(\d{2})\s*$", r"\1\2", (published or "").strip())).astimezone(kst)
+    except Exception:
+        return []
+    src = source_text or ""
+    out = []
+    for sent in _CHECK_SPLIT_RE.split(script or ""):
+        for m in _SCRIPT_MD_RE.finditer(sent):
+            mo, d = int(m.group(1)), int(m.group(2))
+            if mo == pub.month or re.search(rf"(?<!\d){mo}\s?월\s?{d}\s?일|(?<!\d){mo}\.\s?{d}(?!\d)", src):
+                continue
+            # 기사에 그 날이 '달 없이' 나온 자리마다 어느 달인지 읽는다. "다음 달 7일"은 다음 달, "지난달 4일"은
+            # 앞달, 그 밖은 기사가 나온 달이다(12-01 세종 기사: "다음 달 7일 특별공급"이 12월 7일).
+            implied = set()
+            for dm in re.finditer(rf"(?<![\d.])(?<!월)(?<!월 ){d}일", src):
+                before = src[max(0, dm.start() - 8):dm.start()]
+                if re.search(r"다음\s?달|내달|오는\s?달", before):
+                    implied.add(pub.month % 12 + 1)
+                elif re.search(r"지난\s?달|전달", before):
+                    implied.add((pub.month - 2) % 12 + 1)
+                else:
+                    implied.add(pub.month)
+            if implied and mo not in implied:
+                want = "·".join(f"{x}월" for x in sorted(implied))
+                out.append((sent.strip()[:40], f"기사는 '{d}일'({want})인데 대본은 '{mo}월 {d}일'이라 했다"))
+                break
+    return out
+
+
 def _stale_month_problems(script: str, published: str) -> list[tuple[str, str]]:
     try:
         from email.utils import parsedate_to_datetime
@@ -3257,7 +3295,7 @@ def script_defects(text: str, hay: str, title: str = "",
          + _tense_problems(text, hay) + _scope_problems(text, hay)
          + _future_problems(text, hay) + _period_problems(text, hay)
          + _duration_problems(text, hay) + _quote_speaker_problems(text, hay)
-         + _stale_month_problems(text, published)
+         + _stale_month_problems(text, published) + _guessed_month_problems(text, hay, published)
          + _claimant_problems(text, hay) + _qualifier_problems(text, hay)
          + _subject_problems(text, hay) + _proposal_problems(text, hay)
          + _forecast_problems(text, hay) + _absolute_problems(text, hay)

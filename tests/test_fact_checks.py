@@ -301,3 +301,14 @@ def test_recruitment_count_is_not_a_crowd():
         "SH는 공가 입주자 1675가구와 예비 입주자 2146가구를 모집했고, 평균 경쟁률은 9.5대1이었습니다.",
         ART_SH_RECRUIT)
     assert not ok
+
+
+def test_month_added_to_a_day_only_date():
+    # 12-29 초안: 12월 28일 기사의 "27일 조사 기준"을 "11월 27일까지"로 옮겼다.
+    from src.script_gen.generator import _guessed_month_problems
+    src = "28일 아실에 따르면 27일 조사 기준 월세 물건은 8월3일 1만7471건에서 2만997건으로 늘었다."
+    pub = "Mon, 28 Dec 2026 13:19:28 +09:00"
+    assert _guessed_month_problems("8월 3일부터 11월 27일까지 20.1% 늘었습니다.", src, pub)
+    assert not _guessed_month_problems("8월 3일부터 12월 27일까지 20.1% 늘었습니다.", src, pub)
+    # "다음 달 7일"은 다음 달이다(12-01 세종 기사).
+    assert not _guessed_month_problems("12월 7일 특별공급", "다음 달 7일 특별공급", "Mon, 30 Nov 2026 10:00:00 +0900")
