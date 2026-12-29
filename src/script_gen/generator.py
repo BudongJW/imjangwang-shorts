@@ -1306,7 +1306,10 @@ def _causal_problems(script: str, source_text: str) -> list[tuple[str, str]]:
         am = _ATTRIB_RE.search(sent)
         # 낱말 앞머리로만 찾는다. 09-26 재생성본에서 기사의 '국지적'이
         # '지적'으로 잡혀, 기사에 없는 "임대차법 … 결과라는 지적"이 통과했다.
-        if am and not re.search(r"(?<![가-힣])" + am.group(1), src):
+        # '업계'는 '중개업계·건설업계'처럼 붙여 쓴다. 12-29 기사의 "부동산 중개업계는 …로 보고 있다"를
+        # 옮긴 문장이 '업계'가 없다고 지워졌다.
+        head = r"" if am and am.group(1) == "업계" else r"(?<![가-힣])"
+        if am and not re.search(head + am.group(1), src):
             out.append((needle, f"남의 말로 옮겼는데 기사에 '{am.group(1)}' 표현이 없다"))
             continue
         cm = _CROWD_RE.search(sent)

@@ -312,3 +312,10 @@ def test_month_added_to_a_day_only_date():
     assert not _guessed_month_problems("8월 3일부터 12월 27일까지 20.1% 늘었습니다.", src, pub)
     # "다음 달 7일"은 다음 달이다(12-01 세종 기사).
     assert not _guessed_month_problems("12월 7일 특별공급", "다음 달 7일 특별공급", "Mon, 30 Nov 2026 10:00:00 +0900")
+
+
+def test_compound_industry_word_counts_as_source():
+    # 12-29: 기사의 "부동산 중개업계는 … 보고 있다"를 옮긴 문장이 '업계'가 없다고 지워졌다.
+    src = "부동산 중개업계는 8·3 세제개편으로 보유세 부담이 커지면서 전세를 월세로 돌린 집주인이 많아진 것으로 보고 있다."
+    _, why = script_defects("부동산 중개업계는 보유세 부담이 커지자 전세를 월세로 돌린 집주인이 많아진 것으로 봅니다.", src)
+    assert not any("'업계' 표현이 없다" in w for w in why)
