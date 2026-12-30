@@ -4876,5 +4876,51 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "[2027 부동산 전망]④\"실수요자, 내년 상반기가 내집마련 적기\"…핵심 변수는 '규제'·'금리'",
+    "video_id": "draft-52853341903",
+    "date": "2026-12-30T22:34:07.256059",
+    "title_style": "인용",
+    "len_mode": "normal",
+    "script_chars": 333,
+    "source": "아시아경제",
+    "age_days": 0.021553941192129628,
+    "topic_score": 10,
+    "recency_score": 4,
+    "media": [
+      "p40559532",
+      "p37769571",
+      "p7646224",
+      "p3943749",
+      "p7579402",
+      "p13715892",
+      "v29918215"
+    ],
+    "nums": [
+      "12명",
+      "15명",
+      "17명",
+      "1e+09원",
+      "2%",
+      "24명",
+      "2e+09원",
+      "4%",
+      "6%",
+      "60.9%",
+      "8%",
+      "80%"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "graphic",
+      "outro_q": "off",
+      "title_q": "off",
+      "article_pos": "late",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
