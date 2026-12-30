@@ -319,3 +319,12 @@ def test_compound_industry_word_counts_as_source():
     src = "부동산 중개업계는 8·3 세제개편으로 보유세 부담이 커지면서 전세를 월세로 돌린 집주인이 많아진 것으로 보고 있다."
     _, why = script_defects("부동산 중개업계는 보유세 부담이 커지자 전세를 월세로 돌린 집주인이 많아진 것으로 봅니다.", src)
     assert not any("'업계' 표현이 없다" in w for w in why)
+
+
+def test_date_missing_from_article():
+    # 12-30 초안: 기사에 없는 "지난 10월 1일부터 시행됐습니다".
+    from src.script_gen.generator import _guessed_month_problems
+    src = "정부는 8월 세제개편안 후속 조치로 시행령을 개정했다. 내년 12월 31일까지 팔아야 한다."
+    pub = "Tue, 29 Dec 2026 14:00:00 +0900"
+    assert _guessed_month_problems("개정 시행령은 지난 10월 1일부터 시행됐습니다.", src, pub)
+    assert not _guessed_month_problems("내년 12월 31일까지 팔아야 합니다.", src, pub)

@@ -242,3 +242,11 @@ def test_foreign_and_antique_coins_are_offtopic():
                 "복고풍 동전으로 가득 찬 앤티크 저울의 모습"):
         assert im._offtopic({"alt": alt, "url": ""})
     assert not im._offtopic({"alt": "금융 주제에 적합한 노란색 줄무늬 종이에 쌓인 동전", "url": ""})
+
+
+def test_us_tax_documents_and_english_tax_letters_are_offtopic():
+    # 12-30 예약 초안: 미국 소득세 신고서와 영어 'TAXES' 글자 사진이 떴다.
+    from src.collector import images as im
+    for alt in ("세금 문서와 함께 나무 표면에 흩어져 있는 동전, 재정",
+                "흰색 배경에 세금과 재정을 나타내는 흩어져 있는 동전의 배열"):
+        assert im._offtopic({"alt": alt, "url": ""})

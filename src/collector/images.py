@@ -111,6 +111,9 @@ _OFFTOPIC_RE = re.compile(
     # 12-02 지정 영상: 'tax documents calculator' b-roll "deductible-items-for-computing-tax-amount"로
     # 영어 "DEDUCTIONS" 글자 블록과 미국식 공제 서식이 임대료 자막 밑에 떴다.
     r"deduct|tax[\s_-]?amount|소득\s?공제\s?서식|"
+    # 12-30 예약 초안: "세금 문서와 함께 나무 표면에 흩어져 있는 동전"이 미국 소득세 신고서(2021)였고, "세금과
+    # 재정을 나타내는 흩어져 있는 동전"은 영어 'TAXES' 글자 조각이었다.
+    r"세금\s?(?:문서|서류)|세금(?:과\s?재정)?을?\s?(?:나타내|상징)|tax(?:es)?[\s_-]?(?:document|paper|letters?)|"
     # 12-03 지정 영상: 'house model coins'로 비트코인 동전 병이 떴다(설명 "암호화폐 동전").
     r"bitcoin|crypto|ethereum|비트코인|암호\s?화폐|가상\s?화폐|코인\s?투자|"
     # 12-16 지정 영상: 'house model coins'로 "롤된 유로 지폐와 쌓인 동전으로 가득 찬 도자기 집"이 첫 화면에

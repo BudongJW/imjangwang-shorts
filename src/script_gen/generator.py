@@ -1914,6 +1914,11 @@ def _guessed_month_problems(script: str, source_text: str, published: str) -> li
                 want = "·".join(f"{x}월" for x in sorted(implied))
                 out.append((sent.strip()[:40], f"기사는 '{d}일'({want})인데 대본은 '{mo}월 {d}일'이라 했다"))
                 break
+            # 기사에 그 날짜가 아예 없다. 12-30 초안: 연합뉴스 기사에 없는 "지난 10월 1일부터 시행됐습니다"가
+            # 들어갔다(다른 매체에는 있는 사실이지만 이 기사로는 확인할 수 없다).
+            if not implied:
+                out.append((sent.strip()[:40], f"기사에 없는 날짜 '{mo}월 {d}일'"))
+                break
     return out
 
 
@@ -3597,6 +3602,15 @@ def generate(art) -> ShortPlan:
         # 두 줄 배너는 한 문장이다. 한 줄만 빠지면 남은 줄이 엉뚱한 말이 된다
         # ("공급 부족 역설"만 남는 식). 그럴 땐 기사 제목으로 되돌린다.
         headline = [h for h in soft if h] if all(soft) else []
+    # 배너에 기사에 없는 달. 12-30 초안: 배너가 "… 조정대상지역 내년 1월 마감"이었는데 기사에는 1월이
+    # 없었다(마감은 내년 12월 31일).
+    if has_body and headline:
+        src_flat = re.sub(r"\s", "", f"{getattr(art, 'title', '')} {body}")
+        miss = [m for h in headline for m in re.findall(r"(?<!\d)(\d{1,2})\s?월", h)
+                if not re.search(rf"(?<!\d){m}월", src_flat)]
+        if miss:
+            note(f"배너: 기사에 없는 달({', '.join(m + '월' for m in miss)}) → 기사 제목으로 ({' / '.join(headline)[:40]})")
+            headline = []
     if not headline:
         headline = _split_headline(_banner_title(getattr(art, "title", "부동산 뉴스")))
     if has_body and data.get("youtube_title"):
