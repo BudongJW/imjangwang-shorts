@@ -1,5 +1,5 @@
 {
- "taken_at": "2026-12-29T22:43:49.250994+00:00",
+ "taken_at": "2026-12-30T02:07:50.911035+00:00",
  "videos": [
   {
    "video_id": "5unkGRv5VrM",
@@ -26,11 +26,11 @@
    "likes": 7,
    "comments": 0,
    "averageViewDuration": 33,
-   "averageViewPercentage": 76.75,
+   "averageViewPercentage": 76.66,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 677,
-   "estimatedMinutesWatched": 402,
+   "engagedViews": 675,
+   "estimatedMinutesWatched": 401,
    "traffic": {
     "SHORTS": 1385,
     "YT_SEARCH": 66,
@@ -49,10 +49,10 @@
    "likes": 3,
    "comments": 1,
    "averageViewDuration": 25,
-   "averageViewPercentage": 56.18,
+   "averageViewPercentage": 56.11999999999999,
    "subscribersGained": 0,
    "shares": 2,
-   "engagedViews": 550,
+   "engagedViews": 549,
    "estimatedMinutesWatched": 247,
    "traffic": {
     "SHORTS": 986,
@@ -2675,7 +2675,7 @@
    "published_kst": "2026-08-13 08:43",
    "duration_s": 75,
    "views": 1082,
-   "likes": 56,
+   "likes": 55,
    "comments": 1,
    "averageViewDuration": 51,
    "averageViewPercentage": 68.2,
@@ -2785,7 +2785,7 @@
    "title": "AI가 본 집값 하락장 승자! 슬세권 vs 학세권 #부동산 #집값 #슬세권",
    "published_kst": "2026-08-08 08:36",
    "duration_s": 68,
-   "views": 1281,
+   "views": 1283,
    "likes": 7,
    "comments": 0,
    "averageViewDuration": 37,
