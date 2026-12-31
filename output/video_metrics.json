@@ -1,12 +1,12 @@
 {
- "taken_at": "2026-12-31T02:07:50.488061+00:00",
+ "taken_at": "2026-12-31T22:41:07.712488+00:00",
  "videos": [
   {
    "video_id": "dQMA-218_dk",
    "title": "매입임대 양도세 특례 폐지, 나도 대상일까? #매입임대 #양도세 #임대사업자",
    "published_kst": "2026-12-30 19:00",
    "duration_s": 41,
-   "views": 4,
+   "views": 8,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": null,
@@ -22,16 +22,19 @@
    "title": "서울 월세 매물, 왜 전세보다 빨리 늘까? #월세 #서울아파트 #보유세",
    "published_kst": "2026-12-29 19:00",
    "duration_s": 43,
-   "views": 5,
+   "views": 6,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": null,
-   "averageViewPercentage": null,
-   "subscribersGained": null,
-   "shares": null,
-   "engagedViews": null,
-   "estimatedMinutesWatched": null,
-   "traffic": {}
+   "averageViewDuration": 10,
+   "averageViewPercentage": 25.120000000000005,
+   "subscribersGained": 0,
+   "shares": 0,
+   "engagedViews": 1,
+   "estimatedMinutesWatched": 0,
+   "traffic": {
+    "SHORTS": 5,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "DILMG5vDl-8",
@@ -61,7 +64,7 @@
    "title": "주산연, 내년 서울 집값 '상저하고' 전망 #서울집값 #주택산업연구원 #부동산전망",
    "published_kst": "2026-12-24 19:00",
    "duration_s": 46,
-   "views": 1026,
+   "views": 1028,
    "likes": 3,
    "comments": 1,
    "averageViewDuration": 25,
@@ -94,7 +97,7 @@
    "estimatedMinutesWatched": 97,
    "traffic": {
     "SHORTS": 443,
-    "YT_SEARCH": 21,
+    "YT_SEARCH": 23,
     "YT_OTHER_PAGE": 3,
     "HASHTAGS": 1,
     "NO_LINK_OTHER": 0
@@ -127,15 +130,15 @@
    "views": 58,
    "likes": 0,
    "comments": 0,
-   "averageViewDuration": 12,
-   "averageViewPercentage": 28.59,
+   "averageViewDuration": 19,
+   "averageViewPercentage": 42.43,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 6,
-   "estimatedMinutesWatched": 2,
+   "engagedViews": 8,
+   "estimatedMinutesWatched": 3,
    "traffic": {
     "SHORTS": 51,
-    "YT_SEARCH": 3
+    "YT_SEARCH": 7
    }
   },
   {
@@ -175,7 +178,7 @@
    "estimatedMinutesWatched": 7,
    "traffic": {
     "SHORTS": 42,
-    "YT_SEARCH": 3
+    "YT_SEARCH": 4
    }
   },
   {
@@ -243,7 +246,7 @@
    "title": "제주 미분양 아파트, 왜 통째로 공매에 나왔을까? #제주부동산 #미분양 #공매",
    "published_kst": "2026-12-13 19:00",
    "duration_s": 47,
-   "views": 1292,
+   "views": 1294,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 39,
@@ -257,7 +260,8 @@
     "YT_SEARCH": 152,
     "YT_OTHER_PAGE": 8,
     "YT_CHANNEL": 1,
-    "NO_LINK_OTHER": 0
+    "NO_LINK_OTHER": 0,
+    "HASHTAGS": 0
    }
   },
   {
@@ -508,7 +512,7 @@
    "title": "지방 새 아파트 분양가, 기존 시세의 두 배 안팎 #미분양 #분양가 #지방아파트",
    "published_kst": "2026-11-21 19:00",
    "duration_s": 39,
-   "views": 29,
+   "views": 30,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 30,
@@ -632,15 +636,15 @@
    "views": 82,
    "likes": 1,
    "comments": 0,
-   "averageViewDuration": 28,
-   "averageViewPercentage": 49.94,
+   "averageViewDuration": 27,
+   "averageViewPercentage": 47.83,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 22,
+   "engagedViews": 23,
    "estimatedMinutesWatched": 11,
    "traffic": {
     "SHORTS": 50,
-    "YT_SEARCH": 28,
+    "YT_SEARCH": 29,
     "YT_CHANNEL": 3,
     "NO_LINK_OTHER": 0
    }
@@ -1064,7 +1068,7 @@
    "title": "올파포 첫 전세 만기…집주인 실거주에 59㎡ 전세 13억 #올림픽파크포레온 #전세 #전세난",
    "published_kst": "2026-10-23 19:00",
    "duration_s": 48,
-   "views": 566,
+   "views": 567,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 36,
@@ -1947,7 +1951,7 @@
    "title": "\"아파트 공사비 30% 급등\" 최도영 교수 분석의 속뜻 #부동산 #아파트 #공사비",
    "published_kst": "2026-09-21 12:58",
    "duration_s": 55,
-   "views": 1027,
+   "views": 1028,
    "likes": 8,
    "comments": 0,
    "averageViewDuration": 52,
@@ -1958,7 +1962,7 @@
    "estimatedMinutesWatched": 324,
    "traffic": {
     "SHORTS": 960,
-    "YT_SEARCH": 50,
+    "YT_SEARCH": 51,
     "YT_OTHER_PAGE": 13,
     "YT_CHANNEL": 1,
     "PLAYLIST": 1,
@@ -2576,7 +2580,7 @@
    "title": "대구는 폭락! 서울은 폭등! 누가 이런 부동산 불균형을 만들었나? #부동산 #집값 #대구부동산",
    "published_kst": "2026-08-18 08:26",
    "duration_s": 62,
-   "views": 936,
+   "views": 938,
    "likes": 4,
    "comments": 1,
    "averageViewDuration": 39,
@@ -2692,7 +2696,7 @@
    "published_kst": "2026-08-13 08:43",
    "duration_s": 75,
    "views": 1082,
-   "likes": 55,
+   "likes": 56,
    "comments": 1,
    "averageViewDuration": 51,
    "averageViewPercentage": 68.2,
@@ -2802,18 +2806,18 @@
    "title": "AI가 본 집값 하락장 승자! 슬세권 vs 학세권 #부동산 #집값 #슬세권",
    "published_kst": "2026-08-08 08:36",
    "duration_s": 68,
-   "views": 1283,
+   "views": 1284,
    "likes": 7,
    "comments": 0,
    "averageViewDuration": 37,
-   "averageViewPercentage": 55.120000000000005,
+   "averageViewPercentage": 55.1,
    "subscribersGained": 1,
    "shares": 1,
-   "engagedViews": 565,
+   "engagedViews": 566,
    "estimatedMinutesWatched": 371,
    "traffic": {
     "SHORTS": 1231,
-    "YT_SEARCH": 27,
+    "YT_SEARCH": 29,
     "YT_OTHER_PAGE": 17,
     "YT_CHANNEL": 6,
     "NO_LINK_OTHER": 0
@@ -2858,7 +2862,7 @@
    "estimatedMinutesWatched": 497,
    "traffic": {
     "SHORTS": 1025,
-    "YT_SEARCH": 23,
+    "YT_SEARCH": 24,
     "YT_OTHER_PAGE": 17,
     "YT_CHANNEL": 2,
     "NO_LINK_OTHER": 1,
@@ -4053,14 +4057,14 @@
    "likes": 4,
    "comments": 1,
    "averageViewDuration": 25,
-   "averageViewPercentage": 66.24,
+   "averageViewPercentage": 66.17,
    "subscribersGained": 1,
    "shares": 0,
-   "engagedViews": 358,
+   "engagedViews": 359,
    "estimatedMinutesWatched": 169,
    "traffic": {
     "SHORTS": 1048,
-    "YT_SEARCH": 12,
+    "YT_SEARCH": 13,
     "YT_OTHER_PAGE": 8,
     "YT_CHANNEL": 5,
     "NO_LINK_OTHER": 0
