@@ -1,12 +1,12 @@
 {
- "taken_at": "2027-01-01T02:08:00.904076+00:00",
+ "taken_at": "2027-01-01T22:47:00.474456+00:00",
  "videos": [
   {
-   "video_id": "dQMA-218_dk",
-   "title": "매입임대 양도세 특례 폐지, 나도 대상일까? #매입임대 #양도세 #임대사업자",
-   "published_kst": "2026-12-30 19:00",
-   "duration_s": 41,
-   "views": 8,
+   "video_id": "MiU1lsbFOJc",
+   "title": "양성화 주택 세입자도 전세보증 가입…신청 기한 만료 6개월 전까지 #전세보증 #HUG #위반건축물",
+   "published_kst": "2027-01-01 19:00",
+   "duration_s": 45,
+   "views": 11,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": null,
@@ -18,11 +18,30 @@
    "traffic": {}
   },
   {
+   "video_id": "dQMA-218_dk",
+   "title": "매입임대 양도세 특례 폐지, 나도 대상일까? #매입임대 #양도세 #임대사업자",
+   "published_kst": "2026-12-30 19:00",
+   "duration_s": 41,
+   "views": 8,
+   "likes": 0,
+   "comments": 0,
+   "averageViewDuration": 44,
+   "averageViewPercentage": 107.48,
+   "subscribersGained": 0,
+   "shares": 0,
+   "engagedViews": 3,
+   "estimatedMinutesWatched": 4,
+   "traffic": {
+    "YT_SEARCH": 7,
+    "SHORTS": 1
+   }
+  },
+  {
    "video_id": "5unkGRv5VrM",
    "title": "서울 월세 매물, 왜 전세보다 빨리 늘까? #월세 #서울아파트 #보유세",
    "published_kst": "2026-12-29 19:00",
    "duration_s": 43,
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 10,
@@ -33,6 +52,7 @@
    "estimatedMinutesWatched": 0,
    "traffic": {
     "SHORTS": 5,
+    "YT_SEARCH": 1,
     "NO_LINK_OTHER": 0
    }
   },
@@ -64,18 +84,18 @@
    "title": "주산연, 내년 서울 집값 '상저하고' 전망 #서울집값 #주택산업연구원 #부동산전망",
    "published_kst": "2026-12-24 19:00",
    "duration_s": 46,
-   "views": 1028,
+   "views": 1029,
    "likes": 3,
    "comments": 1,
    "averageViewDuration": 25,
-   "averageViewPercentage": 56.08,
+   "averageViewPercentage": 56.15,
    "subscribersGained": 0,
    "shares": 2,
-   "engagedViews": 550,
-   "estimatedMinutesWatched": 247,
+   "engagedViews": 551,
+   "estimatedMinutesWatched": 248,
    "traffic": {
     "SHORTS": 985,
-    "YT_SEARCH": 27,
+    "YT_SEARCH": 29,
     "YT_OTHER_PAGE": 12,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
@@ -86,7 +106,7 @@
    "title": "중산층도 공공임대 입주…내년 주거 지원에 35조원 #공공임대 #보편형임대주택 #주거지원",
    "published_kst": "2026-12-23 19:00",
    "duration_s": 42,
-   "views": 470,
+   "views": 471,
    "likes": 2,
    "comments": 0,
    "averageViewDuration": 33,
@@ -250,14 +270,14 @@
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 39,
-   "averageViewPercentage": 83.12,
+   "averageViewPercentage": 82.98,
    "subscribersGained": 0,
    "shares": 0,
-   "engagedViews": 379,
-   "estimatedMinutesWatched": 269,
+   "engagedViews": 380,
+   "estimatedMinutesWatched": 270,
    "traffic": {
     "SHORTS": 1131,
-    "YT_SEARCH": 152,
+    "YT_SEARCH": 153,
     "YT_OTHER_PAGE": 8,
     "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0,
@@ -289,7 +309,7 @@
    "title": "임대인협회 \"공공매입임대 확대, 세입자 주거비 부담 키울 것\" #공공매입임대 #등록임대 #임대인협회",
    "published_kst": "2026-12-03 19:00",
    "duration_s": 41,
-   "views": 48,
+   "views": 49,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 22,
@@ -695,7 +715,7 @@
    "title": "조국, 육사·태릉에 최고급 공공임대 3만 가구 제안…올파포 2.5배 #공공임대 #태릉 #육사부지",
    "published_kst": "2026-11-11 19:00",
    "duration_s": 37,
-   "views": 21,
+   "views": 23,
    "likes": 0,
    "comments": 0,
    "averageViewDuration": 45,
@@ -899,7 +919,7 @@
    "title": "지방 비아파트 임대차 87.6%가 월세…8건 중 7건꼴 #월세 #비아파트 #임대차",
    "published_kst": "2026-11-01 19:00",
    "duration_s": 39,
-   "views": 853,
+   "views": 855,
    "likes": 1,
    "comments": 0,
    "averageViewDuration": 24,
@@ -1645,7 +1665,7 @@
    "title": "청년 전세대출 보증 만 39세까지 확대, 조건 정리 #청년전세대출 #전세대출 #청년특례보증",
    "published_kst": "2026-10-01 12:00",
    "duration_s": 57,
-   "views": 1047,
+   "views": 1048,
    "likes": 3,
    "comments": 0,
    "averageViewDuration": 37,
@@ -1723,7 +1743,7 @@
    "estimatedMinutesWatched": 80,
    "traffic": {
     "SHORTS": 230,
-    "YT_SEARCH": 150,
+    "YT_SEARCH": 152,
     "YT_CHANNEL": 1,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 1,
@@ -1777,7 +1797,7 @@
    "title": "빌라 규모 44년 만에 확대…다가구 4층까지 허용 #부동산 #빌라 #다가구주택",
    "published_kst": "2026-09-28 17:45",
    "duration_s": 56,
-   "views": 717,
+   "views": 718,
    "likes": 4,
    "comments": 0,
    "averageViewDuration": 40,
@@ -3812,14 +3832,14 @@
    "likes": 6,
    "comments": 0,
    "averageViewDuration": 38,
-   "averageViewPercentage": 69.78,
+   "averageViewPercentage": 69.86,
    "subscribersGained": 1,
    "shares": 2,
-   "engagedViews": 374,
-   "estimatedMinutesWatched": 246,
+   "engagedViews": 375,
+   "estimatedMinutesWatched": 247,
    "traffic": {
     "SHORTS": 748,
-    "YT_SEARCH": 5,
+    "YT_SEARCH": 7,
     "YT_OTHER_PAGE": 3,
     "SUBSCRIBER": 2,
     "YT_CHANNEL": 1,
@@ -4772,7 +4792,13 @@
    "shares": 1,
    "engagedViews": 778,
    "estimatedMinutesWatched": 423,
-   "traffic": {}
+   "traffic": {
+    "SHORTS": 1643,
+    "YT_SEARCH": 18,
+    "YT_OTHER_PAGE": 11,
+    "YT_CHANNEL": 1,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "AjnGGctemgU",
@@ -4788,7 +4814,12 @@
    "shares": 0,
    "engagedViews": 12,
    "estimatedMinutesWatched": 5,
-   "traffic": {}
+   "traffic": {
+    "SHORTS": 180,
+    "YT_SEARCH": 3,
+    "YT_CHANNEL": 2,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "0wjXq1TQmX0",
@@ -4804,7 +4835,13 @@
    "shares": 3,
    "engagedViews": 543,
    "estimatedMinutesWatched": 261,
-   "traffic": {}
+   "traffic": {
+    "SHORTS": 2041,
+    "YT_SEARCH": 21,
+    "YT_OTHER_PAGE": 12,
+    "YT_CHANNEL": 2,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "iuY7JneX6uw",
@@ -4820,7 +4857,14 @@
    "shares": 0,
    "engagedViews": 39,
    "estimatedMinutesWatched": 15,
-   "traffic": {}
+   "traffic": {
+    "SHORTS": 347,
+    "YT_SEARCH": 7,
+    "YT_CHANNEL": 2,
+    "YT_OTHER_PAGE": 2,
+    "SUBSCRIBER": 1,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "qajeWZMh-EI",
@@ -4836,7 +4880,13 @@
    "shares": 0,
    "engagedViews": 10,
    "estimatedMinutesWatched": 3,
-   "traffic": {}
+   "traffic": {
+    "SHORTS": 72,
+    "YT_CHANNEL": 3,
+    "YT_SEARCH": 3,
+    "NO_LINK_OTHER": 0,
+    "YT_OTHER_PAGE": 0
+   }
   },
   {
    "video_id": "Py75REERX90",
@@ -4852,7 +4902,14 @@
    "shares": 0,
    "engagedViews": 415,
    "estimatedMinutesWatched": 417,
-   "traffic": {}
+   "traffic": {
+    "SHORTS": 997,
+    "YT_SEARCH": 12,
+    "YT_CHANNEL": 4,
+    "SUBSCRIBER": 3,
+    "YT_OTHER_PAGE": 1,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "gZgi0EtqdIQ",
@@ -4868,7 +4925,13 @@
    "shares": 0,
    "engagedViews": 17,
    "estimatedMinutesWatched": 9,
-   "traffic": {}
+   "traffic": {
+    "SHORTS": 93,
+    "YT_SEARCH": 9,
+    "YT_CHANNEL": 6,
+    "YT_OTHER_PAGE": 1,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "Iu2Q5Edol_A",
@@ -4884,7 +4947,13 @@
    "shares": 0,
    "engagedViews": 58,
    "estimatedMinutesWatched": 19,
-   "traffic": {}
+   "traffic": {
+    "SHORTS": 340,
+    "YT_SEARCH": 8,
+    "YT_CHANNEL": 4,
+    "NO_LINK_OTHER": 0,
+    "YT_OTHER_PAGE": 0
+   }
   },
   {
    "video_id": "E6t0Snytu2E",
@@ -4900,7 +4969,13 @@
    "shares": 0,
    "engagedViews": 31,
    "estimatedMinutesWatched": 13,
-   "traffic": {}
+   "traffic": {
+    "SHORTS": 206,
+    "YT_CHANNEL": 3,
+    "YT_SEARCH": 3,
+    "YT_OTHER_PAGE": 1,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "LPBNa49hrjM",
@@ -4916,7 +4991,14 @@
    "shares": 3,
    "engagedViews": 511,
    "estimatedMinutesWatched": 254,
-   "traffic": {}
+   "traffic": {
+    "SHORTS": 2074,
+    "YT_SEARCH": 33,
+    "YT_OTHER_PAGE": 23,
+    "YT_CHANNEL": 4,
+    "EXT_URL": 1,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "video_id": "dR4fAue_37g",
