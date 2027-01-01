@@ -112,3 +112,18 @@ def test_question_shaped_title_gets_a_mark_and_leads_the_script(monkeypatch):
     plan = g.generate(art)
     assert plan.youtube_title == "은마 이주 10개월, 전세는 어쩌나?"
     assert plan.caption_script.startswith("은마 이주 10개월, 전세는 어쩌나? 은마아파트는")
+
+
+def test_clean_length_retry_is_used_even_if_only_a_little_longer(monkeypatch):
+    # 01-01 초안: 삭제 후 209자, 사실 대조 0건인 재요청본 243자가 40자 문턱에 걸려 버려졌다.
+    first = ("은마 이주 왜 10개월이나 걸릴까? " + PAIR_BAD
+             + " 은마아파트는 내년 5월부터 10개월에 걸쳐 이주에 나섭니다.")
+    longer = ("은마 이주 왜 10개월이나 걸릴까? 은마아파트는 내년 5월부터 10개월에 걸쳐 이주에 나섭니다. "
+              "강남구는 통상 4~5개월인 이주 기간을 두 배가량으로 늘리기로 했습니다.")
+    replies = iter([_plan(first), _plan(first), _plan(first), _plan(longer)])
+    monkeypatch.setattr(g, "_gemini", lambda prompt: next(replies, None))
+    monkeypatch.setattr(ex, "arm", lambda key, *a, **k: "on" if key == "title_q" else "off")
+    art = SimpleNamespace(title="전월세난 우려에 은마 이주기간 두배로", source="매일경제",
+                          summary=EUNMA, published="Wed, 16 Dec 2026 17:12:43 +09:00")
+    script = g.generate(art).caption_script
+    assert "강남구는" in script and "4424가구" not in script

@@ -3562,7 +3562,10 @@ def generate(art) -> ShortPlan:
                         ua4 = _unanswered_question_problems(s4cut) if s4cut else []
                         if ua4:
                             s4cut = _drop_sentences_with(s4cut, [n for n, _ in ua4])
-                        if s4cut and len(s4cut) >= len(cut) + 40 and _shape_ok(s4cut):
+                        # 틀린 문장이 없는 재요청본은 조금이라도 길면 쓴다. 01-01 초안(HUG 양성화 주택, 본문
+                        # 557자): 삭제 후 209자(24초)였고 재요청본은 사실 대조 0건에 243자였는데, 40자 문턱에 걸려 버려졌다.
+                        margin = 1 if not bad4 else 40
+                        if s4cut and len(s4cut) >= len(cut) + margin and _shape_ok(s4cut):
                             data = data4
                             data["script"] = s4cut
                             note(f"대본: 삭제 후 {len(cut)}자로 짧아 재요청본으로 교체"
