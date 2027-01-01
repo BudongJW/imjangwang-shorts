@@ -4876,5 +4876,36 @@
       "bgm": "on",
       "cut_pace": "3s"
     }
+  },
+  {
+    "title": "HUG, 양성화 주택 임차인 전세보증 신청 허용…신청 기한도 완화",
+    "video_id": "draft-53073865725",
+    "date": "2027-01-01T02:11:51.903355",
+    "title_style": "주장",
+    "len_mode": "normal",
+    "script_chars": 367,
+    "source": "연합뉴스",
+    "age_days": 0.8843423738194445,
+    "topic_score": 12,
+    "recency_score": 4,
+    "media": [
+      "p34642280",
+      "p7641904",
+      "p7578984",
+      "p40559532",
+      "p20849989",
+      "p37384711"
+    ],
+    "layout": "2026-11-26",
+    "exp": {
+      "len_mode": "normal",
+      "hook_card": "off",
+      "bg_mode": "graphic",
+      "outro_q": "on",
+      "title_q": "off",
+      "article_pos": "early",
+      "bgm": "on",
+      "cut_pace": "3s"
+    }
   }
 ]
