@@ -1,5 +1,5 @@
 {
- "taken_at": "2026-12-31T22:41:07.712488+00:00",
+ "taken_at": "2027-01-01T02:08:00.904076+00:00",
  "videos": [
   {
    "video_id": "dQMA-218_dk",
@@ -4772,13 +4772,7 @@
    "shares": 1,
    "engagedViews": 778,
    "estimatedMinutesWatched": 423,
-   "traffic": {
-    "SHORTS": 1643,
-    "YT_SEARCH": 18,
-    "YT_OTHER_PAGE": 11,
-    "YT_CHANNEL": 1,
-    "NO_LINK_OTHER": 0
-   }
+   "traffic": {}
   },
   {
    "video_id": "AjnGGctemgU",
@@ -4794,12 +4788,7 @@
    "shares": 0,
    "engagedViews": 12,
    "estimatedMinutesWatched": 5,
-   "traffic": {
-    "SHORTS": 180,
-    "YT_SEARCH": 3,
-    "YT_CHANNEL": 2,
-    "NO_LINK_OTHER": 0
-   }
+   "traffic": {}
   },
   {
    "video_id": "0wjXq1TQmX0",
@@ -4815,13 +4804,7 @@
    "shares": 3,
    "engagedViews": 543,
    "estimatedMinutesWatched": 261,
-   "traffic": {
-    "SHORTS": 2041,
-    "YT_SEARCH": 21,
-    "YT_OTHER_PAGE": 12,
-    "YT_CHANNEL": 2,
-    "NO_LINK_OTHER": 0
-   }
+   "traffic": {}
   },
   {
    "video_id": "iuY7JneX6uw",
@@ -4837,14 +4820,7 @@
    "shares": 0,
    "engagedViews": 39,
    "estimatedMinutesWatched": 15,
-   "traffic": {
-    "SHORTS": 347,
-    "YT_SEARCH": 7,
-    "YT_CHANNEL": 2,
-    "YT_OTHER_PAGE": 2,
-    "SUBSCRIBER": 1,
-    "NO_LINK_OTHER": 0
-   }
+   "traffic": {}
   },
   {
    "video_id": "qajeWZMh-EI",
@@ -4860,13 +4836,7 @@
    "shares": 0,
    "engagedViews": 10,
    "estimatedMinutesWatched": 3,
-   "traffic": {
-    "SHORTS": 72,
-    "YT_CHANNEL": 3,
-    "YT_SEARCH": 3,
-    "NO_LINK_OTHER": 0,
-    "YT_OTHER_PAGE": 0
-   }
+   "traffic": {}
   },
   {
    "video_id": "Py75REERX90",
@@ -4882,14 +4852,7 @@
    "shares": 0,
    "engagedViews": 415,
    "estimatedMinutesWatched": 417,
-   "traffic": {
-    "SHORTS": 997,
-    "YT_SEARCH": 12,
-    "YT_CHANNEL": 4,
-    "SUBSCRIBER": 3,
-    "YT_OTHER_PAGE": 1,
-    "NO_LINK_OTHER": 0
-   }
+   "traffic": {}
   },
   {
    "video_id": "gZgi0EtqdIQ",
@@ -4905,13 +4868,7 @@
    "shares": 0,
    "engagedViews": 17,
    "estimatedMinutesWatched": 9,
-   "traffic": {
-    "SHORTS": 93,
-    "YT_SEARCH": 9,
-    "YT_CHANNEL": 6,
-    "YT_OTHER_PAGE": 1,
-    "NO_LINK_OTHER": 0
-   }
+   "traffic": {}
   },
   {
    "video_id": "Iu2Q5Edol_A",
@@ -4927,13 +4884,7 @@
    "shares": 0,
    "engagedViews": 58,
    "estimatedMinutesWatched": 19,
-   "traffic": {
-    "SHORTS": 340,
-    "YT_SEARCH": 8,
-    "YT_CHANNEL": 4,
-    "NO_LINK_OTHER": 0,
-    "YT_OTHER_PAGE": 0
-   }
+   "traffic": {}
   },
   {
    "video_id": "E6t0Snytu2E",
@@ -4949,13 +4900,7 @@
    "shares": 0,
    "engagedViews": 31,
    "estimatedMinutesWatched": 13,
-   "traffic": {
-    "SHORTS": 206,
-    "YT_CHANNEL": 3,
-    "YT_SEARCH": 3,
-    "YT_OTHER_PAGE": 1,
-    "NO_LINK_OTHER": 0
-   }
+   "traffic": {}
   },
   {
    "video_id": "LPBNa49hrjM",
@@ -4971,14 +4916,7 @@
    "shares": 3,
    "engagedViews": 511,
    "estimatedMinutesWatched": 254,
-   "traffic": {
-    "SHORTS": 2074,
-    "YT_SEARCH": 33,
-    "YT_OTHER_PAGE": 23,
-    "YT_CHANNEL": 4,
-    "EXT_URL": 1,
-    "NO_LINK_OTHER": 0
-   }
+   "traffic": {}
   },
   {
    "video_id": "dR4fAue_37g",
