@@ -3512,6 +3512,19 @@ def generate(art) -> ShortPlan:
             s3 = str((data3 or {}).get("script", ""))
             # 재요청본이 사실은 맞아도 모양이 더 나빠지면 쓰지 않는다. 12-21 초안: 질문형 팔인데 첫 판은
             # 질문으로 시작했고, 사실 대조 재요청본은 평서문으로 시작한 276자였다. 제목만 질문으로 남았다.
+            # 재요청본이 첫 질문만 잃었으면 첫 판의 질문을 앞에 붙여 살린다. 01-02 초안: 첫 판은 질문으로 시작했는데
+            # 사실 대조 재요청본(283자, 틀린 문장 없음)은 평서문으로 시작해 버려졌고, 첫 판에서 문장을 지우니 239자(29초)였다.
+            if s3 and title_q and any("질문" in w for w in _shape_problems(s3, True)):
+                first_q = _CHECK_SPLIT_RE.split(str(data.get("script", "")).strip())[0].strip()
+                orig = str(data.get("script", "")).strip()
+                q_full = orig[:len(first_q) + 1].strip() if orig.startswith(first_q) else ""
+                if (q_full and not any("질문" in w for w in _shape_problems(q_full, True))
+                        and not _defects(q_full)[0] and len(s3) + len(q_full) + 1 <= SCRIPT_CHARS_CAP):
+                    s3 = f"{q_full} {s3}"
+                    data3["script"] = s3
+                    if not str(data3.get("youtube_title", "")).rstrip().endswith("?"):
+                        data3["youtube_title"] = data.get("youtube_title", data3.get("youtube_title", ""))
+                    note("대본: 사실 대조 재요청본에 첫 판의 첫 질문을 붙임")
             shape3 = _shape_problems(s3, title_q) if s3 else []
             shape_ok3 = bool(s3) and len(shape3) <= len(_shape_problems(str(data.get("script", "")), title_q))
             if s3 and not _defects(s3)[0] and shape_ok3:
