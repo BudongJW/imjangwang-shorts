@@ -104,7 +104,9 @@ def _looks_like_name(who: str) -> bool:
 
 def _sentences(norm: str) -> list[tuple[int, int, str]]:
     out = []
-    for m in re.finditer(r".+?(?:(?<=[다요죠])[.!?]+(?!\d)|$)", norm):
+    # 물음표는 어미와 상관없이 문장 끝이다. 01-02 지정 영상: 첫 문장 "올해 서울 전세 구하기 더 힘들어질까?"가
+    # 다음 문장과 붙어 출처 이름표가 "올해 서울 전세 구하기 더 힘들어질까? 직방"으로 떴다.
+    for m in re.finditer(r".+?(?:(?<=[다요죠])[.!?]+(?!\d)|\?+(?=\s|$)|$)", norm):
         s = m.group(0)
         if s.strip():
             lead = len(s) - len(s.lstrip())

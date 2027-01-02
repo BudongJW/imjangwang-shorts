@@ -88,3 +88,10 @@ def test_no_label_for_respectively_lists():
     assert stat_context(sent, "1.86%")[0] == ""
     assert stat_context(sent, "1.73%")[0] == ""
     assert stat_context("서울 아파트값은 전주보다 0.10% 내렸습니다", "0.10%")[0] != ""
+
+
+def test_source_tag_does_not_swallow_the_opening_question():
+    # 01-02 지정 영상: 출처 이름표가 "올해 서울 전세 구하기 더 힘들어질까? 직방"으로 떴다.
+    from src.editor.lower_third import find_tags
+    tags = find_tags("올해 서울 전세 구하기 더 힘들어질까? 직방에 따르면 올해 서울 입주 물량은 31.5% 줄어듭니다.")
+    assert [t.text for t in tags if t.kind == "source"] == ["직방"]
